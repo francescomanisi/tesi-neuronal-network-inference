@@ -1,0 +1,4 @@
+{
+  "training.zip": {"sha256":"e67c9b6bc1b7a4c550abde515f0f48459687379ce3a2e364b4e768d30fad18d1", "bytes":3025097656,"csv":"training/MK1_summary_training_all.csv","csv_bytes":7814423537},
+  "heldout.zip": {"sha256":"200fbbe12b3c27d09712fe2c243ffa647328e958295824ce11ba6ddff220bbf5","bytes":15982201,"csv":"heldout/3285553_MK1_summary_data_merged.csv","csv_bytes":41006668}
+}

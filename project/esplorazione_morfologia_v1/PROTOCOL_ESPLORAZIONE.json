@@ -1,0 +1,27 @@
+{
+  "protocol": "esplorazione_morfologia_1",
+  "question": "La morfologia del burst del riferimento Demo 2 e irraggiungibile per AutoMIND con questo prior (C), o la differenza dipende dalla misura a 64 canali MEA (B) o dalla rarita della regione nel training (A)?",
+  "new_training": false,
+  "part_1_measurement": {
+    "data": "spike gia salvati delle simulazioni PPC (simulation_raw.pickle), nessuna nuova simulazione",
+    "variants": {
+      "completa": "tutti i neuroni di tutte le popolazioni (come nel PPC)",
+      "neuroni64": "64 neuroni singoli estratti a caso fra tutte le popolazioni, caricati come exc_spikes",
+      "canali64": "64 canali multi-unita, ognuno l'unione di k neuroni distinti; k = round(rate per canale del riferimento / rate per neurone della simulazione), limitato a [1, N/64]"
+    },
+    "repeats_per_subsampled_variant": 3,
+    "analysis": "compute_summary_features con analysis_options del riferimento e do_psd=True; QC morfologico quality_core.analyze",
+    "convention": "come organoid_utils: tutte le unita registrate sono caricate come exc_spikes",
+    "reading": "quota della distanza dal riferimento recuperata passando da completa a canali64, per feature (mediana fra simulazioni)"
+  },
+  "part_2_neighbours": {
+    "selection": "righe accettate dal QC (staging) con burst_numsubpeaks_mean > 0; 30 con errore di screening medio piu basso sulle 6 feature + 10 successive con errore piu basso sulle 2 morfologiche",
+    "simulation": "ppc_worker con params_input da data_utils.fill_params_dict(dizionario di analisi, theta della riga, prior 5065886); random_seed e batch_seed della riga",
+    "duration_s": 200.1,
+    "reproducibility": "6 feature risimulate contro quelle del CSV: esatte (< 1e-6 relativo) ed entro il 5%",
+    "similarity": "sottopicchi, rapporto medio/picco, RMSE del profilo normalizzato contro il riferimento, con tutti i neuroni e osservati come MEA"
+  },
+  "resources": {"partition": "ulow", "cpus": 8, "memory": "40G", "time": "08:00:00"},
+  "seeds": {"analysis": 2026093003, "subsampling": "default_rng([1000 + indice del task, variante, ripetizione]) per il PPC, 5000 + indice per i vicini"},
+  "thresholds": "nessuna soglia di successo: la sintesi della misura usa 50% e 25% di distanza recuperata solo per scegliere la frase del rapporto"
+}

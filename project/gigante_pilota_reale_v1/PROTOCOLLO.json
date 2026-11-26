@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "gigante_pilota_reale_v1",
+  "source_signature": "2937fc09a33ca05c44e02d699366d010dc80d9f9ad411a4c1d26a09a9eb43da9",
+  "source_run": "/scratch1/fmanisi/automind_sara_test/gigante_scaling_v1/runs/20261023T095710Z_scaling_lSwvdE",
+  "models": [
+    "n4096_s194",
+    "n4096_s4194",
+    "n4096_s8194"
+  ],
+  "n_calibration": 64,
+  "n_audit": 64,
+  "n_audit_ppc": 4,
+  "draws_per_component": 128,
+  "ppc_draws": 6,
+  "ppc_repeats": 2,
+  "nominal_coverage": 0.9,
+  "gain_multipliers": [
+    0.9,
+    1.0,
+    1.1
+  ],
+  "targets": [
+    {
+      "id": "sara_glut",
+      "label": "Sara Glutamate",
+      "start_s": 1020.0,
+      "fs_hz": 25000.0,
+      "recording_duration_s": 1800.0,
+      "n_channels": 60,
+      "views": [
+        {
+          "id": "U07",
+          "start_s": 1100.0,
+          "duration_s": 20.0,
+          "manual_count": 2,
+          "manual_times_approx_s": [
+            1102.0,
+            1110.3
+          ]
+        }
+      ],
+      "duration_s": 200.0,
+      "original_window_s": 200.1,
+      "spikes_file": "inputs_real/sara_glut/spikes_window.npz",
+      "source_file": "inputs_real/sara_glut/source.json"
+    },
+    {
+      "id": "ipsc_div20",
+      "label": "i23252 R05 DIV20 baseline",
+      "start_s": 370.0,
+      "fs_hz": 25000.0,
+      "recording_duration_s": 600.0,
+      "n_channels": 120,
+      "views": [
+        {
+          "id": "N01",
+          "start_s": 440.0,
+          "duration_s": 20.0,
+          "manual_count": 5
+        },
+        {
+          "id": "N06",
+          "start_s": 550.0,
+          "duration_s": 20.0,
+          "manual_count": 5
+        }
+      ],
+      "duration_s": 200.0,
+      "original_window_s": 200.1,
+      "spikes_file": "inputs_real/ipsc_div20/spikes_window.npz",
+      "source_file": "inputs_real/ipsc_div20/source.json"
+    }
+  ],
+  "budget_max": 416,
+  "design_seed": 2026102307,
+  "seed_stream_seed": 2026102308,
+  "workers": 4,
+  "timeout_minutes": 60,
+  "observation_status": "exploratory; gain=1 and declared peak-normalized shape diagnostics; not validated MEA observation model",
+  "calibration_status": "empirical marginal sample expansion, not an exact Bayesian posterior or conditional-coverage certificate",
+  "detector": "ringing4 rate extractor; not v4.3"
+}

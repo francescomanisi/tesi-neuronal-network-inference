@@ -1,0 +1,13 @@
+{
+  "files": {
+    "avvia_ripresa.sh": "87686f1b949de0c3a262818118ccbf30a3321cb8bf76b4717850dfc607c28cbe",
+    "job.sh": "805987650ff70841c555a3a32ca9e5481e640baf31b7861bb53d46a9bbabae45",
+    "README.md": "e26b66e2b373d0da0bdfb9d1ee3770ca0518ff801a219506215ed8f79a511c2f",
+    "RECOVERY.json": "75f8c3769f2e6c0db5c96b5edbd51367c738fbff65b4faa2b90971eade5c8d91",
+    "recovery_base.py": "ee47c200deb20c8f48f9137b160f48fb6764ca8596c332515e94905a7ce110b4",
+    "resume.py": "7e71a7d96cdf8cbbef068cc941b1179c3df8cbf9d9cf3518026041fc196ffe39",
+    "test_resume.py": "d10c4dc982f392e1384ab284ec12bea594111a559093998964c8fa65d65c9355",
+    "trace_capture.py": "6e947d5439523fa7580ced86e84ff959b51c9f50e5b443bc14ed47a34cb41a0d",
+    "hook/sitecustomize.py": "2be0d02235f05cf9541a9a2f8996fc3ce248730fe888769ab37582c53d4165f8"
+  }
+}

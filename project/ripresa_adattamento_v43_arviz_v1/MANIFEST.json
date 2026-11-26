@@ -1,0 +1,13 @@
+{
+  "package": "ripresa_adattamento_v43_arviz_v1",
+  "purpose": "Recover original run; isolate ArviZ cache per Python process",
+  "files": {
+    "RECOVERY.json": "3984d7344917ce7f74486ca4fe1e451712c618c7b10a24ae0edbb733096fbd4e",
+    "README.md": "76de4296d665bf3ecca1635be77916dabed9761ce03b14556be84ccff84734ef",
+    "recover.py": "f8d5d90d2d292d60b4467352880024137b2f5f01e1fd7361d83a01b1bc625fae",
+    "test_recovery.py": "a53d4fc140c843ba4cad82f112b09cb7ab79c6ccc663e50e8e60205eca1b908f",
+    "avvia_ripresa.sh": "431dc8983a09779f07c7b3604c44fdc10953dda39a992169b9b22f925000600d",
+    "job.sh": "6c7d9af00df826a31f913803e0e309eeed2a8cbea20c01c76f5d123ce38837b9",
+    "hook/sitecustomize.py": "2be0d02235f05cf9541a9a2f8996fc3ce248730fe888769ab37582c53d4165f8"
+  }
+}

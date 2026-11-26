@@ -1,0 +1,244 @@
+{
+  "version": "posterior_morfologico_2",
+  "correction_cycle": "timeout_lifecycle_repair_1",
+  "repaired_from": {
+    "package": "posterior_morfologico_v1",
+    "evidence": "job Slurm 143342: 48 test passati, poi 0.000% di accettazione nel rejection sampling del selftest e cancellazione per limite di tempo, con run_status=started/selftest e job_exit.json a 0",
+    "scope": "solo ciclo di vita, tempi e stato del job; nessuna modifica a feature, QC, prior, split, budget di campioni o controlli di addestramento"
+  },
+  "label": "Addestramento ESPLORATIVO esplicitamente etichettato; provenienza del training non certificata. Esperimento grezzo a 6 feature, non un posterior condizionato sulla forma d'onda.",
+  "new_simulations_during_training": 0,
+  "design": "Esperimento 4 vs 6 feature: stesse righe, stessi split, stesso budget di campioni. Le due feature morfologiche aggiunte sono l'unica differenza.",
+  "estimand": "Posterior condizionata al sottoinsieme di simulazioni che supera il QC stretto (simulatore valido). E' una selezione dichiarata, non un campionamento uniforme delle configurazioni.",
+  "order_of_checks": [
+    "verifica SHA256 degli archivi prima di qualunque pickle fidato",
+    "smoke test reale di sbi su dati sintetici (2 epoche, senza rejection sampling) PRIMA dello staging, come processo figlio con limite duro",
+    "staging in streaming con gate QC e split per gruppo",
+    "supporto del prior verificato su TUTTE le righe staged",
+    "ricalcolo del target a 200.1 s con la configurazione ufficiale fornita",
+    "addestramento delle due varianti",
+    "campionamento, export dei 28 parametri fisici (processo figlio con limite duro) e report",
+    "riverifica finale del ledger degli input protetti"
+  ],
+  "timeouts_and_lifecycle": {
+    "principio": "un prerequisito del training scientifico non puo dipendere dall'efficienza del rejection sampling; un run incompleto non puo dichiarare exit code 0",
+    "selftest": {
+      "walltime_s": 300,
+      "process": "processo figlio con limite duro; in-process solo dove setitimer esiste",
+      "rejection_sampling": "mai invocato: solo introspezione della firma di DirectPosterior.sample",
+      "normalized_posterior": "mai calcolato nel selftest",
+      "proposal_api": "decisa dalla firma installata: con pyknos.nflows (build_maf) sample(num_samples:int, context=None, batch_size=None) e forma di uscita [1, n, 28] con dimensione singleton documentata; con l'API moderna sample_shape la forma deve essere (n, 28). Flow incondizionati, contesti multi-osservazione e forme ambigue sono errori espliciti, nessun flatten arbitrario; chiamata e forma sono registrate nel report",
+      "synthetic_samples": "le proposal grezze restano sintetiche e non diventano mai campioni scientifici (scientific_samples_produced: false)"
+    },
+    "export": {
+      "walltime_s": 600,
+      "process": "processo figlio con limite duro; un limite scaduto e un fallimento esplicito",
+      "sampling": "campionamento della posterior corretta (rejection di DirectPosterior): nessun ritaglio, nessun campione sostitutivo, nessun allentamento del supporto, nessun fallback non etichettato",
+      "progress": "samples/<modello>/_progress.json aggiornato a ogni sotto-passo"
+    },
+    "normalized_scoring": {
+      "default_subset": 0,
+      "status_when_disabled": "not_computed (dichiarato, nessun valore inventato)",
+      "walltime_s_when_requested": 300,
+      "on_timeout": "fallimento esplicito, nessun fallback"
+    },
+    "slurm": {
+      "signal": "--signal=B:USR1@900 (anticipo 900 s prima del limite)",
+      "advance_signal_effect": "il launcher registra la richiesta e inoltra USR1 al pipeline, che chiude il processo figlio attivo e termina con stato terminale nonzero",
+      "term_handling": "TERM/INT registrano lo stato incompleto e inoltrano il segnale al pipeline; il pipeline ha handler propri per TERM/INT/USR1",
+      "prerequisites_fail_fast": "id job Slurm, attivazione ambiente, MPLCONFIGDIR, verifica SHA256/LF del pacchetto e test locali: al primo fallimento il pipeline NON parte e lo stato e `failed_prerequisites` con exit code nonzero",
+      "child_exit_code": "il codice reale del pipeline e scritto in pipeline_rc.txt dalla subshell che lo attende; il finalizzatore usa quel valore, non l'artefatto del wait interrotto dai trap",
+      "nonzero_never_rewritten": "un exit code non zero non viene mai riscritto a 0, qualunque sia lo stato",
+      "report_reserve_s": 900,
+      "stage_min_seconds": 60,
+      "finalizer": "finalize_run.py: unico punto che scrive job_exit.json e riconcilia l'exit code con run_status.json"
+    },
+    "signal_handling_limit": "gestione Python/finally: codice nativo che non torna all'interprete non puo essere chiuso gentilmente; il backstop resta TERM/KILL di Slurm piu il finalizzatore",
+    "training_ordering": "il modello viene salvato subito dopo il training; i diagnostici (anche opzionali e costosi) seguono, cosi i pesi appresi non si perdono se un diagnostico fallisce o scade",
+    "durable_state": [
+      "run_status.json aggiornato a ogni stadio e sotto-stadio",
+      "stages/<stadio>.json e stages/<stadio>.log per ogni processo figlio",
+      "stages/<stadio>_interrupted.json quando un segnale chiude lo stadio attivo",
+      "pipeline_rc.txt con il codice di uscita reale del pipeline",
+      "signal/*.json per i segnali ricevuti",
+      "job_exit.json con exit_code, state e incomplete"
+    ]
+  },
+  "theta": {
+    "n_parameters": 28,
+    "order_source": "PRIOR_CONTRACT.json (hash in FROZEN_SOURCES.json)",
+    "prior_source": "pickle fornito dal progetto",
+    "hash_mandatory": "l'hash SHA256 e obbligatorio nel percorso reale: --prior-sha256 e required sia nel launcher sia in train_posterior",
+    "log_prob_required": "il prior deve esporre log_prob (CustomIndependentJoint la eredita da sbi.utils.MultipleIndependent): la sua assenza e un errore, mai un ripiego uniforme",
+    "support": "supporto verificato su tutte le righe staged (train+validation+test) prima di addestrare; una riga fuori supporto interrompe il run"
+  },
+  "features": {
+    "temporal": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "morphological": [
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "order_6": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean",
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "semantics_verified_from_source": {
+      "burst_mean_fr_mean": "media sui burst di (rate medio del kernel di burst / altezza del picco): rapporto adimensionale in (0, 1].",
+      "burst_numsubpeaks_mean": "media di (numero di sottopicchi meno il picco principale), >= 0. Un valore negativo e non interpretabile.",
+      "note": "Il codice sorgente usa rumore gaussiano dal RNG globale in get_burst_subpeaks: lo stato RNG influisce sui sottopicchi."
+    },
+    "transforms": {
+      "burst_interval_mean": {
+        "kind": "log10",
+        "lower": 0.01,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_interval_cv": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_width_mean": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_offset_time_mean": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_mean_fr_mean": {
+        "kind": "log10",
+        "lower": 1e-06,
+        "upper": 1.000001,
+        "origin": "scelta dichiarata e approvata, coerente con il dominio (0,1]"
+      },
+      "burst_numsubpeaks_mean": {
+        "kind": "identity",
+        "lower": 0.0,
+        "upper": null,
+        "origin": "scelta dichiarata e approvata: conteggio >= 0, lo zero e legittimo"
+      }
+    },
+    "standardization": "media/deviazione standard calcolate SOLO sul train del modello; dimensione costante = errore fatale."
+  },
+  "quality_control": {
+    "early_stopped": "esplicitamente falso",
+    "duration_s": 200.1,
+    "duration_atol": 1e-06,
+    "min_bursts": 3,
+    "parameters": "28 valori finiti",
+    "features": "finite e dentro il dominio del contratto",
+    "reuse": "stessa logica di joint_screen/check_original, senza indebolimenti",
+    "reporting": "ogni riga esclusa e contata per motivo; nessun filtro silenzioso"
+  },
+  "splits": {
+    "rule": "SHA256 dei byte float64 di theta, primi 8 byte come uniforme",
+    "thresholds": [
+      0.7,
+      0.85
+    ],
+    "groups": "train/validation/test; lo stesso circuito fisico non compare in due split",
+    "heldout": "il pacchetto heldout ufficiale resta riservato: mai usato per training, scaler o early stopping; usato solo come metadato di configurazione per il target"
+  },
+  "training": {
+    "algorithm": "SNPE_C single round MAF, sbi0.22.0 CPU",
+    "max_epochs": 200,
+    "patience_epochs": 60,
+    "batch_size": 256,
+    "threads": 2,
+    "split": "external group train/validation via get_dataloaders; test excluded",
+    "all_train_rows_used": true,
+    "internal_random_split": false,
+    "early_stopping": "una sola chiamata sbi; l'early stopping e quello di sbi valutato sulla validazione dichiarata, con ripristino dei pesi migliori di validazione. Nessun early stopping esterno e nessun blocco ripreso.",
+    "model_saved_before_diagnostics": true,
+    "no_sampling_during_training": "il training non campiona nulla (in v1 campionava 2000 theta senza limiti e poi li scartava): il campionamento scientifico e solo lo stadio di export, con limite duro",
+    "best_validation_weights_restored": true,
+    "api_sources": [
+      "https://raw.githubusercontent.com/sbi-dev/sbi/v0.22.0/sbi/inference/base.py",
+      "https://raw.githubusercontent.com/sbi-dev/sbi/v0.22.0/sbi/inference/snpe/snpe_base.py"
+    ]
+  },
+  "scores": {
+    "primary_diagnostic": "log q(theta|x) del CONDITIONAL DENSITY ESTIMATOR, a blocchi, su coppie (theta, x) allineate; NON normalizzato rispetto alla troncatura del prior",
+    "secondary_diagnostic": "densita posteriore PROPRIA su un sottoinsieme deterministico e dichiarato (default 0 = non calcolata), una chiamata per osservazione perche sbi valuta il posteriore per una singola x; se richiesta, ha un limite di tempo e un suo timeout e un fallimento esplicito",
+    "separation": "i due diagnostici restano separati e non vengono mai fusi in un unico numero",
+    "comparison": "le due varianti condividono lo spazio dei 28 parametri, quindi il punteggio medio di densita e confrontabile come punteggio predittivo, con i caveat dichiarati",
+    "caveats": [
+      "le righe sono selezionate dal gate QC: non e una probabilita calibrata ne una validazione esterna",
+      "un punteggio migliore non dimostra la riproduzione di plateau, coda o risalite",
+      "non e una correzione di leakage: nessuno dei due modelli vede la split di test in addestramento"
+    ]
+  },
+  "support_diagnostics": {
+    "source": "SOLO split di train",
+    "content": [
+      "intervalli per feature in spazio standardizzato",
+      "frazione di righe di validazione/test interamente dentro l'intervallo congiunto del train",
+      "distanza nearest-neighbour congiunta (euclidea, spazio standardizzato) su un sottoinsieme deterministico, con la stessa statistica calcolata dentro il train come scala",
+      "per il target: distanza nearest-neighbour dal train e verifica di intervallo congiunto"
+    ],
+    "meaning": "Diagnostica descrittiva: non e una soglia di affidabilita ne una promessa di inferenza fuori supporto."
+  },
+  "target": {
+    "method": "compute_summary_features ufficiale con la configurazione di analisi fornita nel pacchetto heldout",
+    "duration_s": 200.1,
+    "seed": 20241121,
+    "status": "ipotesi di confronto documentata, non prova che ogni batch del training usasse la stessa configurazione",
+    "standardizer": "mai riusato lo standardizzatore 4D originale sulle 6 dimensioni",
+    "saved_for_reuse": [
+      "analysis_options.pickle",
+      "pop_rates.pickle",
+      "burst_stats.pickle",
+      "quality_profiles.npz",
+      "quality_summary.json"
+    ]
+  },
+  "sampling": {
+    "budget": "stesso numero di campioni e stesso seed per entrambe le varianti",
+    "export": "CSV con i 28 nomi fisici, inference.type e infer.log_prob (log q del density estimator)",
+    "no_cherry_picking": "nessuna selezione a posteriori dei campioni migliori",
+    "validation_before_write": "finitezza dei campioni e log q, e supporto del prior, verificati PRIMA di scrivere il CSV; un fallimento non produce il file",
+    "support": "l'inferenza fuori dal supporto osservato non e affidabile e non viene promessa",
+    "hard_timeout": "ogni export gira in un processo figlio con limite duro (default 600 s); un limite scaduto e un fallimento esplicito con stato durabile, non un risultato parziale",
+    "progress": "samples/<modello>/_progress.json registra l'ultimo sotto-passo raggiunto"
+  },
+  "posterior_predictive": {
+    "stage": "separato ed esplicito (avvia_ppc_morfologico.sh)",
+    "model_source": "--model-dir: prior letto dal posterior.pickle del modello, non dalla cartella dei campioni",
+    "params": "data_utils.fill_params_dict con ritorno a dizionario; seme scritto in params_settings.random_seed",
+    "duration": "params_settings.sim_time deve valere 200.1 s e t_end = 200.1 e passato esplicitamente all'analisi",
+    "analysis_config": "analysis_options.pickle salvato dal target; nessun analysis_window sovrascritto a mano",
+    "morphology": "quality_core/legacy_core congelati: analyze sul candidato e compare contro il profilo del riferimento",
+    "failures": "stato per candidato, trap di finalizzazione, report di ogni fallimento",
+    "preflight": "modalita --preflight senza simulazioni; il launcher rifiuta run non completati",
+    "unverified": "lo stadio non e stato eseguito in questo ambiente: resta PENDING finche non gira davvero",
+    "v2_scope": "gli script PPC (avvia_ppc_morfologico.sh, lancio_ppc_morfologico.slurm) sono byte-identici al v1: il loro ciclo di vita NON e stato corretto da questa riparazione e non e coperto dai test di questo pacchetto"
+  },
+  "limits": [
+    "Provenienza di tutti i batch del training originale non verificata.",
+    "training.zip non contiene waveform grezze: 6 feature non sono un condizionamento completo sulla forma.",
+    "Un unico riferimento reale: nessuna generalizzazione ad altri organoidi.",
+    "Le tolleranze morfologiche esplorative non sono intervalli biologicamente validati.",
+    "La split interna di sbi non e sostituibile con una validazione esterna verificata offline: la selezione e guidata dalla validazione dichiarata, ma un 15% delle righe di train resta escluso dai gradienti.",
+    "Nessuna esecuzione reale di sbi/AutoMIND e avvenuta in questo ambiente: il pacchetto e verificato per costruzione e con test offline.",
+    "Il limite duro dell'export (default 600 s) e una scelta di robustezza, non una stima: se il rejection della posterior e troppo lento l'export fallisce con stato esplicito e nessun CSV parziale.",
+    "bash.exe non e nel runtime di preparazione, ma il suo sh.exe e bash 5.2: gli script sono verificati con sh -n e con un test di ciclo di vita reale su una copia con stub. L'esecuzione reale su Slurm (sbatch, TERM/KILL del scheduler) resta HPC-only.",
+    "La gestione dei segnali e Python/finally: non promette la chiusura gentile di codice nativo che non ritorna all'interprete; il backstop e TERM/KILL di Slurm piu il finalizzatore che riconcilia l'exit code.",
+    "Lo stadio PPC e quello del v1, non corretto: un PPC incompleto puo ancora scrivere 0 in ppc/job_exit_ppc.json. Non e un percorso di questa riparazione e non viene dichiarato sistemato."
+  ]
+}

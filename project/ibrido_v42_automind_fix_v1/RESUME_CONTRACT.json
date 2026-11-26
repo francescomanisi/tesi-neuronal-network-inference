@@ -1,0 +1,26 @@
+{
+  "run": "/scratch1/fmanisi/automind_sara_test/ibrido_v42_automind/20261015T155507Z_Myh2wp",
+  "results_sha256": "c4cfbc96652e1299cdec3ce21df4c6456a7582d832ba732c01e3e986b48a0df0",
+  "code_sha256": {
+    "hybrid.py": "70bf5b96f0eff1b37bbad8b82b9976b800f304b775edfbde9a4ed8d3cc0f5d1b",
+    "experiment.py": "d052740b203c2caf5e35da32c2eb0e8a24ff905cd572640165630af2d7bcd1dc",
+    "backend.py": "3f9ce569eaae82ecdafe02f780e921492a3de60e094d7ea6047510d70c796c49",
+    "spikes_summary_official.py": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7",
+    "detector_v42.py": "4d9445eaa78f00e4d35285f8a5f0cbdba73c710f2dadf36e10ed186949c83468",
+    "procedura.py": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00"
+  },
+  "config": {
+    "bin_s": 0.1,
+    "smoothing_sigma_s": 0.05,
+    "baseline_window_s": 60.0,
+    "baseline_percentile": 20.0,
+    "drop_fraction": 0.8,
+    "dwell_s": 0.2,
+    "support_window_s": 0.15,
+    "minimum_active_channels": 2,
+    "sensitivity_drop_fractions": [
+      0.6,
+      0.9
+    ]
+  }
+}

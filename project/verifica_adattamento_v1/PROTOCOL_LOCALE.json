@@ -1,0 +1,503 @@
+{
+  "protocol": "verifica_adattamento_0018_1",
+  "objective": "verifica dell'adattamento attorno alla theta 0018: curva dose-risposta dichiarata (b, tau_w, b+tau_w, a oltre il prior, v_reset, Ipop.Q_gi; 15 configurazioni + centro) su 7 coppie di semi appaiate (le stesse della validazione del round locale), selezione sul fronte di Pareto ordinata per FORMA, replica dei 3 migliori + centro su 7 coppie nuove. NESSUN training e NESSUN nuovo posterior",
+  "new_training": false,
+  "new_posterior": false,
+  "new_theta_search": false,
+  "new_simulations": true,
+  "outside_prior_configs": [
+    "dose_a_p12",
+    "dose_a_p25"
+  ],
+  "n_tasks_max": 140,
+  "reused_definitions": {
+    "round_protocol": "2c75a0aea74ea40a0f1cfb6e49ca97f4f97e90e93031f9f041d4f1e02e0ed257",
+    "audit_contract": "54b6c5276c2fefe4bde8d57f71ed70c33c0580faebc5eb66506e8a869d10c7e2"
+  },
+  "center": {
+    "task": "pert_c06_s010_0018",
+    "role": "center_0018",
+    "reason": "theta 0018 del round mirato (compromesso di Pareto con background piu' quieto): centro della sensitivity locale one-at-a-time."
+  },
+  "oat": {
+    "design": "dose_response",
+    "configs": [
+      {
+        "config_id": "dose_b_p05",
+        "family": "b",
+        "label": "b +5%",
+        "steps": [
+          [
+            18,
+            0.05
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b_p10",
+        "family": "b",
+        "label": "b +10%",
+        "steps": [
+          [
+            18,
+            0.1
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b_p20",
+        "family": "b",
+        "label": "b +20%",
+        "steps": [
+          [
+            18,
+            0.2
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b_p40",
+        "family": "b",
+        "label": "b +40%",
+        "steps": [
+          [
+            18,
+            0.4
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b_p60",
+        "family": "b",
+        "label": "b +60%",
+        "steps": [
+          [
+            18,
+            0.6
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_tw_p10",
+        "family": "tau_w",
+        "label": "tau_w +10%",
+        "steps": [
+          [
+            19,
+            0.1
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_tw_p25",
+        "family": "tau_w",
+        "label": "tau_w +25%",
+        "steps": [
+          [
+            19,
+            0.25
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b20_tw10",
+        "family": "b+tau_w",
+        "label": "b +20%, tau_w +10%",
+        "steps": [
+          [
+            18,
+            0.2
+          ],
+          [
+            19,
+            0.1
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_b40_tw25",
+        "family": "b+tau_w",
+        "label": "b +40%, tau_w +25%",
+        "steps": [
+          [
+            18,
+            0.4
+          ],
+          [
+            19,
+            0.25
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_a_p12",
+        "family": "a (oltre il prior)",
+        "label": "a +12,5% (oltre il prior)",
+        "steps": [
+          [
+            17,
+            0.125
+          ]
+        ],
+        "outside_prior": true
+      },
+      {
+        "config_id": "dose_a_p25",
+        "family": "a (oltre il prior)",
+        "label": "a +25% (oltre il prior)",
+        "steps": [
+          [
+            17,
+            0.25
+          ]
+        ],
+        "outside_prior": true
+      },
+      {
+        "config_id": "dose_vreset_p10",
+        "family": "v_reset",
+        "label": "v_reset +10%",
+        "steps": [
+          [
+            14,
+            0.1
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_vreset_p20",
+        "family": "v_reset",
+        "label": "v_reset +20%",
+        "steps": [
+          [
+            14,
+            0.2
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_iqgi_p10",
+        "family": "Ipop.Q_gi",
+        "label": "Ipop.Q_gi +10%",
+        "steps": [
+          [
+            27,
+            0.1
+          ]
+        ],
+        "outside_prior": false
+      },
+      {
+        "config_id": "dose_iqgi_p20",
+        "family": "Ipop.Q_gi",
+        "label": "Ipop.Q_gi +20%",
+        "steps": [
+          [
+            27,
+            0.2
+          ]
+        ],
+        "outside_prior": false
+      }
+    ],
+    "step_unit": "frazione della larghezza ORIGINALE del prior per dimensione",
+    "space": "box unitario del prior verificato: u = (theta - low) / (high - low)",
+    "dimensions": 28,
+    "expected_configs": 16,
+    "max_configs": 16,
+    "rationale": "round locale 0018: Epop.b +2,5% migliorava forma (dS -0,57) e tempi (dT -0,74) in screening ma non e' stato validato; tau_w, v_reset e Ipop.Q_gi erano le altre direzioni favorevoli alla forma. `a` (adattamento sotto soglia) e' GIA' al limite superiore del prior in 0018: si prova oltre il limite, dichiarandolo",
+    "clamp": "NESSUN clamp: un passo dichiarato dentro il prior che ne uscisse e' un errore del piano; i passi oltre il prior sono ammessi SOLO dove `outside_prior` e' True e sono marcati in ogni output",
+    "omit_rule": "una configurazione con theta identica a un'altra o al centro e' OMESSA con motivo esplicito: nessun riempimento e nessuna sostituzione",
+    "integer_constraint": "il prior dichiara TUTTE le 28 marginali come Uniform a supporto finito: nessun vincolo intero/categorico e' dichiarato, quindi non viene applicata alcuna coercizione nuova. La conversione canonica (data_utils.fill_params_dict) resta l'unica usata, come nei round precedenti",
+    "metrics": "effetto misurato sugli assi T, S, L, G, D per dose",
+    "nature": "curva dose-risposta su poche direzioni dichiarate: NON e' una ricerca globale, non e' un campione da un posterior; le due combinazioni b+tau_w sono l'unica prova di interazione"
+  },
+  "screening": {
+    "generator_seed": 20261007,
+    "n_pairs": 7,
+    "expected_pairs": [
+      [
+        1588763851,
+        427182710
+      ],
+      [
+        1562524087,
+        2092349115
+      ],
+      [
+        918007281,
+        1080243662
+      ],
+      [
+        1164828121,
+        1951966482
+      ],
+      [
+        397540482,
+        708476473
+      ],
+      [
+        1434733224,
+        921258473
+      ],
+      [
+        1229804317,
+        579116834
+      ]
+    ],
+    "max_tasks": 112,
+    "range": [
+      1,
+      2147483647
+    ],
+    "paired": "la stessa lista di 7 coppie di semi e' usata per TUTTE le configurazioni (disegno appaiato); sono le coppie di validazione del round locale, verificate contro `expected_pairs` prima di simulare",
+    "disjoint": "nessuna coppia nuova puo' coincidere con una coppia del piano sorgente, con una coppia del run multi-seme precedente, con un'altra coppia nuova o con un ID gia' usato",
+    "propagation": "entrambi i semi sono scritti in params_settings del task (random_seed e batch_seed) e verificati nel params_input.pickle consumato dal worker",
+    "variation": "SOLO theta cambia fra le configurazioni (una dimensione alla volta): durata 200.1 s, simulatore e configurazione di analisi restano quelli originali"
+  },
+  "validation": {
+    "generator_seed": 20261008,
+    "n_pairs": 7,
+    "max_tasks": 28,
+    "range": [
+      1,
+      2147483647
+    ],
+    "paired": "la stessa lista di 7 coppie di semi e' usata per il centro e per ogni candidato selezionato (disegno appaiato): il confronto e' per-seme contro il centro sugli stessi semi",
+    "disjoint": "nessuna coppia di validazione puo' coincidere con una coppia dello screening, con una coppia del piano sorgente, con una coppia del run multi-seme precedente o con un'altra coppia",
+    "selection_immutable": "la selezione e' congelata in `selection.json` PRIMA che parta la validazione; un resume che trovasse un file alterato viene RIFIUTATO e il run non viene toccato",
+    "skip_if_no_candidates": "se nessun candidato supera l'idoneita' di screening la fase B e' SALTATA con motivo esplicito: non si eseguono 7 task del solo centro senza un confronto",
+    "primary_comparison": "il confronto finale e' solo sui 7 semi di validazione, per-asse e appaiato contro il centro; le metriche dello screening NON vengono raggruppate con la validazione",
+    "significance": "con 7 coppie appaiate NON si dichiara significativita' statistica: si riportano mediana/IQR delle differenze e n"
+  },
+  "selection": {
+    "axes": [
+      "T",
+      "S",
+      "L",
+      "G",
+      "D"
+    ],
+    "exclude_center": true,
+    "eligibility": {
+      "all_planned_screening_runs_analyzed": true,
+      "min_accepted_epochs_per_run": 3,
+      "required_finite": [
+        "temporal_max",
+        "shape_distance",
+        "late_area_fraction",
+        "gap_median_over_peak",
+        "duty_fraction"
+      ]
+    },
+    "components": {
+      "T": "temporal_max (definizione congelata del Job 1, errore temporale massimo)",
+      "S": "shape_distance (definizione congelata del Job 1, distanza a pesi uguali)",
+      "L": "abs(late_area_fraction - riferimento) / 0.1",
+      "G": "abs(gap_median_over_peak - riferimento) / 0.05",
+      "D": "abs(duty_fraction - riferimento) / 0.05"
+    },
+    "config_axes": "mediana su tutte le 7 repliche della fase A pianificate",
+    "pareto": "fronte non dominato sui 5 assi (T, S, L, G, D); un candidato domina un altro se e' <= su TUTTI gli assi e < su almeno uno",
+    "rank": "distanza di forma S, poi massimo degli assi, poi somma, poi ID: la FORMA e' l'obiettivo, tempi e fondo entrano come vincolo del fronte (lezione del round locale, dove il rank per massimo aveva diluito S)",
+    "max_selected": 3,
+    "no_fill": "nessun candidato dominato viene aggiunto per riempire i posti",
+    "labels": "T e S sono gli assi congelati del Job 1; L, G e D sono SCALE ESPLORATIVE dichiarate QUI, prima di vedere i dati. Le etichette vecchie (T<1, S<1) restano separate e non cambiano significato",
+    "immutability": "`selection.json` scritto una sola volta prima della validazione, con hash del contenuto; un resume lo ricalcola dai record di screening e RIFIUTA qualunque divergenza",
+    "divergence_policy": "una selezione congelata COERENTE con se stessa (campo sha256 = hash del contenuto) non viene MAI riscritta: se i record di screening non la riproducono piu' (es. una traccia e' andata persa dopo la selezione) la selezione APPROVATA viene riusata, la divergenza e' registrata in `selection_divergence.json` e il run resta `partial_for_review`. Un file invece INCOERENTE o illeggibile fa fallire il resume con `SelectionError` e non viene toccato."
+  },
+  "analysis": {
+    "official_features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean",
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "temporal_features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "temporal_threshold": 1.0,
+    "shape_distance_threshold": 1.0,
+    "reverb": "definizione congelata del Job 1 (round_protocol.REVERB)",
+    "background": "definizione congelata del Job 1B (audit_contract.BACKGROUND)",
+    "event": "definizione congelata del Job 1B (audit_contract.EVENT)",
+    "denominators": "ogni conteggio riporta il denominatore per stadio e per asse; nessuna esclusione favorevole, un dato mancante resta null con motivo e mai zero",
+    "reference_role": "il riferimento del piano e' il confronto descrittivo, NON una realizzazione indipendente",
+    "arm_labels": {
+      "screen": "screening",
+      "valid": "validazione"
+    },
+    "retry_policy": {
+      "definitive": [
+        "analyzed",
+        "insufficient_bursts",
+        "early_stopped",
+        "missing_features",
+        "features_out_of_domain"
+      ],
+      "retryable": [
+        "timeout",
+        "not_run_deadline",
+        "simulation_error",
+        "simulator_empty_return",
+        "duration_mismatch",
+        "duration_contract_mismatch",
+        "interrupted"
+      ],
+      "max_attempts_total": 2,
+      "attempts_counter": "gli AVVII REALI sono contati in `attempts/<task>/starts.json`; `not_run_deadline` non conta e un archivio senza un nuovo lancio non consuma un tentativo",
+      "note": "gli stati definitivi non vengono MAI rieseguiti; un tentativo incompleto/fallito tecnicamente viene ritentato fino a `max_attempts_total` AVVII reali, archiviando prima i file del tentativo precedente sotto `attempts/`; nessun risultato finito viene sovrascritto. Un task la cui PREPARAZIONE fallisce non viene mai inviato al simulatore e resta non terminale."
+    }
+  },
+  "resources": {
+    "partition": "ulow",
+    "cpus": 4,
+    "memory": "24G",
+    "hours": 6,
+    "soft_budget_hours": 5,
+    "threads_per_worker": 1,
+    "blas_threads": 1,
+    "per_task_timeout_s": 3000.0,
+    "estimate": "fino a 140 task (112 della fase A + 28 della replica); il round locale ha fatto 187 task in 2 h 30 min con 4 worker, quindi circa 2 h; il timeout per task (3000 s) e' l'allowance documentata del pool del Job 1 e NON cambia la fisica del simulatore",
+    "no_work_on_login": "sul nodo di login solo controlli in lettura: integrita' del pacchetto (SHA256/LF), dry-plan sul piano reale e import dei moduli; nessun carico NumPy sui dati",
+    "out_root_default": "/scratch1/fmanisi/automind_sara_test/verifica_adattamento"
+  },
+  "guards": {
+    "input_read_only": "piano, run di riferimento, run multi-seme e run di audit sono di sola lettura",
+    "output_disjoint": "la cartella di output non puo' coincidere con gli input ne' esserne antenata o discendente: il controllo precede ogni scrittura (assert_run_disjoint) e copre anche i run multi-seme/audit",
+    "immutable_code": "copia del codice nel run verificata con SHA256SUMS + terminatori LF",
+    "resume": "fingerprint di input/parametri/prior/codice/protocollo/piano; i task con esito definitivo NON vengono rieseguiti; un tentativo incompleto non sovrascrive un risultato finito; la selezione congelata viene verificata e un file alterato fa fallire il resume",
+    "screening_gate": "nessuna selezione ne' validazione finche' OGNI task di screening pianificato non e' terminale; con un budget globale esaurito il run si ferma in `partial` e al resume riprende lo screening prima della selezione",
+    "prepare_gate": "un task la cui preparazione (theta + semi + durata) fallisce NON viene mandato al simulatore: il motivo finisce in `<stage>_prepare_failures.json` e il task resta non terminale per il gate",
+    "cached_params": "un `params_input.pickle` viene riusato solo dopo la verifica del contenuto: hash registrato, `theta_sha256` del piano, entrambi i semi e confronto scalare con una ricostruzione dei parametri dal piano; un cache rifiutato e' archiviato prima della riscrittura",
+    "partial_content": "un checkpoint parziale contiene TUTTO il lavoro completato: una riga di metrica per ogni task pianificato di ogni stadio avviato, riassunti, CSV per stadio, figure con slot mancanti dichiarati e manifest",
+    "required_outputs": "un successo pulito richiede gli output obbligatori: stati tecnici, errori di metrica, tracce assenti su task completati o file `metrics.json`/`features/<task>.json` mancanti rendono il run `partial_for_review`",
+    "signals": "USR1/TERM/INT diventano richieste di stop durabili; lo stato incompleto non puo' uscire con 0",
+    "no_all_trace_retention": "le metriche si calcolano in streaming: le tracce complete non vengono trattenute oltre la vista per-seme dichiarata; le figure vengono chiuse",
+    "json_null": "JSON con allow_nan=False; un non finito diventa null con registro",
+    "language": "il rapporto dichiara se gli input sono il run HPC reale o una fixture sintetica; le prove sintetiche NON sono misure reali"
+  },
+  "export": {
+    "order": "prima lo stato finale (run_status.json + job_exit.json), poi l'archivio condiviso: l'archivio contiene l'esito reale",
+    "name": "report_adattamento_da_condividere.tar.gz",
+    "failure": "se l'export fallisce il processo esce NON zero e la diagnostica resta",
+    "diagnostic": "un guasto produce report_adattamento_diagnostica.tar.gz",
+    "raw_traces": "le tracce di rate compresse dei task restano sul run HPC; manifest_paths.json elenca percorso, byte e sha256 per il recupero mirato"
+  },
+  "thresholds": {
+    "declared_before_run": true,
+    "note": "NESSUNA soglia di successo nuova: T e S riusano le soglie congelate del Job 1 (temporale < 1.0, distanza di forma < 1.0) e restano flag descrittivi. L, G e D sono SCALE ESPLORATIVE di selezione dichiarate prima del run e NON sono criteri di successo biologico."
+  },
+  "six_features": [
+    "burst_interval_mean",
+    "burst_interval_cv",
+    "burst_width_mean",
+    "burst_offset_time_mean",
+    "burst_mean_fr_mean",
+    "burst_numsubpeaks_mean"
+  ],
+  "new_feature_keys": [
+    "rise_10_90_s",
+    "decay_90_10_s",
+    "width_50_s",
+    "late_area_fraction",
+    "occupancy80_first_second",
+    "time_above50_postpeak_s",
+    "tail_level_2p5_3",
+    "relpow_0.5_1Hz",
+    "relpow_1_2Hz",
+    "relpow_2_4Hz",
+    "relpow_4_8Hz",
+    "reverb_count",
+    "reverb_max_height",
+    "reverb_first_time_s",
+    "reverb_mean_spacing_s"
+  ],
+  "spectral": {
+    "bands_hz": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        2.0,
+        4.0
+      ],
+      [
+        4.0,
+        8.0
+      ]
+    ],
+    "denominator_hz": [
+      0.5,
+      8.0
+    ],
+    "window": "hann",
+    "segment_s": 4.096,
+    "overlap_fraction": 0.5,
+    "detrend": "constant",
+    "sampling_hz": 1000.0
+  },
+  "reverb": {
+    "profile_grid_s": [
+      -1.0,
+      3.0
+    ],
+    "window_s": [
+      0.6,
+      2.5
+    ],
+    "min_height": 0.3,
+    "min_prominence": 0.1,
+    "min_separation_s": 0.25,
+    "definition": "massimi locali del profilo mediano normalizzato ((rate-baseline)/ampiezza) nella finestra, con altezza > 0.3, prominenza >= 0.1 e separazione minima 0.25 s fra picchi accettati",
+    "prominence": "prominenza topografica calcolata sul profilo completo; nessun aggiustamento dopo aver visto i dati",
+    "fallback": "NESSUN ripiego: se il profilo mediano QC non esiste (nessuna epoca accettata) il conteggio e' null con motivo. Usare una singola epoca cambierebbe la metrica definita.",
+    "profile_pipeline": "il profilo e' ricalcolato dalla traccia con quality_core, con la stessa pipeline per riferimento e simulazioni; un profilo salvato in precedenza e' solo un controllo di coerenza e la differenza resta registrata (mai usato come valore)",
+    "status": "esplorativo"
+  },
+  "distance": {
+    "scales": {
+      "rise_10_90_s": 0.05,
+      "decay_90_10_s": 0.05,
+      "width_50_s": 0.05,
+      "late_area_fraction": 0.1,
+      "occupancy80_first_second": 0.1,
+      "time_above50_postpeak_s": 0.5,
+      "tail_level_2p5_3": 0.1,
+      "reverb_count": 1.0,
+      "reverb_max_height": 0.1,
+      "relpow_0.5_1Hz": 0.05,
+      "relpow_1_2Hz": 0.05,
+      "relpow_2_4Hz": 0.05,
+      "relpow_4_8Hz": 0.05
+    },
+    "rule": "distanza a pesi uguali su feature di forma, con scale fisiche dichiarate prima di vedere i risultati; nessun peso ottimizzato dopo"
+  },
+  "joint_check": {
+    "temporal_threshold": 1.0,
+    "shape_distance_threshold": 1.0,
+    "rule": "un task e' 'temporalmente compatibile' se TUTTI e 4 gli errori di screening temporali (scale congelate del contratto) sono < 1.0; e' 'vicino sulla forma' se la distanza a pesi uguali < 1.0; e' 'compatibile congiunto' se valgono entrambe",
+    "note": "flag descrittivo dichiarato PRIMA del run: NON e' un criterio di successo, non prova il supporto congiunto e non autorizza a dichiarare un miglioramento morfologico generale. I task con feature mancanti restano nel denominatore delle esclusioni."
+  }
+}

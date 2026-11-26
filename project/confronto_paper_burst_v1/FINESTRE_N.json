@@ -1,0 +1,149 @@
+{
+ "status": "annotazioni a conteggio gia esposte (sviluppo)",
+ "windows": [
+  {
+   "window_id": "N18",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-11T14-18-26i23252_CTRL_N_DIV15_BASELINE.dat",
+   "start_s": 130.0,
+   "end_s": 150.0,
+   "manual_count": 2,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N08",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-11T14-18-26i23252_CTRL_N_DIV15_BASELINE.dat",
+   "start_s": 210.0,
+   "end_s": 230.0,
+   "manual_count": 1,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N10",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-11T14-18-26i23252_CTRL_N_DIV15_BASELINE.dat",
+   "start_s": 460.0,
+   "end_s": 480.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N04",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-12T09-50-55i23252_CTRL_N_DIV16_BASELINE.dat",
+   "start_s": 180.0,
+   "end_s": 200.0,
+   "manual_count": 4,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N16",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-12T09-50-55i23252_CTRL_N_DIV16_BASELINE.dat",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "manual_count": 6,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N11",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-12T09-50-55i23252_CTRL_N_DIV16_BASELINE.dat",
+   "start_s": 460.0,
+   "end_s": 480.0,
+   "manual_count": 1,
+   "uncertain": 3
+  },
+  {
+   "window_id": "N05",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-13T10-41-34i23252_CTRL_N_DIV17_BASELINE.dat",
+   "start_s": 250.0,
+   "end_s": 270.0,
+   "manual_count": 2,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N14",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-13T10-41-34i23252_CTRL_N_DIV17_BASELINE.dat",
+   "start_s": 350.0,
+   "end_s": 370.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N17",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-13T10-41-34i23252_CTRL_N_DIV17_BASELINE.dat",
+   "start_s": 410.0,
+   "end_s": 430.0,
+   "manual_count": 6,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N15",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-14T14-57-27i23252_CTRL_N_DIV18_BASELINE.dat",
+   "start_s": 190.0,
+   "end_s": 210.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N12",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-14T14-57-27i23252_CTRL_N_DIV18_BASELINE.dat",
+   "start_s": 400.0,
+   "end_s": 420.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N03",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-14T14-57-27i23252_CTRL_N_DIV18_BASELINE.dat",
+   "start_s": 520.0,
+   "end_s": 540.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N07",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-16T10-06-58i23252_CTRL_N_DIV20_BASELINE.dat",
+   "start_s": 270.0,
+   "end_s": 290.0,
+   "manual_count": 4,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N01",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-16T10-06-58i23252_CTRL_N_DIV20_BASELINE.dat",
+   "start_s": 440.0,
+   "end_s": 460.0,
+   "manual_count": 5,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N06",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-16T10-06-58i23252_CTRL_N_DIV20_BASELINE.dat",
+   "start_s": 550.0,
+   "end_s": 570.0,
+   "manual_count": 5,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N02",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-17T09-48-22i23252_CTRL_N_DIV21_BASELINE.dat",
+   "start_s": 700.0,
+   "end_s": 720.0,
+   "manual_count": 4,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N13",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-17T09-48-22i23252_CTRL_N_DIV21_BASELINE.dat",
+   "start_s": 1430.0,
+   "end_s": 1450.0,
+   "manual_count": 3,
+   "uncertain": 0
+  },
+  {
+   "window_id": "N09",
+   "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-17T09-48-22i23252_CTRL_N_DIV21_BASELINE.dat",
+   "start_s": 1750.0,
+   "end_s": 1770.0,
+   "manual_count": 2,
+   "uncertain": 0
+  }
+ ]
+}

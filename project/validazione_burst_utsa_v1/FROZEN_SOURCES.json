@@ -1,0 +1,23 @@
+{
+  "source": "project/inventario_utsa_v1",
+  "policy": "copied source text, LF normalized only",
+  "files": {
+    "quality_core.py": {
+      "source_sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084",
+      "package_sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084"
+    },
+    "legacy_core.py": {
+      "source_sha256": "24cb08e082beeb2d01e0df93a48aaeddef688cab508d0274d07604b78a44782b",
+      "package_sha256": "24cb08e082beeb2d01e0df93a48aaeddef688cab508d0274d07604b78a44782b"
+    },
+    "json_safe.py": {
+      "source_sha256": "5f2121f8245a5e3d6ec010e3fbe16535993a99fe272fc868e0180fe75398097a",
+      "package_sha256": "5f2121f8245a5e3d6ec010e3fbe16535993a99fe272fc868e0180fe75398097a"
+    },
+    "verifica_pacchetto.py": {
+      "source_sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5",
+      "package_sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5"
+    }
+  },
+  "spiq_io": "reader functions extracted without scientific changes; default 200.1 literal replaces module constant"
+}

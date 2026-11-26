@@ -1,0 +1,185 @@
+{
+  "version": "posterior_morfologico_1",
+  "correction_cycle": "consolidated_corrections_1",
+  "label": "Addestramento ESPLORATIVO esplicitamente etichettato; provenienza del training non certificata. Esperimento grezzo a 6 feature, non un posterior condizionato sulla forma d'onda.",
+  "new_simulations_during_training": 0,
+  "design": "Esperimento 4 vs 6 feature: stesse righe, stessi split, stesso budget di campioni. Le due feature morfologiche aggiunte sono l'unica differenza.",
+  "estimand": "Posterior condizionata al sottoinsieme di simulazioni che supera il QC stretto (simulatore valido). E' una selezione dichiarata, non un campionamento uniforme delle configurazioni.",
+  "order_of_checks": [
+    "verifica SHA256 degli archivi prima di qualunque pickle fidato",
+    "smoke test reale di sbi su dati sintetici (2 epoche) PRIMA dello staging",
+    "staging in streaming con gate QC e split per gruppo",
+    "supporto del prior verificato su TUTTE le righe staged",
+    "ricalcolo del target a 200.1 s con la configurazione ufficiale fornita",
+    "addestramento delle due varianti",
+    "campionamento, export dei 28 parametri fisici e report",
+    "riverifica finale del ledger degli input protetti"
+  ],
+  "theta": {
+    "n_parameters": 28,
+    "order_source": "PRIOR_CONTRACT.json (hash in FROZEN_SOURCES.json)",
+    "prior_source": "pickle fornito dal progetto",
+    "hash_mandatory": "l'hash SHA256 e obbligatorio nel percorso reale: --prior-sha256 e required sia nel launcher sia in train_posterior",
+    "log_prob_required": "il prior deve esporre log_prob (CustomIndependentJoint la eredita da sbi.utils.MultipleIndependent): la sua assenza e un errore, mai un ripiego uniforme",
+    "support": "supporto verificato su tutte le righe staged (train+validation+test) prima di addestrare; una riga fuori supporto interrompe il run"
+  },
+  "features": {
+    "temporal": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "morphological": [
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "order_6": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean",
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "semantics_verified_from_source": {
+      "burst_mean_fr_mean": "media sui burst di (rate medio del kernel di burst / altezza del picco): rapporto adimensionale in (0, 1].",
+      "burst_numsubpeaks_mean": "media di (numero di sottopicchi meno il picco principale), >= 0. Un valore negativo e non interpretabile.",
+      "note": "Il codice sorgente usa rumore gaussiano dal RNG globale in get_burst_subpeaks: lo stato RNG influisce sui sottopicchi."
+    },
+    "transforms": {
+      "burst_interval_mean": {
+        "kind": "log10",
+        "lower": 0.01,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_interval_cv": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_width_mean": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_offset_time_mean": {
+        "kind": "log10",
+        "lower": 0.0001,
+        "upper": null,
+        "origin": "x_bounds_and_transforms ufficiale"
+      },
+      "burst_mean_fr_mean": {
+        "kind": "log10",
+        "lower": 1e-06,
+        "upper": 1.000001,
+        "origin": "scelta dichiarata e approvata, coerente con il dominio (0,1]"
+      },
+      "burst_numsubpeaks_mean": {
+        "kind": "identity",
+        "lower": 0.0,
+        "upper": null,
+        "origin": "scelta dichiarata e approvata: conteggio >= 0, lo zero e legittimo"
+      }
+    },
+    "standardization": "media/deviazione standard calcolate SOLO sul train del modello; dimensione costante = errore fatale."
+  },
+  "quality_control": {
+    "early_stopped": "esplicitamente falso",
+    "duration_s": 200.1,
+    "duration_atol": 1e-06,
+    "min_bursts": 3,
+    "parameters": "28 valori finiti",
+    "features": "finite e dentro il dominio del contratto",
+    "reuse": "stessa logica di joint_screen/check_original, senza indebolimenti",
+    "reporting": "ogni riga esclusa e contata per motivo; nessun filtro silenzioso"
+  },
+  "splits": {
+    "rule": "SHA256 dei byte float64 di theta, primi 8 byte come uniforme",
+    "thresholds": [
+      0.7,
+      0.85
+    ],
+    "groups": "train/validation/test; lo stesso circuito fisico non compare in due split",
+    "heldout": "il pacchetto heldout ufficiale resta riservato: mai usato per training, scaler o early stopping; usato solo come metadato di configurazione per il target"
+  },
+  "training": {
+    "algorithm": "SNPE_C single round MAF, sbi0.22.0 CPU",
+    "max_epochs": 200,
+    "patience_epochs": 60,
+    "batch_size": 256,
+    "threads": 2,
+    "split": "external group train/validation via get_dataloaders; test excluded",
+    "all_train_rows_used": true,
+    "internal_random_split": false,
+    "best_validation_weights_restored": true,
+    "api_sources": [
+      "https://raw.githubusercontent.com/sbi-dev/sbi/v0.22.0/sbi/inference/base.py",
+      "https://raw.githubusercontent.com/sbi-dev/sbi/v0.22.0/sbi/inference/snpe/snpe_base.py"
+    ]
+  },
+  "scores": {
+    "primary_diagnostic": "log q(theta|x) del CONDITIONAL DENSITY ESTIMATOR, a blocchi, su coppie (theta, x) allineate; NON normalizzato rispetto alla troncatura del prior",
+    "secondary_diagnostic": "densita posteriore PROPRIA su un sottoinsieme deterministico e dichiarato (default 128 righe di test), una chiamata per osservazione perche sbi valuta il posteriore per una singola x",
+    "separation": "i due diagnostici restano separati e non vengono mai fusi in un unico numero",
+    "comparison": "le due varianti condividono lo spazio dei 28 parametri, quindi il punteggio medio di densita e confrontabile come punteggio predittivo, con i caveat dichiarati",
+    "caveats": [
+      "le righe sono selezionate dal gate QC: non e una probabilita calibrata ne una validazione esterna",
+      "un punteggio migliore non dimostra la riproduzione di plateau, coda o risalite",
+      "non e una correzione di leakage: nessuno dei due modelli vede la split di test in addestramento"
+    ]
+  },
+  "support_diagnostics": {
+    "source": "SOLO split di train",
+    "content": [
+      "intervalli per feature in spazio standardizzato",
+      "frazione di righe di validazione/test interamente dentro l'intervallo congiunto del train",
+      "distanza nearest-neighbour congiunta (euclidea, spazio standardizzato) su un sottoinsieme deterministico, con la stessa statistica calcolata dentro il train come scala",
+      "per il target: distanza nearest-neighbour dal train e verifica di intervallo congiunto"
+    ],
+    "meaning": "Diagnostica descrittiva: non e una soglia di affidabilita ne una promessa di inferenza fuori supporto."
+  },
+  "target": {
+    "method": "compute_summary_features ufficiale con la configurazione di analisi fornita nel pacchetto heldout",
+    "duration_s": 200.1,
+    "seed": 20241121,
+    "status": "ipotesi di confronto documentata, non prova che ogni batch del training usasse la stessa configurazione",
+    "standardizer": "mai riusato lo standardizzatore 4D originale sulle 6 dimensioni",
+    "saved_for_reuse": [
+      "analysis_options.pickle",
+      "pop_rates.pickle",
+      "burst_stats.pickle",
+      "quality_profiles.npz",
+      "quality_summary.json"
+    ]
+  },
+  "sampling": {
+    "budget": "stesso numero di campioni e stesso seed per entrambe le varianti",
+    "export": "CSV con i 28 nomi fisici, inference.type e infer.log_prob (log q del density estimator)",
+    "no_cherry_picking": "nessuna selezione a posteriori dei campioni migliori",
+    "validation_before_write": "finitezza dei campioni e log q, e supporto del prior, verificati PRIMA di scrivere il CSV; un fallimento non produce il file",
+    "support": "l'inferenza fuori dal supporto osservato non e affidabile e non viene promessa"
+  },
+  "posterior_predictive": {
+    "stage": "separato ed esplicito (avvia_ppc_morfologico.sh)",
+    "model_source": "--model-dir: prior letto dal posterior.pickle del modello, non dalla cartella dei campioni",
+    "params": "data_utils.fill_params_dict con ritorno a dizionario; seme scritto in params_settings.random_seed",
+    "duration": "params_settings.sim_time deve valere 200.1 s e t_end = 200.1 e passato esplicitamente all'analisi",
+    "analysis_config": "analysis_options.pickle salvato dal target; nessun analysis_window sovrascritto a mano",
+    "morphology": "quality_core/legacy_core congelati: analyze sul candidato e compare contro il profilo del riferimento",
+    "failures": "stato per candidato, trap di finalizzazione, report di ogni fallimento",
+    "preflight": "modalita --preflight senza simulazioni; il launcher rifiuta run non completati",
+    "unverified": "lo stadio non e stato eseguito in questo ambiente: resta PENDING finche non gira davvero"
+  },
+  "limits": [
+    "Provenienza di tutti i batch del training originale non verificata.",
+    "training.zip non contiene waveform grezze: 6 feature non sono un condizionamento completo sulla forma.",
+    "Un unico riferimento reale: nessuna generalizzazione ad altri organoidi.",
+    "Le tolleranze morfologiche esplorative non sono intervalli biologicamente validati.",
+    "La split interna di sbi non e sostituibile con una validazione esterna verificata offline: la selezione e guidata dalla validazione dichiarata, ma un 15% delle righe di train resta escluso dai gradienti.",
+    "Nessuna esecuzione reale di sbi/AutoMIND e avvenuta in questo ambiente: il pacchetto e verificato per costruzione e con test offline."
+  ]
+}

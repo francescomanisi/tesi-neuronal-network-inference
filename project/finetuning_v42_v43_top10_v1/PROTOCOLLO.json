@@ -1,0 +1,114 @@
+{
+  "base": "/scratch1/fmanisi/automind_sara_test",
+  "inputs": {
+    "prior": {
+      "bytes": 37422,
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_prior.pickle",
+      "sha256": "a5a35e7eb1209a3bc22f0c08ea76c54759cf12a99422f5be3d0d4f858f4f0279",
+      "state": "hashed"
+    },
+    "mk1_options": {
+      "bytes": 3775,
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_MK1_params_dict_analysis_updated.pickle",
+      "sha256": "fed9705649ad395e495491f534a94977368fdbc7759495f318f13bc83420f38f",
+      "state": "hashed"
+    },
+    "posterior": {
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_posterior.pickle",
+      "sha256": "021f355a23ffec7631f782ba30f4642d273dd66c6af0f19749526e696902277d"
+    }
+  },
+  "author_module_sha256": {
+    "automind.utils.data_utils": "be986daf24459be9cd9f99bf4626b9aa0d7bfa77e6647ee57b7d3e4e08a5f075",
+    "automind.utils.analysis_utils": "0eeecba296b13bb90a6d3f7b042bd61734d757f81023201a03624b8548f9880e",
+    "automind.utils.dist_utils": "e7711d7de4b97fa6e248235be527c0850610d633e7ba2db1e56b030c5ad0f56c",
+    "automind.inference.inferer": "61262e03073c39d1628e9b5bc867e6e6ceb5a48067c575a27c829b7654d97ba5",
+    "automind.sim.runners": "857f5c0ad80e285ef4428cc9bb4d3853e07b7cbd66b2b6db6436b5ce9c0e7c6e",
+    "automind.sim.b2_interface": "3a952fcfb01350d60293d83047a772ac2fb785d1ec513090fcd4727149e72b60",
+    "automind.sim.b2_models": "89f603d8cdf880d191556668eedd5b86efb63f137e2abd39d5d26fcbc2b5b849",
+    "automind.analysis.spikes_summary": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7"
+  },
+  "frozen_copied_sha256": {
+    "analysis_contract.py": "5b9ffc76852640ea09d6feacd084571c30972f87df8edd725eab462cf09b5684",
+    "author_measure.py": "cb6a6dae69c27d467c0c6eaa81f74b304e4f022908ce5c769eb0936c4400bc48",
+    "classic_inference.py": "98834e60e109c17d36f8daf5499eefd2b456973602be1853a1fad17baeef6cd8",
+    "cohort_task.py": "557e4fefe5a83995c63442fd7ad4a57de08ad4a337c9d4a812933b702295cb81",
+    "detector_v2.py": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c",
+    "detector_v4.py": "119d928f0aaf9b67e4d7f8286368690fa9286ec0bbf06aca99254c06b486f5c9",
+    "detector_v41.py": "48b5c79be4929e843d978d2efaf4fe70415a1aeafbe630aace0a51dea60c2820",
+    "detector_v42.py": "4d9445eaa78f00e4d35285f8a5f0cbdba73c710f2dadf36e10ed186949c83468",
+    "feature_contract.py": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+    "json_safe.py": "1842eee8c6e4f17830e2b726699141cb6fb4bc4ed0e1b510fc69192c8a6ee715",
+    "mk1_backend.py": "480f1d7ec8288e0b486ded4e79c360fa27063b407c82fba03d2d3e564b7262ed",
+    "observation.py": "59c0d8c528c5c938be0a57e0ad28289293643fd0fe4bdf7765ef1ca9d18e3fa7",
+    "official_control.py": "4afe3fdb1871fbf9a9cf289fa62d9edad8576d98358fc1cd3851d7a26dc74ae8",
+    "prior_guard.py": "b9a8c5c98e49764489b3a3ce6a564605abba9b7c67348fdb1af9fc760fd260f3",
+    "procedura.py": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00",
+    "run_lock.py": "6ce82a519e0b08c0cb59f582ac2b3d7c09e019bc8c2c011ca1086f55e90fe400",
+    "simulator_contract.py": "99af2d46cc9e29ccb24b1a3b52fc1702b4b30a029a3b94662597029a13ae5e00",
+    "spikes_summary_official.py": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7",
+    "spiq_io.py": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644",
+    "task_pool.py": "3acb0f63ab078e9e9d691447d7ff54125c910eabf4709d30e11d32ad6807189e",
+    "compare_extract.py": "5be7401db96b9af126cfaf787ec1f4cdf97c672a1d7ba20b40251795efd97bc1",
+    "transfer_contract.py": "29df528a93da823b455f3622f90a1e47b14158af141f888f33b138e6dc373ba9",
+    "nsf_builder.py": "034c6892ffd78b2e448f282a7fc65610ce00eec38d80ed6dd5b05100eaa105b4",
+    "nsf_training.py": "177e48106d0eb7929040990e45d495f89cdd11b2c441c31014281b7423679cb2",
+    "detector_v41b.py": "de2ffcf015cc9ebcc595a82484b0f1a3b58d398a41a598a89cb21c1e3084cc2e",
+    "detector_v43.py": "0172193e1280a3ed0afb6f667b26c271f3e8bea7329100abaca97459b7b10e14"
+  },
+  "version": 3,
+  "name": "finetuning_v42_v43_top10_v1",
+  "retraining": true,
+  "checkpoint_substitution": false,
+  "description": "4D: two unchanged official weight controls conditioned with v42/v43, and matched fine tuning for v42/v43. V43 full, not filter-only.",
+  "targets": [
+    {
+      "id": "sara_glut",
+      "label": "Sara / UTSA Glutammato",
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235.dat",
+      "start_s": 1020.0,
+      "duration_s": 200.1,
+      "fs_hz": 25000.0,
+      "recording_duration_s": 1800.0,
+      "n_channels": 60,
+      "seed_pairs": [
+        [
+          202610181,
+          202610281
+        ],
+        [
+          202610182,
+          202610282
+        ],
+        [
+          202610221,
+          202610321
+        ]
+      ]
+    },
+    {
+      "id": "ipsc_div20",
+      "label": "iPSC i23252 DIV20 baseline (relatore)",
+      "path": "/scratch1/fmanisi/automind_sara_test/nuovi_dati_i23252/2025-06-16T10-06-58i23252_CTRL_N_DIV20_BASELINE.dat",
+      "start_s": 370.0,
+      "duration_s": 200.1,
+      "fs_hz": 25000.0,
+      "recording_duration_s": 600.0,
+      "n_channels": 120,
+      "seed_pairs": [
+        [
+          202611181,
+          202611281
+        ],
+        [
+          202611182,
+          202611282
+        ],
+        [
+          202611221,
+          202611321
+        ]
+      ]
+    }
+  ]
+}

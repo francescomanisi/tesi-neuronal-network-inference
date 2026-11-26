@@ -1,0 +1,212 @@
+{
+  "protocol": "verifica_multiseed_1",
+  "objective": "robustezza a vettore di parametri FISSO: 3 configurazioni esistenti x (10 coppie di semi nuove appaiate + 1 replay), 33 task, nessun training e nessuna nuova theta",
+  "new_training": false,
+  "new_posterior": false,
+  "new_theta_search": false,
+  "new_simulations": true,
+  "n_tasks": 33,
+  "reused_definitions": {
+    "round_protocol": "2c75a0aea74ea40a0f1cfb6e49ca97f4f97e90e93031f9f041d4f1e02e0ed257",
+    "audit_contract": "54b6c5276c2fefe4bde8d57f71ed70c33c0580faebc5eb66506e8a869d10c7e2"
+  },
+  "configurations": [
+    {
+      "task": "pert_c05_s005_0013",
+      "role": "candidate_best_perturbation",
+      "reason": "migliore perturbazione per la classifica di forma precedente, background forte; candidata."
+    },
+    {
+      "task": "pert_c06_s010_0018",
+      "role": "candidate_pareto_compromise",
+      "reason": "compromesso di Pareto con background piu' quieto; candidata."
+    },
+    {
+      "task": "tr_row0887497",
+      "role": "temporal_control",
+      "reason": "configurazione di controllo temporale (temporal_max piu' basso fra i controlli di Pareto precedenti, 0.3231)."
+    }
+  ],
+  "selection": {
+    "source": "plan.json del round mirato (Job 1); task[] per ID esatto",
+    "rule": "selezione per ID ESATTO, nessuna sostituzione; verifica di esistenza univoca, 28 nomi/ordine di theta uguali al contratto, theta uguale alla sorgente e provenance di settings; semi presi dai metadati reali del piano, mai scritti a mano",
+    "theta_names_source": "feature_contract.THETA_NAMES (28 nomi, ordine del prior)",
+    "frozen_definitions": {
+      "round_protocol": "six_features/FEATURES_4/SPECTRAL/REVERB/DISTANCE/JOINT",
+      "audit_contract": "BACKGROUND (gap/duty) ed EVENT (RMSE per evento, riverberazioni per epoca)"
+    },
+    "prior": "bounds e hash del prior verificati come nel Job 1 (prior_guard); nessun limite dedotto dai campioni",
+    "no_substitution": true
+  },
+  "seed_design": {
+    "generator_seed": 20261005,
+    "n_new_pairs": 10,
+    "replay_per_configuration": 1,
+    "total_tasks": 33,
+    "range": [
+      1,
+      2147483647
+    ],
+    "paired": "la stessa lista di 10 coppie di semi e' usata per tutte le configurazioni (disegno appaiato)",
+    "replay": "1 task per configurazione con random_seed/batch_seed ESATTAMENTE quelli originali del piano; etichettato `replay` ed escluso dai riassunti sui 10 semi",
+    "collision_rule": "una coppia nuova non puo' coincidere con una coppia originale delle configurazioni scelte, ne' con un'altra coppia nuova, ne' con un ID gia' usato",
+    "propagation": "entrambi i semi sono scritti in params_settings del task (random_seed e batch_seed) e verificati in task.json",
+    "variation": "SOLO la coppia di semi varia: theta, durata 200.1 s, simulatore e configurazione di analisi restano quelli originali",
+    "interpretation": "test di robustezza a vettore di parametri FISSO, NON di connettivita' identica al variare dei semi di rete"
+  },
+  "analysis": {
+    "official_features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean",
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "temporal_features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "temporal_threshold": 1.0,
+    "shape_distance_threshold": 1.0,
+    "reverb": "definizione congelata del Job 1 (round_protocol.REVERB)",
+    "background": "definizione congelata del Job 1B (audit_contract.BACKGROUND)",
+    "event": "definizione congelata del Job 1B (audit_contract.EVENT)",
+    "denominators": "ogni conteggio riporta il denominatore: attempted, completed, early, failed, QC usable; nessuna esclusione favorevole",
+    "reference_role": "il riferimento e' descrittivo, NON una decima realizzazione indipendente: nessuna pseudo-replicazione fra semi",
+    "significance": "con 10 semi NON si dichiara significativita' statistica; mediana/IQR con n finito, nessuno zero inventato",
+    "replay_comparison": "confronto descrittivo replay vs originale dove disponibile; nessuna promessa di uguaglianza bit a bit"
+  },
+  "resources": {
+    "partition": "ulow",
+    "cpus": 4,
+    "memory": "24G",
+    "hours": 6,
+    "soft_budget_hours": 5,
+    "threads_per_worker": 1,
+    "blas_threads": 1,
+    "per_task_timeout_s": 3000.0,
+    "estimate": "33 task; dal round precedente ~4-5 min di CPU per simulazione da 200 s, quindi ~2.2-2.8 ore di CPU, ben dentro 4 worker per 5 h morbide; il timeout per task (3000 s) e' l'allowance documentata del pool del Job 1 e NON cambia la fisica del simulatore",
+    "no_work_on_login": "sul nodo di login solo controlli in lettura: integrita' del pacchetto (SHA256/LF), dry-plan sul piano reale e import dei moduli; nessun carico NumPy sui dati",
+    "out_root_default": "/scratch1/fmanisi/automind_sara_test/verifica_multiseed"
+  },
+  "guards": {
+    "input_read_only": "piano, run di riferimento e run di audit sono di sola lettura",
+    "output_disjoint": "la cartella di output non puo' coincidere con gli input ne' esserne antenata o discendente: il controllo precede ogni scrittura (assert_run_disjoint)",
+    "immutable_code": "copia del codice nel run verificata con SHA256SUMS + LF",
+    "resume": "fingerprint di input/parametri/prior/codice/protocollo/piano; i task con esito definitivo NON vengono rieseguiti; un tentativo incompleto non sovrascrive un risultato finito",
+    "signals": "USR1/TERM/INT diventano richieste di stop durabili; lo stato incompleto non puo' uscire con 0",
+    "no_all_trace_retention": "v1 andava OOM trattenendo le tracce complete di 2000 task: qui le metriche si calcolano in streaming e gli array di traccia restano in memoria solo per le viste per-seme dichiarate; le figure Matplotlib vengono chiuse",
+    "json_null": "JSON con allow_nan=False; un non finito diventa null con registro",
+    "language": "il rapporto dichiara se gli input sono il run HPC reale o una fixture sintetica; le prove sintetiche NON sono misure reali"
+  },
+  "export": {
+    "order": "prima lo stato finale (run_status.json + job_exit.json), poi l'archivio condiviso: l'archivio contiene l'esito reale",
+    "name": "report_multiseed_da_condividere.tar.gz",
+    "failure": "se l'export fallisce il processo esce NON zero e la diagnostica resta",
+    "diagnostic": "un guasto produce report_multiseed_diagnostica.tar.gz",
+    "raw_traces": "le tracce di rate compresse dei 33 task restano sul run HPC; manifest_paths.json elenca percorso, byte e sha256 per il recupero mirato"
+  },
+  "thresholds": {
+    "declared_before_run": true,
+    "note": "NESSUNA soglia di successo nuova: si riusano le soglie congelate del Job 1 (temporale < 1.0, distanza di forma < 1.0). I numeri si leggono con il riferimento sovrapposto e con 10 semi NON si prova la significativita' statistica."
+  },
+  "six_features": [
+    "burst_interval_mean",
+    "burst_interval_cv",
+    "burst_width_mean",
+    "burst_offset_time_mean",
+    "burst_mean_fr_mean",
+    "burst_numsubpeaks_mean"
+  ],
+  "new_feature_keys": [
+    "rise_10_90_s",
+    "decay_90_10_s",
+    "width_50_s",
+    "late_area_fraction",
+    "occupancy80_first_second",
+    "time_above50_postpeak_s",
+    "tail_level_2p5_3",
+    "relpow_0.5_1Hz",
+    "relpow_1_2Hz",
+    "relpow_2_4Hz",
+    "relpow_4_8Hz",
+    "reverb_count",
+    "reverb_max_height",
+    "reverb_first_time_s",
+    "reverb_mean_spacing_s"
+  ],
+  "spectral": {
+    "bands_hz": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        2.0,
+        4.0
+      ],
+      [
+        4.0,
+        8.0
+      ]
+    ],
+    "denominator_hz": [
+      0.5,
+      8.0
+    ],
+    "window": "hann",
+    "segment_s": 4.096,
+    "overlap_fraction": 0.5,
+    "detrend": "constant",
+    "sampling_hz": 1000.0
+  },
+  "reverb": {
+    "profile_grid_s": [
+      -1.0,
+      3.0
+    ],
+    "window_s": [
+      0.6,
+      2.5
+    ],
+    "min_height": 0.3,
+    "min_prominence": 0.1,
+    "min_separation_s": 0.25,
+    "definition": "massimi locali del profilo mediano normalizzato ((rate-baseline)/ampiezza) nella finestra, con altezza > 0.3, prominenza >= 0.1 e separazione minima 0.25 s fra picchi accettati",
+    "prominence": "prominenza topografica calcolata sul profilo completo; nessun aggiustamento dopo aver visto i dati",
+    "fallback": "NESSUN ripiego: se il profilo mediano QC non esiste (nessuna epoca accettata) il conteggio e' null con motivo. Usare una singola epoca cambierebbe la metrica definita.",
+    "profile_pipeline": "il profilo e' ricalcolato dalla traccia con quality_core, con la stessa pipeline per riferimento e simulazioni; un profilo salvato in precedenza e' solo un controllo di coerenza e la differenza resta registrata (mai usato come valore)",
+    "status": "esplorativo"
+  },
+  "distance": {
+    "scales": {
+      "rise_10_90_s": 0.05,
+      "decay_90_10_s": 0.05,
+      "width_50_s": 0.05,
+      "late_area_fraction": 0.1,
+      "occupancy80_first_second": 0.1,
+      "time_above50_postpeak_s": 0.5,
+      "tail_level_2p5_3": 0.1,
+      "reverb_count": 1.0,
+      "reverb_max_height": 0.1,
+      "relpow_0.5_1Hz": 0.05,
+      "relpow_1_2Hz": 0.05,
+      "relpow_2_4Hz": 0.05,
+      "relpow_4_8Hz": 0.05
+    },
+    "rule": "distanza a pesi uguali su feature di forma, con scale fisiche dichiarate prima di vedere i risultati; nessun peso ottimizzato dopo"
+  },
+  "joint_check": {
+    "temporal_threshold": 1.0,
+    "shape_distance_threshold": 1.0,
+    "rule": "un task e' 'temporalmente compatibile' se TUTTI e 4 gli errori di screening temporali (scale congelate del contratto) sono < 1.0; e' 'vicino sulla forma' se la distanza a pesi uguali < 1.0; e' 'compatibile congiunto' se valgono entrambe",
+    "note": "flag descrittivo dichiarato PRIMA del run: NON e' un criterio di successo, non prova il supporto congiunto e non autorizza a dichiarare un miglioramento morfologico generale. I task con feature mancanti restano nel denominatore delle esclusioni."
+  }
+}

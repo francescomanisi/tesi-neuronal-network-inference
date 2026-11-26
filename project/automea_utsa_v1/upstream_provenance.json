@@ -1,0 +1,11 @@
+{
+  "repository": "https://gitlab.com/QMAI/papers/autoMEA",
+  "commit": "b7e1c48b9030dc160eae9233ebd067dbbd644565",
+  "path": "src/automea/__main__.py",
+  "repository_version": "0.0.17",
+  "pypi_latest_observed": "0.0.19",
+  "reason": "PyPI binary download unavailable; frozen official repository source used explicitly, not represented as latest PyPI.",
+  "sha256": "62579b044101d4f8f4f81917a2a7b32672f6c54bdb44d4a6fcb6f00e7c2cf7c7",
+  "mode": "default Max Interval only, NO pretrained ML",
+  "license": "MIT"
+}

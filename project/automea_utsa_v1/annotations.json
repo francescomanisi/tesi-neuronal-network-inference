@@ -1,0 +1,194 @@
+{
+  "provenance": "Latest user message; user explicitly distinguished seen and unseen windows. Some prior assistant counts exposed; no independent blinded accuracy claim.",
+  "windows": [
+    {
+      "window_id": "W01",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 9,
+      "approximate_peaks_s": [
+        300.0,
+        302.4,
+        304.7,
+        307.1,
+        309.7,
+        312.0,
+        314.4,
+        316.7,
+        319.4
+      ],
+      "notes": "First event left-censored; weak regular events in subsets of channels.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W02",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 9,
+      "approximate_peaks_s": [
+        1200.2,
+        1203,
+        1205.3,
+        1207.7,
+        1210,
+        1212.6,
+        1215.1,
+        1217.6,
+        1219.9
+      ],
+      "notes": "First weak/boundary event; last right-censored.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W03",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W04",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W05",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W06",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 13,
+      "approximate_peaks_s": [
+        1200.8,
+        1202.5,
+        1204.2,
+        1205.9,
+        1207.4,
+        1209.05,
+        1210.6,
+        1212.15,
+        1213.6,
+        1215.15,
+        1216.6,
+        1218.05,
+        1219.4
+      ],
+      "notes": "Bursting over high tonic background; subsets differ.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W07",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W08",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W09",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 2,
+      "approximate_peaks_s": [
+        1200.2,
+        1215.6
+      ],
+      "notes": "First event possibly left-censored. Mapping verified: 1200-1220 s.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W10",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W11",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 2,
+      "approximate_peaks_s": [
+        300.1,
+        302.0
+      ],
+      "notes": "First event left-censored.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W12",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W13",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 4,
+      "approximate_peaks_s": [
+        null,
+        305.2,
+        310.85,
+        315.8
+      ],
+      "notes": "First event uncertain, likely tail begun before 300 s; visible interval 300-301.6 s, no precise peak.",
+      "blinded_independent": false
+    },
+    {
+      "window_id": "W14",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 4,
+      "approximate_peaks_s": [
+        1202.0,
+        1202.7,
+        1207.7,
+        1217.3
+      ],
+      "notes": "First two peaks may form one double burst. Diffuse increase 1212.5-1213.5 uncertain and excluded by user.",
+      "blinded_independent": false,
+      "alternative_count_if_first_pair_merged": 3
+    },
+    {
+      "window_id": "W15",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    },
+    {
+      "window_id": "W16",
+      "status": "user_visually_reviewed_preliminary",
+      "count": 0,
+      "approximate_peaks_s": [],
+      "notes": "User explicitly confirmed all windows visually inspected in subsequent message: viste tutte. Previous assistant counts had been exposed; not blinded independent ground truth.",
+      "blinded_independent": false,
+      "latest_reported_count": 0
+    }
+  ],
+  "all_windows_visual_review_confirmed": true
+}

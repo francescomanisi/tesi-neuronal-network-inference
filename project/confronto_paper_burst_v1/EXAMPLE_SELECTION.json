@@ -1,0 +1,178 @@
+{
+  "examples": [
+    {
+      "task": "B048",
+      "view": "native",
+      "stratum": "recovered"
+    },
+    {
+      "task": "S115",
+      "view": "mea60",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B293",
+      "view": "native",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B051",
+      "view": "mea60",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B144",
+      "view": "native",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B215",
+      "view": "mea60",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B142",
+      "view": "native",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B283",
+      "view": "mea60",
+      "stratum": "recovered"
+    },
+    {
+      "task": "S023",
+      "view": "native",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B278",
+      "view": "mea60",
+      "stratum": "recovered"
+    },
+    {
+      "task": "B091",
+      "view": "native",
+      "stratum": "long_added_already_measured"
+    },
+    {
+      "task": "S239",
+      "view": "mea60",
+      "stratum": "long_added_already_measured"
+    },
+    {
+      "task": "S239",
+      "view": "native",
+      "stratum": "long_added_already_measured"
+    },
+    {
+      "task": "B247",
+      "view": "mea60",
+      "stratum": "long_added_already_measured"
+    },
+    {
+      "task": "S254",
+      "view": "native",
+      "stratum": "anchor_rejections"
+    },
+    {
+      "task": "B033",
+      "view": "mea60",
+      "stratum": "anchor_rejections"
+    },
+    {
+      "task": "B033",
+      "view": "native",
+      "stratum": "anchor_rejections"
+    },
+    {
+      "task": "B197",
+      "view": "mea60",
+      "stratum": "anchor_rejections"
+    },
+    {
+      "task": "S186",
+      "view": "native",
+      "stratum": "still_unmeasurable"
+    },
+    {
+      "task": "S168",
+      "view": "mea60",
+      "stratum": "still_unmeasurable"
+    },
+    {
+      "task": "S095",
+      "view": "native",
+      "stratum": "still_unmeasurable"
+    },
+    {
+      "task": "S096",
+      "view": "mea60",
+      "stratum": "still_unmeasurable"
+    },
+    {
+      "task": "S085",
+      "view": "native",
+      "stratum": "unchanged_control"
+    },
+    {
+      "task": "S039",
+      "view": "mea60",
+      "stratum": "unchanged_control"
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "recovered",
+      "requested": 10,
+      "available_after_previous_strata": 192,
+      "selected": 10
+    },
+    {
+      "stratum": "long_added_already_measured",
+      "requested": 4,
+      "available_after_previous_strata": 20,
+      "selected": 4
+    },
+    {
+      "stratum": "anchor_rejections",
+      "requested": 4,
+      "available_after_previous_strata": 17,
+      "selected": 4
+    },
+    {
+      "stratum": "still_unmeasurable",
+      "requested": 4,
+      "available_after_previous_strata": 222,
+      "selected": 4
+    },
+    {
+      "stratum": "unchanged_control",
+      "requested": 2,
+      "available_after_previous_strata": 680,
+      "selected": 2
+    }
+  ],
+  "quotas": [
+    [
+      "recovered",
+      10
+    ],
+    [
+      "long_added_already_measured",
+      4
+    ],
+    [
+      "anchor_rejections",
+      4
+    ],
+    [
+      "still_unmeasurable",
+      4
+    ],
+    [
+      "unchanged_control",
+      2
+    ]
+  ]
+}

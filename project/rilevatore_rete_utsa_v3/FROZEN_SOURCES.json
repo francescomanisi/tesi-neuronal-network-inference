@@ -1,0 +1,31 @@
+{
+  "detector_v2.py": {
+    "source": "project/rilevatore_rete_utsa_v2/detector_v2.py",
+    "sha256": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c",
+    "role": "v2 control and strict component of v3, byte-identical"
+  },
+  "candidate_v1.py": {
+    "source": "project/rilevatore_rete_utsa_v1/candidate.py",
+    "sha256": "b008043a9511bf0c588c0d87bfa98ee79a7a44d5721c48e17e365bbe1b2ed45b",
+    "role": "v1 control, byte-identical"
+  },
+  "matching.py": {
+    "source": "project/rilevatore_rete_utsa_v2/matching.py",
+    "sha256": "3613bdb452f5ea9acddacca0bbb92383ed56c5de36e2de88cd430342ff645f44"
+  },
+  "spiq_io.py": {
+    "source": "project/validazione_burst_utsa_v1/spiq_io.py",
+    "sha256": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644"
+  },
+  "verifica_pacchetto.py": {
+    "source": "project/validazione_burst_utsa_v1/verifica_pacchetto.py",
+    "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5"
+  },
+  "frozen_report_hashes.json": {
+    "source": "project/rilevatore_rete_utsa_v1/frozen_report_hashes.json",
+    "sha256": "f85b3043f38657dbf519834baef5c7d0d4452ed8b6016fed9bac597c63459bac"
+  },
+  "v1_expected_events.json": {"role": "SHA256 of v1 events, job 144876"},
+  "v2_expected_events.json": {"role": "SHA256 of v2 events, job 144879"},
+  "test_detector_v2.py": {"source": "project/rilevatore_rete_utsa_v2/test_detector.py", "role": "unchanged tests of frozen v2"}
+}

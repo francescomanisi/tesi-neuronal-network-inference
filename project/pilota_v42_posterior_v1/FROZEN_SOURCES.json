@@ -1,0 +1,209 @@
+{
+  "package": "pilota_v42_posterior_v1",
+  "purpose": "Attribuzione e hash delle fonti riusate. Solo le voci copied_verbatim sono copie byte per byte; le modifiche agli helper riusati sono dichiarate separatamente in adapted.",
+  "verification": "test_package.py confronta l'hash SHA256 di ogni file di `copied_verbatim` con quello registrato qui; una divergenza fa fallire i test e il launcher non parte.",
+  "copied_verbatim": {
+    "feature_contract.py": {
+      "source": "project/nsf_ricostruzione_v1/feature_contract.py",
+      "sha256": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+      "reused_for": "28 nomi del prior, ordine delle feature, trasformazioni di dominio, gate QC, split per hash di theta, standardizzazione train-only"
+    },
+    "prior_guard.py": {
+      "source": "project/nsf_ricostruzione_v1/prior_guard.py",
+      "sha256": "b9a8c5c98e49764489b3a3ce6a564605abba9b7c67348fdb1af9fc760fd260f3",
+      "reused_for": "hash obbligatorio del prior, ordine e limiti dei marginali, supporto delle righe staged, log_prob obbligatorio"
+    },
+    "quality_core.py": {
+      "source": "project/nsf_ricostruzione_v1/quality_core.py",
+      "sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084",
+      "reused_for": "diagnostica morfologica descrittiva dei burst"
+    },
+    "legacy_core.py": {
+      "source": "project/nsf_ricostruzione_v1/legacy_core.py",
+      "sha256": "24cb08e082beeb2d01e0df93a48aaeddef688cab508d0274d07604b78a44782b",
+      "reused_for": "griglia e primitive usate da quality_core"
+    },
+    "run_state.py": {
+      "source": "project/nsf_ricostruzione_v1/run_state.py",
+      "sha256": "81f4c1d0c0c10a37ce48737273d80ce795e4bfff4b57298684aa75e9ed3682b9",
+      "reused_for": "stato durabile, segnali, riconciliazione dell'exit code (un run incompleto non esce con 0)"
+    },
+    "timeout_guard.py": {
+      "source": "project/nsf_ricostruzione_v1/timeout_guard.py",
+      "sha256": "f0c05aa35b2e284c474598b67115cfe6d8a4a9c1c2143b6591776e462a1e0eb5",
+      "reused_for": "stadi figli con limite duro e chiusura garantita dell'albero dei processi"
+    },
+    "pool_runner.py": {
+      "source": "project/nsf_ricostruzione_v1/pool_runner.py",
+      "sha256": "70dbe07aafb9e551d6ce730ed97e125612784be53c3898345fa755b0f17ef793",
+      "reused_for": "pool di processi figli con limite per task e limite globale con margine"
+    },
+    "trace_utils.py": {
+      "source": "project/nsf_ricostruzione_v1/trace_utils.py",
+      "sha256": "90115c2fd8893ac8e9fa50e1e381ce233041762ed8bb0ee9b260db0c552f3aa2",
+      "reused_for": "selezione del picco per rango e finestra di zoom per le figure"
+    },
+    "analysis_contract.py": {
+      "source": "project/nsf_ricostruzione_v1/analysis_contract.py",
+      "sha256": "5b9ffc76852640ea09d6feacd084571c30972f87df8edd725eab462cf09b5684",
+      "reused_for": "contratto del t_end verificato sul sorgente AutoMIND pinnato"
+    },
+    "nsf_builder.py": {
+      "source": "project/nsf_ricostruzione_v1/nsf_builder.py",
+      "sha256": "034c6892ffd78b2e448f282a7fc65610ce00eec38d80ed6dd5b05100eaa105b4",
+      "reused_for": "architettura NSF ricostruita dal checkpoint e verifica strutturale sull'albero dei moduli"
+    },
+    "nsf_training.py": {
+      "source": "project/nsf_ricostruzione_v1/nsf_training.py",
+      "sha256": "177e48106d0eb7929040990e45d495f89cdd11b2c441c31014281b7423679cb2",
+      "reused_for": "helper di basso livello: split esterno via get_dataloaders, standardizzazione train-only, salvataggio/caricamento del modello, log q"
+    },
+    "sbi_env.py": {
+      "source": "project/nsf_ricostruzione_v1/sbi_env.py",
+      "sha256": "b3e241c58131364fc165a46a80e87aaca805aa6c9d31b74bf1a6f038fed4ce5c",
+      "reused_for": "import reali di sbi/torch e report dell'ambiente"
+    },
+    "spikes_summary_official.py": {
+      "source": "project/audit_rilevatori_v1/spikes_summary_official.py",
+      "sha256": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7",
+      "reused_for": "funzioni numeriche dell'autore (rate, get_popburst_peaks, compute_burst_summaries)"
+    },
+    "detector_v2.py": {
+      "source": "project/audit_rilevatori_v1/detector_v2.py",
+      "sha256": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c",
+      "reused_for": "bin conteggi per canale del rilevatore congelato"
+    },
+    "detector_v4.py": {
+      "source": "project/audit_rilevatori_v1/detector_v4.py",
+      "sha256": "119d928f0aaf9b67e4d7f8286368690fa9286ec0bbf06aca99254c06b486f5c9",
+      "reused_for": "base congelata del rilevatore (picchi, prominenze, surrogate)"
+    },
+    "detector_v41.py": {
+      "source": "project/audit_rilevatori_v1/detector_v41.py",
+      "sha256": "48b5c79be4929e843d978d2efaf4fe70415a1aeafbe630aace0a51dea60c2820",
+      "reused_for": "scala breve di v4.2"
+    },
+    "detector_v42.py": {
+      "source": "project/audit_rilevatori_v1/detector_v42.py",
+      "sha256": "4d9445eaa78f00e4d35285f8a5f0cbdba73c710f2dadf36e10ed186949c83468",
+      "reused_for": "rilevatore v4.2 congelato a due scale"
+    },
+    "procedura.py": {
+      "source": "project/audit_rilevatori_v1/procedura.py",
+      "sha256": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00",
+      "reused_for": "ancoraggio v2 e raggruppamento deterministico in 60 canali multiunita"
+    },
+    "spiq_io.py": {
+      "source": "project/audit_rilevatori_v1/spiq_io.py",
+      "sha256": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644",
+      "reused_for": "lettura dei dati SpiQ (meta.toml, SPK) e segmentazione in blocchi"
+    },
+    "verifica_pacchetto.py": {
+      "source": "project/nsf_ricostruzione_v1/verifica_pacchetto.py",
+      "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5",
+      "reused_for": "verifica SHA256 + terminatori LF del pacchetto"
+    },
+    "PRIOR_CONTRACT.json": {
+      "source": "project/nsf_ricostruzione_v1/PRIOR_CONTRACT.json",
+      "sha256": "62a367e3e3144493b0ea7478e5cfd15c87a8f2e91bce5c827f141f4d437186d6",
+      "reused_for": "ordine dei 28 parametri, limiti del prior fornito, hash atteso"
+    },
+    "UTSA_INPUTS.json": {
+      "source": "project/audit_rilevatori_v1/UTSA_INPUTS.json",
+      "sha256": "8c17e390251170e2f9fe08af4a8545f436f1dbd4d671d426b4bae16046885ac6",
+      "reused_for": "gli otto ingressi UTSA fissi e il loro ordine congelato"
+    }
+  },
+  "adapted": {
+    "project/fattibilita_riaddestramento_v1/json_safe.py": {
+      "sha256_of_source": "5f2121f8245a5e3d6ec010e3fbe16535993a99fe272fc868e0180fe75398097a",
+      "adaptation": "Fix2: conversione degli ndarray tramite np.asarray prima di tolist, evitando il metodo ricorsivo delle Quantity Brian2. Le quantita conservano valori SI e dimensioni. Politica NaN/inf come null con percorsi espliciti e scrittura atomica conservate."
+    },
+    "project/audit_rilevatori_v1/coherence.py": {
+      "sha256_of_source": "04e3d73ddab34fde7e2ebd293b3b1c5dd598476b0fd951e6a4ed7aee811307ef",
+      "adaptation": "solo due funzioni sono state riscritte in mk1_backend.py: `burst_from_indices` (stesso dizionario di get_popburst_peaks con picchi imposti) e `analysis_noise` (rumore 1e-7 con seme fisso). La valutazione dell'audit (criteri, match, evaluate) non e stata copiata: non serve a questo pilota."
+    },
+    "project/audit_rilevatori_v1/backend.py": {
+      "sha256_of_source": "3f9ce569eaae82ecdafe02f780e921492a3de60e094d7ea6047510d70c796c49",
+      "adaptation": "mk1_backend.Backend riprende la sequenza verificata (hash del dizionario, dt/dt_bin dal file, arrotondamento degli spike, rate ufficiale a segno) e vi aggiunge gli eventi v4.2, l'ancoraggio v2 e le quattro formule; la parte di confronto fra metodi dell'audit non e copiata."
+    },
+    "project/nsf_ricostruzione_v1/nsf_training.py": {
+      "sha256_of_source": "177e48106d0eb7929040990e45d495f89cdd11b2c441c31014281b7423679cb2",
+      "adaptation": "copiato byte per byte; il pilota NON usa `train()` ma gli helper (prepare_data, build_inference, declared_loaders, save_model, load_model, load_estimator, conditional_log_prob, diagnostics) da nsf_pilot_train.py, che lavora sulle quattro feature e con checkpoint ripartibili."
+    },
+    "project/nsf_ricostruzione_v1/feature_contract.py": {
+      "sha256_of_source": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+      "adaptation": "copiato byte per byte; il pilota usa FEATURES_4 (le due morfologiche restano nel contratto ma non entrano in questo esperimento)."
+    }
+  },
+  "new_in_this_package": [
+    "avvia_pilota_v42.sh",
+    "avvia_recupero_pilota.sh",
+    "cohort.py",
+    "cohort_pipeline.py",
+    "cohort_stage.py",
+    "cohort_task.py",
+    "direct_training.py",
+    "finalize_run.py",
+    "FROZEN_SOURCES.json",
+    "lancio_pilota_v42.slurm",
+    "launch_snapshot.py",
+    "LICENSE_AUTOMIND.txt",
+    "lifecycle.py",
+    "make_package.py",
+    "mk1_backend.py",
+    "observation.py",
+    "plot_figures.py",
+    "posterior_summary.py",
+    "ppc_run.py",
+    "ppc_task.py",
+    "preflight_pilota.py",
+    "PROTOCOL_PILOTA.json",
+    "README.md",
+    "real_analysis.py",
+    "recover_sampling.py",
+    "RECOVERY_SOURCE.json",
+    "report_pilota.py",
+    "run_identity.py",
+    "run_lock.py",
+    "run_pipeline_pilota.py",
+    "run_tests.py",
+    "sample_export.py",
+    "selftest_hpc.py",
+    "simulator_contract.py",
+    "shell_lint.py",
+    "support_gate.py",
+    "task_pool.py",
+    "test_cohort.py",
+    "test_contracts.py",
+    "test_integration_corrections.py",
+    "test_json_quantity.py",
+    "test_mk1_backend.py",
+    "test_package.py",
+    "test_ppc_plan.py",
+    "test_report_archive.py",
+    "test_reuse_probe.py",
+    "test_simulator_identity.py",
+    "test_sampling_recovery.py",
+    "test_support_gate.py",
+    "test_tasks_pipeline.py",
+    "test_trace_figures.py",
+    "testsupport.py"
+  ],
+  "official_sources": {
+    "repository": "https://github.com/mackelab/automind",
+    "pinned_commit": "43dceb5c4ca8cdada7a6d9014ebdf7697a599c53",
+    "files_read": [
+      "automind/utils/analysis_utils.py (compute_summary_features)",
+      "automind/analysis/spikes_summary.py (rate, burst, sottopicchi, riepiloghi)"
+    ],
+    "note": "L'architettura NSF e il numero di bin del coupling derivano dalla repr del checkpoint ufficiale, non dalla documentazione."
+  },
+  "cluster_inputs_read_only": {
+    "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_prior.pickle": "a5a35e7eb1209a3bc22f0c08ea76c54759cf12a99422f5be3d0d4f858f4f0279",
+    "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_MK1_params_dict_analysis_updated.pickle": "fed9705649ad395e495491f534a94977368fdbc7759495f318f13bc83420f38f",
+    "/scratch1/fmanisi/automind_sara_test/nsf_ricostruzione/nsf_20260930T140310Z_bgtR6o/target/analysis_options.pickle": "hash registrato nel run al momento dell'uso",
+    "/scratch1/fmanisi/automind_sara_test/nsf_ricostruzione/nsf_20260930T140310Z_bgtR6o/staged/*.npz": "piscina QC di 102.526 righe usata per la coorte",
+    "/scratch1/fmanisi/automind_sara_test/**/B_selection.json": "run B originale: trovato per censimento esatto, mai per data"
+  }
+}

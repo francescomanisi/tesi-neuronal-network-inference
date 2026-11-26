@@ -1,0 +1,117 @@
+{
+  "version": "studio_rumore_burst_v1",
+  "frozen_date": "2026-10-20",
+  "dt_s": 0.1,
+  "duration_s": 120.0,
+  "flank_s": 5.0,
+  "guard_s": 0.2,
+  "widths_s": [0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 2.0, 3.0, 5.0],
+  "alpha": 0.05,
+  "calibration_replicates": 399,
+  "test_replicates": 200,
+  "denoise_replicates": 100,
+  "batch_size": 50,
+  "seed_root": {
+    "calibration": 202610250,
+    "calibration_broad": 202610251,
+    "test": 202610260,
+    "denoise": 202610270,
+    "known_cases": 202610280,
+    "subtraction": 202610290
+  },
+  "background_means_per_bin": [0.6, 18.0],
+  "calibration_families": [
+    "poisson_low",
+    "poisson_high",
+    "nb_low",
+    "nb_high",
+    "cox_high",
+    "drift_high",
+    "step_high"
+  ],
+  "test_null_families": [
+    "poisson_low",
+    "poisson_high",
+    "nb_low",
+    "nb_high",
+    "cox_high",
+    "drift_high",
+    "step_high",
+    "adversarial_correlated_variance"
+  ],
+  "test_positive_families": [
+    "strong_packet",
+    "weak_packet",
+    "a11_like_plateau",
+    "triangular",
+    "close_pairs"
+  ],
+  "nuisance_spec": {
+    "poisson_low": {"mean": 0.6},
+    "poisson_high": {"mean": 18.0},
+    "nb_low": {"mean": 0.6, "dispersion": 2.0},
+    "nb_high": {"mean": 18.0, "dispersion": 4.0},
+    "cox_high": {"mean": 18.0, "sigma": 0.35, "tau_s": 1.5},
+    "drift_high": {"start_mean": 6.0, "end_mean": 18.0},
+    "step_high": {"low_mean": 6.0, "high_mean": 18.0, "step_s": 60.0},
+    "adversarial_correlated_variance": {
+      "mean": 18.0,
+      "sigma": 1.0,
+      "tau_s": 5.0,
+      "negative_binomial_dispersion": 3.0,
+      "status": "out_of_family_stress"
+    }
+  },
+  "positive_spec": {
+    "strong_packet": {"n_extra": 100, "width_s": 0.5, "period_s": 5.0},
+    "weak_packet": {"n_extra": 6, "width_s": 0.5, "period_s": 5.0},
+    "a11_like_plateau": {"base_mean": 18.0, "excess_mean": 40.0, "width_s": 0.8, "period_s": 3.0},
+    "triangular": {"base_mean": 18.0, "excess_peak": 36.0, "width_s": 1.0, "period_s": 20.0},
+    "close_pairs": {"base_mean": 18.0, "excess_mean": 36.0, "width_s": 0.5, "gap_s": 0.4, "period_s": 12.0}
+  },
+  "variance": {
+    "hac_bandwidth_s": 0.5,
+    "poisson_variance_floor": true,
+    "minimum_variance": 1e-09,
+    "one_bin_variance": "average of the two flank sample variances, each floored by its Poisson mean"
+  },
+  "denoise": {
+    "haar_levels": 2,
+    "haar_threshold": 1.0,
+    "cycle_shifts": 4,
+    "moving_average_s": 1.0,
+    "anscombe_shift": 0.375,
+    "inverse_grid_max": 20.0,
+    "inverse_grid_step": 0.01,
+    "large_count_branch": "lambda=(y/2)^2-3/8",
+    "boundary": "edge padding for Haar; truncated and renormalized windows for moving average",
+    "clip_lower": 0.0
+  },
+  "denoise_scenarios": {
+    "zero": {"base_mean": 0.0},
+    "low_poisson": {"base_mean": 0.6},
+    "weak_triangle": {"base_mean": 6.0, "excess_peak": 6.0, "start_s": 60.0, "width_s": 1.2},
+    "strong_triangle": {"base_mean": 6.0, "excess_peak": 42.0, "start_s": 60.0, "width_s": 1.2},
+    "plateau": {"base_mean": 18.0, "excess_mean": 18.0, "start_s": 40.0, "width_s": 0.8},
+    "close_pairs": {"base_mean": 18.0, "excess_mean": 24.0, "start_s": 50.0, "width_s": 0.5, "gap_s": 0.4}
+  },
+  "sources": {
+    "old_generator": "outputs/review_ibrido_fix_20261016/code/experiment.py",
+    "prior_scan": "outputs/studio_media_locale_20261020/studio.py",
+    "prior_results": "outputs/studio_media_locale_20261020/RISULTATI.json",
+    "sara": "outputs/review_segnali_semplici_b71b41b1af/confronto_segnali_semplici_v1/targets/sara_glut/real/spikes_window.npz",
+    "ipsc": "outputs/review_segnali_semplici_b71b41b1af/confronto_segnali_semplici_v1/targets/ipsc_div20/real/spikes_window.npz",
+    "a11_audit": "outputs/review_audit_rilevatori_20261016/tasks/A11/input.json"
+  },
+  "hpc": {
+    "python": "/scratch1/fmanisi/tesi_automind/env_automind/bin/python",
+    "a11_raw_path": "/scratch1/fmanisi/automind_sara_test/fattibilita_riaddestramento/20261014T143132Z_mQROmL/B_simulazioni/riga_0900705/simulation_raw.pickle",
+    "a11_raw_sha256": "1a5e08de3aa66ee39cef813878060d02453915122bc4cae62aaed5dddc8ac80f",
+    "population": "exc_spikes",
+    "expected_exc_units": 200,
+    "expected_duration_s": 200.1,
+    "analysis_crop_s": [80.0, 200.0],
+    "target_zoom_s": [160.0, 180.0],
+    "thresholds_file": "HPC_THRESHOLDS.json"
+  }
+}

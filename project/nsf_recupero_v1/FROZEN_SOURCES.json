@@ -1,0 +1,88 @@
+{
+  "package": "nsf_ricostruzione_v1",
+  "purpose": "Attribuzione e hash delle fonti riusate. Nessun file qui elencato viene modificato da questo pacchetto.",
+  "copied_verbatim": {
+    "project/posterior_morfologico_v4/feature_contract.py": {
+      "sha256": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+      "copied_to": "feature_contract.py",
+      "reused_for": "28 nomi del prior, ordine delle 6 feature, trasformazioni di dominio, gate QC, split per hash di theta, standardizzazione train-only, errore di screening"
+    },
+    "project/posterior_morfologico_v4/table_io.py": {
+      "sha256": "2298a95100a7e29367c0d5f0bf9cac12f82aceb765cb518671709089c27c1054",
+      "copied_to": "table_io.py",
+      "reused_for": "lettura streaming del CSV dentro lo ZIP, header, stato booleano esplicito"
+    },
+    "project/posterior_morfologico_v4/prior_guard.py": {
+      "sha256": "b9a8c5c98e49764489b3a3ce6a564605abba9b7c67348fdb1af9fc760fd260f3",
+      "copied_to": "prior_guard.py",
+      "reused_for": "hash obbligatorio del prior, ordine e limiti dei marginali, supporto su tutte le righe staged, log_prob obbligatorio"
+    },
+    "project/posterior_morfologico_v4/quality_core.py": {
+      "sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084",
+      "copied_to": "quality_core.py",
+      "reused_for": "diagnostica morfologica dei burst (analyze + compare), identica al pacchetto gia verificato"
+    },
+    "project/posterior_morfologico_v4/dataset_stage.py": {
+      "sha256": "2fa04a45c052d65547de5253857271d8d785e01e035d629c93abc090283c388e",
+      "copied_to": "dataset_stage.py",
+      "reused_for": "staging in streaming con gate QC stretto e split per gruppo"
+    },
+    "project/posterior_morfologico_v4/run_state.py": {
+      "sha256": "81f4c1d0c0c10a37ce48737273d80ce795e4bfff4b57298684aa75e9ed3682b9",
+      "copied_to": "run_state.py",
+      "reused_for": "stato durabile, segnali, riconciliazione dell'exit code (un run incompleto non esce con 0)"
+    },
+    "project/posterior_morfologico_v4/timeout_guard.py": {
+      "sha256": "f0c05aa35b2e284c474598b67115cfe6d8a4a9c1c2143b6591776e462a1e0eb5",
+      "copied_to": "timeout_guard.py",
+      "reused_for": "stadi figli con limite duro e chiusura garantita dell'albero dei processi"
+    },
+    "project/posterior_morfologico_v4/PRIOR_CONTRACT.json": {
+      "sha256": "62a367e3e3144493b0ea7478e5cfd15c87a8f2e91bce5c827f141f4d437186d6",
+      "copied_to": "PRIOR_CONTRACT.json",
+      "reused_for": "ordine dei 28 parametri, limiti del prior fornito, hash atteso"
+    },
+    "project/posterior_morfologico_v4/ARCHIVES.json": {
+      "sha256": "2e3573f4e4af47e88893327c478d068e4ab87364648b00fb64e89bfd417215b7",
+      "copied_to": "ARCHIVES.json",
+      "reused_for": "dimensione e SHA256 di training.zip verificati prima dell'uso"
+    }
+  },
+  "adapted": {
+    "project/posterior_morfologico_v4/verifica_pacchetto.py": {
+      "sha256": "e4cdc09549be5541c1da06c4039a567b67a310bd9055f4f634b8d757df956368",
+      "adaptation": "aggiunti il controllo del formato di SHA256SUMS e il tentativo del vero `sha256sum -c`; la verifica e invariata"
+    },
+    "project/posterior_morfologico_v4/finalize_run.py": {
+      "sha256": "605b70b558b06afcfb6b06ddbb03ce2c0957b29fa02b40556097ec564835de6c",
+      "adaptation": "il modulo di report diventa report_nsf.py; aggiunto --no-reconcile per la fase 2, che ha uno stato proprio in ppc/"
+    },
+    "outputs/valutazione_finale_v1/legacy_core.py": {
+      "sha256": "828c2b1bf80926145b4de6dd6389d14d63a96a9e4edbe9c3450d99022acbe153",
+      "adaptation": "copia ridotta alle sole costanti e primitive usate da quality_core (GRID, START, END, DT, validate_rate, crossing); il resto non e usato da questo pacchetto"
+    },
+    "project/posterior_morfologico_v4/sbi_adapter.py": {
+      "note": "non ricopiato: sostituito da sbi_env.py + nsf_builder.py + nsf_training.py + la logica di proposal in selftest_nsf.py, perche questo esperimento addestra una NSF6 in unit-cube invece di due varianti MAF"
+    }
+  },
+  "official_sources": {
+    "repository": "https://github.com/mackelab/automind",
+    "pinned_commit": "43dceb5c4ca8cdada7a6d9014ebdf7697a599c53",
+    "local_checkout": "work/automind_official_alignment",
+    "files_read": [
+      "automind/inference/trainers.py (train_NPE: get_nn_models.posterior_nn + SNPE + append_simulations)",
+      "automind/inference/inferer.py (get_posterior_from_nn, sample_from_posterior, standardize_theta sul prior)",
+      "automind/utils/dist_utils.py (CustomIndependentJoint, preproc_dataframe, standardize_theta)",
+      "automind/utils/analysis_utils.py (compute_summary_features)",
+      "automind/analysis/spikes_summary.py (burst, subpeak, bin_population_spikes, compute_burst_summaries)"
+    ],
+    "checkpoint_audit": "outputs/allineamento_v2_review/audit.json",
+    "note": "L'architettura NSF e il valore di num_bins sono ricavati dalla repr REALE del checkpoint, non dalla documentazione."
+  },
+  "cluster_inputs_read_only": {
+    "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_posterior.pickle": "021f355a23ffec7631f782ba30f4642d273dd66c6af0f19749526e696902277d",
+    "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_prior.pickle": "a5a35e7eb1209a3bc22f0c08ea76c54759cf12a99422f5be3d0d4f858f4f0279",
+    "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_MK1_params_dict_analysis_updated.pickle": "fed9705649ad395e495491f534a94977368fdbc7759495f318f13bc83420f38f",
+    "/scratch1/fmanisi/automind_sara_test/training.zip": "e67c9b6bc1b7a4c550abde515f0f48459687379ce3a2e364b4e768d30fad18d1"
+  }
+}

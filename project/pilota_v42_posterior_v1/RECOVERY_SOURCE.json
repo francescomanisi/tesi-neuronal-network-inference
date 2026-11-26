@@ -1,0 +1,15 @@
+{
+  "source_run": "/scratch1/fmanisi/automind_sara_test/pilota_v42_posterior/20261017T005543Z_US3Wht",
+  "source_job": "146231",
+  "code_digest": "6877d80f38baa134e59cf54454fe595dd6fa303ac5261691b27159cbbbcb05a1",
+  "file_sha256": {
+    "provenance/code_manifest.json": "527e864bd509ad66e619c2243ba1b02bd12e52a280fd9ee051f29bd7273f9e43",
+    "provenance/input_fingerprint.json": "c4e321fec63bdb154bb818e1d9b219a51fa42ea77c21c895e7d0018c710a2538",
+    "models/fit1/model.json": "f44d78b068583dda2be201027b127db3a4239680fb0d00b6d7d9ff6eb1fe64d8",
+    "models/fit2/model.json": "dce3b2a0b7c0c608336758d7ff15115f77820c54ab5ca186eae40b1cc1790db1",
+    "real/support_gate.json": "a9978d69175393ddf4ef994f79f26a2639a6e3cc9800be3c9bc9173619cd704c",
+    "real/inputs_summary.json": "833348426268e14e65c1b6844d5a42ffab2df5bc154499a9934f8d3f184d1b84",
+    "cohort/census.json": "df087393e14532a07badbb30e5c4e3a2ea93dff1b0864a4b8e68bdae9c116663"
+  },
+  "rule": "recupero esplicito della sola coda del fix3; parametri, statistiche, split, fit e gate invariati"
+}

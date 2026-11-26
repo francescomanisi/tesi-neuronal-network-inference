@@ -1,0 +1,10 @@
+{
+  "spiq_io.py": {
+    "source": "project/validazione_burst_utsa_v1/spiq_io.py",
+    "sha256": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644"
+  },
+  "verifica_pacchetto.py": {
+    "source": "project/validazione_burst_utsa_v1/verifica_pacchetto.py",
+    "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5"
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+    "interval_s": [
+      81,
+      84
+    ],
+    "event_count": 3,
+    "interpretation": "three separate events",
+    "reviewer": "user",
+    "status": "preliminary_visual_annotation",
+    "notes": "User reviewed plot with detector markers visible; not blinded. Exact peak times and boundaries not annotated."
+  },
+  {
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "interval_s": [
+      25.245,
+      45.245
+    ],
+    "reviewer": "user",
+    "status": "preliminary_visual_annotation",
+    "events": [
+      {
+        "peak_s": 33.5,
+        "start_s": 33.0,
+        "end_s": 34.3,
+        "height_approx": 44
+      },
+      {
+        "peak_s": 35.15,
+        "start_s": 34.65,
+        "end_s": 35.8,
+        "height_approx": 21
+      },
+      {
+        "peak_s": 44.7,
+        "start_s": 44.2,
+        "end_s": null,
+        "visible_until_s": 45.2,
+        "right_censored": true,
+        "height_approx": 49.5
+      }
+    ],
+    "user_estimated_error_s": 0.05,
+    "notes": "Visual estimates, uncertainty not independently verified. Markers visible; window enriched for detector disagreement. Last event endpoint unknown."
+  },
+  {
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "interval_s": [
+      0,
+      20
+    ],
+    "reviewer": "user",
+    "status": "preliminary_visual_annotation",
+    "events": [
+      {
+        "peak_s": 1.1,
+        "start_s": 0.7,
+        "end_s": 1.6,
+        "height_approx": 31
+      },
+      {
+        "peak_s": 4.6,
+        "start_s": 4.1,
+        "end_s": 5.1,
+        "height_approx": 45
+      },
+      {
+        "peak_s": 16.6,
+        "start_s": 16.1,
+        "end_s": 17.2,
+        "height_approx": 49
+      },
+      {
+        "peak_s": 18.1,
+        "start_s": 17.7,
+        "end_s": 18.6,
+        "height_approx": 27
+      }
+    ],
+    "user_estimated_error_s": 0.05,
+    "notes": "All values read visually; uncertainty not independently verified. Detector markers visible, not blinded labels. Visual boundaries are not automatically equivalent to AutoMIND width definitions."
+  },
+  {
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "interval_s": [
+      1780,
+      1800
+    ],
+    "network_burst_count": 0,
+    "reviewer": "user",
+    "status": "preliminary_visual_annotation",
+    "description": "Attivita tonica, asincrona e continua, concentrata su un sottoinsieme di canali, con fluttuazioni locali. Nessun burst di rete vero secondo il revisore.",
+    "notes": "Plot included detector markers. Not blinded ground truth; visual interpretation, not quantitative synchrony measurement."
+  },
+  {
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "window_s": [
+      890,
+      910
+    ],
+    "approximate_event_times_s": [
+      891,
+      896,
+      901,
+      906
+    ],
+    "reviewer": "user",
+    "status": "preliminary",
+    "notes": "User agreed with previously suggested groups. Not blinded ground truth; onset/offset not annotated."
+  }
+]

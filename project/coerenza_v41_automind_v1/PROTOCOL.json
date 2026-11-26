@@ -1,0 +1,21 @@
+{
+  "name": "coerenza_v41_automind_v1",
+  "question": "Con picchi trovati da v4.1 e larghezza/offset calcolati dal codice AutoMIND sullo stesso rate, le 4 feature temporali del posterior coincidono con quelle del rilevatore ufficiale usato nel training?",
+  "declared_before_results": true,
+  "inputs": "simulation_raw.pickle gia salvati sotto nsf_ricostruzione, round_mirato, verifica_multiseed, round_locale_0018, posterior_4plus3 (sola lettura); opzioni di analisi del target NSF",
+  "selection": "round-robin per run, ordine per hash del percorso, fino a 256; nessuna scelta basata su feature",
+  "exclusions": "early stop o durata diversa da 200.1 s: registrate, non fallimenti",
+  "views": {"native": "decisionale: stesse popolazioni e stesso rate del training", "60_exc_neurons": "diagnostica: 60 neuroni eccitatori, seme 20261013"},
+  "methods": {
+    "official": "get_popburst_peaks ufficiale, seme rumore 20261013",
+    "v41_ancorato_con_iniziale": "PRINCIPALE. Evento v4.1 -> indice di massimo del rate in [start-0.3 s, end+0.3 s]; aggiunti picchi ufficiali con t<2 s e prima del primo evento v4.1 (transitorio di avvio); prominenza wlen 20 s, peak_widths rel_height ufficiale, stesso rumore",
+    "v41_ancorato": "come sopra senza regola iniziale",
+    "v41_operativo": "durate operative v4.1; solo confronto, non feature AutoMIND"
+  },
+  "internal_control": "picchi ufficiali imposti alla stessa funzione devono ridare le feature ufficiali (|diff|<=1e-9) in tutte le simulazioni, altrimenti NON_VALIDO",
+  "criteria": {"min_both_measured": 30, "measurability_agreement": 0.90, "count_identical": 0.80,
+               "median_abs_log10_per_feature": 0.05, "p90_abs_log10_per_feature": 0.15},
+  "decision": "native + v41_ancorato_con_iniziale COERENTE -> feature v4.1 utilizzabili col posterior originale (parte temporale). NON_COERENTE -> ricalcolo feature di training con v4.1 su simulazioni rigenerate e riaddestramento del SOLO posterior.",
+  "limits": "simulazioni PPC/vicini, non campione casuale del training; nessun training, inferenza, simulazione nuova o clipping di rate negativi; la morfologia ('Rate negativo') resta un problema separato",
+  "features": ["burst_interval_mean", "burst_interval_cv", "burst_width_mean", "burst_offset_time_mean"]
+}

@@ -1,0 +1,44 @@
+Pacchetto integro: 1 file verificati.
+Stato: failed | output: C:\Users\franc\AppData\Local\Temp\tmp51ayvelm
+REPORT: C:\Users\franc\AppData\Local\Temp\tmpyj00zuts\REPORT.md
+ARCHIVIO: C:\Users\franc\AppData\Local\Temp\tmpyj00zuts\report_da_condividere.tar.gz
+REPORT: C:\Users\franc\AppData\Local\Temp\tmpwz3tphtw\REPORT.md
+ARCHIVIO: C:\Users\franc\AppData\Local\Temp\tmpwz3tphtw\report_da_condividere.tar.gz
+REPORT: C:\Users\franc\AppData\Local\Temp\tmpzv1qgph9\REPORT.md
+ARCHIVIO: C:\Users\franc\AppData\Local\Temp\tmpzv1qgph9\report_da_condividere.tar.gz
+REPORT: C:\Users\franc\AppData\Local\Temp\tmpgqwioads\REPORT.md
+ARCHIVIO: C:\Users\franc\AppData\Local\Temp\tmpgqwioads\report_da_condividere.tar.gz
+
+test_absent_bursts (__main__.FeatureTests.test_absent_bursts) ... ok
+test_known_distance (__main__.FeatureTests.test_known_distance) ... ok
+test_missing_feature (__main__.FeatureTests.test_missing_feature) ... ok
+test_multiple_rows_are_not_silently_selected (__main__.FeatureTests.test_multiple_rows_are_not_silently_selected) ... ok
+test_nan_and_inf_not_ranked (__main__.FeatureTests.test_nan_and_inf_not_ranked) ... ok
+test_non_numeric (__main__.FeatureTests.test_non_numeric) ... ok
+test_none_bursts (__main__.FeatureTests.test_none_bursts) ... ok
+test_schema_not_order_of_dataframe_controls_vector (__main__.FeatureTests.test_schema_not_order_of_dataframe_controls_vector) ... ok
+test_target_shape_and_nonfinite_guard (__main__.FeatureTests.test_target_shape_and_nonfinite_guard) ... ok
+test_valid_reference (__main__.FeatureTests.test_valid_reference) ... ok
+test_zero_cv_and_negative_not_ranked (__main__.FeatureTests.test_zero_cv_and_negative_not_ranked) ... ok
+test_modified_package_rejected (__main__.IntegrityTests.test_modified_package_rejected) ... ok
+test_json_nonfinite_and_numpy_types (__main__.PersistenceTests.test_json_nonfinite_and_numpy_types) ... ok
+test_pickle_keeps_full_precision (__main__.PersistenceTests.test_pickle_keeps_full_precision) ... ok
+test_run_guard_prevents_login_simulation_and_overwrite (__main__.PersistenceTests.test_run_guard_prevents_login_simulation_and_overwrite) ... Traceback (most recent call last):
+  File "C:\Users\franc\Documents\Codex\2026-09-18\ti\outputs\benchmark_demo2_v1\benchmark_demo2.py", line 294, in execute
+    raise RuntimeError("Benchmark completo consentito soltanto in un job SLURM. Usare avvia_benchmark_demo2.sh.")
+RuntimeError: Benchmark completo consentito soltanto in un job SLURM. Usare avvia_benchmark_demo2.sh.
+ok
+test_best_candidate_is_selected_by_distance_not_id (__main__.ReportTests.test_best_candidate_is_selected_by_distance_not_id) ... ok
+test_early_stopped_is_not_eligible (__main__.ReportTests.test_early_stopped_is_not_eligible) ... ok
+test_partial_run_is_visible (__main__.ReportTests.test_partial_run_is_visible) ... ok
+test_zero_valid_no_fake_best_and_no_raw_in_archive (__main__.ReportTests.test_zero_valid_no_fake_best_and_no_raw_in_archive) ... ok
+test_bad_result_shape_preserves_evidence (__main__.SimulatorWrapperTests.test_bad_result_shape_preserves_evidence) ... ok
+test_early_stop_preserved (__main__.SimulatorWrapperTests.test_early_stop_preserved) ... ok
+test_swallowed_library_error_is_not_no_bursts (__main__.SimulatorWrapperTests.test_swallowed_library_error_is_not_no_bursts) ... ok
+test_unhandled_exception_saved (__main__.SimulatorWrapperTests.test_unhandled_exception_saved) ... ok
+test_valid_silent_population_is_not_simulator_error (__main__.SimulatorWrapperTests.test_valid_silent_population_is_not_simulator_error) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.097s
+
+OK

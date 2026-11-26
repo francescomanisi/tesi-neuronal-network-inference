@@ -1,0 +1,20 @@
+{
+  "name": "fattibilita_riaddestramento_v1",
+  "declared_before_results": true,
+  "context": "Job 145197: NON_COERENTE (criteri pre-dichiarati). Il verdetto resta valido e non viene ricalcolato con criteri nuovi.",
+  "part_A": {
+    "purpose": "diagnostica: quanto del disaccordo dipendeva dall'ancoraggio v1",
+    "inputs": "le stesse 256 simulation_raw.pickle del job 145197 (sola lettura)",
+    "anchor_v2": "fra i massimi locali di rate+rumore (rumore 1e-7, seme 20261013) in [start-0.3, end+0.3] s, quello con prominenza massima (wlen ufficiale 20 s)",
+    "reported": ["v41_v2_con_iniziale", "v41_v2", "v41_v1_ancorato", "v41_operativo"],
+    "note": "i criteri di 145197 sono riportati solo come metro di confronto"
+  },
+  "part_B": {
+    "purpose": "costo e fattibilita del riaddestramento del solo posterior con la procedura v4.1",
+    "selection": "320 righe accettate del training (staged train+validation+test del run NSF), campione casuale semplice, seme 20261015, nessuna scelta su feature",
+    "simulation": "stessa catena ppc_worker con i 28 parametri e i semi della riga; 200.1 s",
+    "procedure_for_retraining": "osservazione MEA 60 canali (k neuroni salvati per canale, seme per simulazione); rate AutoMIND dei canali come exc; eventi v4.1 congelati; ancoraggio v2; larghezza/offset/intervalli con formule ufficiali; nessuna regola per il burst iniziale",
+    "measured": ["tempo per simulazione", "esiti (early stop, fallimenti)", "riproduzione delle 6 feature del CSV", "frazione misurabile con la procedura", "distribuzione delle 4 feature", "stima ore CPU per 10k-100k righe utilizzabili"]
+  },
+  "not_done": "nessun training, nessuna inferenza, nessun clipping dei rate negativi; la morfologia resta separata"
+}

@@ -1,0 +1,50 @@
+{
+  "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b": {
+    "input.json": "fe4eb31f1ef3a98790c8e13f8d9b01b7d178b2a0ecceb88afca81543403189a0",
+    "rate_trace.npz": "d5aa57956151785e612ca65a95ce6a67bed624fef86d0e462d1ff2c6a5a1abe6",
+    "events.csv": "b7bedeabb80e8b50dd65a5ca80efd85366094fc0c79181e2fcb960ebd0542786",
+    "windows_to_review.csv": "4366795f685c98f0613e9a36eaa08a8b0db004f1172a488eef6bae3aedf63ffa"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456": {
+    "input.json": "2a99790b25d5fbd129ed17b596e7912a88c6149efeffcdd1c04d6e3cf9e2ec7b",
+    "rate_trace.npz": "81f298448983402eef9a5d126a6056e49e679e2e1802bbc21523f15ca1e416d1",
+    "events.csv": "9e8ae3fc8f8186fbb35fae8ae16809a1d6c4dcc6f0dabce63ccd4451c2fdbc86",
+    "windows_to_review.csv": "ec530f37addea1d095f5e5051abee1e745b77b8f4f968cd565e80c659a5c8320"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763": {
+    "input.json": "308d3da87eb0020b806a6b8a3bf949bf23ca06eddf106fb29024d8273025c2f7",
+    "rate_trace.npz": "4381b5d371f20fc6ba3abb51bb4b42a0d729749f67becf5a585612b234d32ab6",
+    "events.csv": "93339c5fd42d96d3ba47b13999b7b66388e5ef9bd58dd9426f1b450cc0ca077a",
+    "windows_to_review.csv": "d3eabbc335dc8cf8f3fe0326a9e279a7cff0615b6d5d37877cf94ac909c48745"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce": {
+    "input.json": "98bf8873d917d13a53ec688b6817e2ec232aa0b59eac16fc2da988e19134146d",
+    "rate_trace.npz": "4adf8ce5f033ae626fabf2ab56b078869191ca0b213523fd8c5449f16227a8ff",
+    "events.csv": "4b8c476fe13565becdb2e362a4cdef3a5c34a311b8fa616d1caa3afbd86576a2",
+    "windows_to_review.csv": "da503e1da5c28c55ddb355726f20bdc8cc989a4b8a9d3f2d9f65c770bf26b3f8"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995": {
+    "input.json": "cb84a0d0c2f48131485a6f80514530dfeb14e00182b3ac836ba590f95c9b0b7d",
+    "rate_trace.npz": "a5c25ec7e2f22f54fe58ebbcfefdf6c4b5464662181578ef8342adbfa60e406e",
+    "events.csv": "085d16a0cfe3f1486fa18334ef78e6d9cd3a4c19f9941bd617c3abd351f5a8ab",
+    "windows_to_review.csv": "52c785a898221113e9042ed9be296f61c6059ad194b5e9d4e0f50bde02590529"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275": {
+    "input.json": "39cdcd8a79cc249f87820df847477a93483d839fa91189dc18b73271b9aeb832",
+    "rate_trace.npz": "2ce9da8e7ef307df5c1ee30a8126be8f9ddd63b61a78ad83f8190a895959c332",
+    "events.csv": "8349866fd3eb0ad152dc8b3acab9fdff9ba2d1dfdaa2026dddbcee8362c66536",
+    "windows_to_review.csv": "3f30b30723aed0054addc585f4c9bd11ffbd0ba6579ad5df6ebe65050836f629"
+  },
+  "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e": {
+    "input.json": "7de5e718ec1c16a8eb4a8ec79f482504d039d7d159289d868a86e8171a0df033",
+    "rate_trace.npz": "f1c5e965b302479efd0bd29d7d12256963027a635dcce4e18830d88f3cb277c3",
+    "events.csv": "a726e4759c87dba5ac38000bd308c5817bb39231df65041af4eeee9ef857d186",
+    "windows_to_review.csv": "81cfcaee156845cc70e3cd08df1fc8e4f0af992324fb55e6b68f7eba8f645c08"
+  },
+  "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655": {
+    "input.json": "eb1443be21ca09f9f96d4999751be45323a81c323373396add860fd57980a20c",
+    "rate_trace.npz": "a38c2c1b797f62e1312bab56ce66f41df72934431d7f7d39c3dfa5397ae737f1",
+    "events.csv": "f0122544f5bebf3ef9c1d37c280a3d136cf8d4dc7a56fb60431132be94b560c9",
+    "windows_to_review.csv": "a19e1a16792b75d0f5750ddc71e5cb24f93ae97dabda72b3455848fcf71b1ef8"
+  }
+}

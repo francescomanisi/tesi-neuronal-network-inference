@@ -1,0 +1,102 @@
+{
+  "package": "posterior_morfologico_v1",
+  "purpose": "Attribuzione e hash delle fonti riusate. Nessun file qui elencato viene modificato da questo pacchetto.",
+  "reused_local_sources": {
+    "project/controllo_training_originale/training_core.py": {
+      "sha256": "451a0dafbad9a8efe30ffe3e9411cfc58c585f03f0ac6e60b6c3a2a4379da9ef",
+      "reused_for": "table_io.py: safe_member, table_stream, read_header, bool_state; lettura a blocchi da 10000 righe"
+    },
+    "project/controllo_training_originale/check_original.py": {
+      "sha256": "0231655b47dd1f889a2890e34c486cfc78c10c10aa3dae4c14f19d9e3d62d572",
+      "reused_for": "target_recompute.py: verifica hash archivi e del modulo di analisi, ricalcolo target a 200.1 s con seed 20241121 e configurazione heldout"
+    },
+    "project/controllo_training_originale/joint_screen.py": {
+      "sha256": "003f7a3dd5b9c7a6f06429df586b9af44d3425b5252869e922b6ff8eb21f115a",
+      "reused_for": "gate QC stretto e scale esplorative delle 6 feature"
+    },
+    "project/controllo_training_originale/PRIOR_CONTRACT.json": {
+      "sha256": "62a367e3e3144493b0ea7478e5cfd15c87a8f2e91bce5c827f141f4d437186d6",
+      "copied_to": "PRIOR_CONTRACT.json",
+      "reused_for": "ordine dei 28 parametri, limiti del prior fornito, hash atteso del prior (default approvato)",
+      "approved_default": "si: i limiti del contratto coincidono con il prior documentato e hash+log_prob sono obbligatori nel percorso reale"
+    },
+    "project/controllo_training_originale/ARCHIVES.json": {
+      "sha256": "2e3573f4e4af47e88893327c478d068e4ab87364648b00fb64e89bfd417215b7",
+      "copied_to": "ARCHIVES.json",
+      "reused_for": "dimensioni e SHA256 di training.zip/heldout.zip verificati prima dell'uso"
+    },
+    "project/controllo_training_originale/avvia_originale.sh": {
+      "sha256": "6b2ad48da2a52857cfab35408814f45ecc989fcb4109039f0c364dcc622fadd4",
+      "reused_for": "struttura del launcher: preflight leggero, mktemp, sbatch, stampa di job e cartella"
+    },
+    "project/controllo_training_originale/lancio_originale.slurm": {
+      "sha256": "30c93a3ee0e5875928c2b165c19249118e666671608e55309518ba7959545c80",
+      "reused_for": "struttura dello script Slurm: attivazione env, thread limitati a 1, trap di finalizzazione con report"
+    },
+    "project/controllo_training_originale/verifica_pacchetto.py": {
+      "sha256": "7610bc2eb8f4860762e5a8e7c9bf47ccc1e2bf94da8cafb7104d41f8f8604f93",
+      "reused_for": "verifica SHA256 dei file del pacchetto prima della sottomissione",
+      "adaptation": "il file locale verifica_pacchetto.py riprende la funzione verify invariata ma aggiunge un docstring di attribuzione: non e una copia byte-identica. Le voci con 'copied_to' sono invece byte-identiche alla fonte."
+    },
+    "project/controllo_training_originale/report_original.py": {
+      "sha256": "3dfcbd5594265a233e35b6785dfde6c3daaeed773128b914aa3bb6996ce491fe",
+      "reused_for": "report_posterior.py: struttura RAPPORTO.md + tar.gz con esclusione dei file pesanti"
+    },
+    "project/controllo_training_originale/quality_core.py": {
+      "sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084",
+      "copied_to": "quality_core.py",
+      "reused_for": "diagnosi morfologiche complete del profilo (quality_pilot_1): analyze + compare nel target e nel PPC"
+    },
+    "outputs/valutazione_finale_v1/legacy_core.py": {
+      "sha256": "828c2b1bf80926145b4de6dd6389d14d63a96a9e4edbe9c3450d99022acbe153",
+      "copied_to": "legacy_core.py",
+      "reused_for": "dipendenze di quality_core (GRID, START, END, validate_rate, crossing, DT)"
+    },
+    "outputs/benchmark_demo2_v1/benchmark_demo2.py": {
+      "sha256": "b6ed6eba42478c628d61ba2c991525d250e7ba36efc915798d34efcd0b12d79e",
+      "reused_for": "simulate_ppc.py: adattatore provato run_simulator + fill_params_dict + compute_summary_features, stato per candidato e semi dedicati"
+    }
+  },
+  "reused_automind_provenance": {
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/automind_utils_dist_utils.py": {
+      "sha256": "e7711d7de4b97fa6e248235be527c0850610d633e7ba2db1e56b030c5ad0f56c",
+      "reused_for": "CustomIndependentJoint (names/marginals/b2_units/as_dict e log_prob ereditato da sbi.utils.MultipleIndependent), preproc_dataframe/proc_one_column, standardize_theta/get_minmax"
+    },
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/automind_utils_data_utils.py": {
+      "sha256": "be986daf24459be9cd9f99bf4626b9aa0d7bfa77e6647ee57b7d3e4e08a5f075",
+      "reused_for": "semantica verificata di fill_params_dict (ritorna un dizionario, o una lista solo se return_n_dicts e un intero) e dello schema params_settings con 'random_seed' (non 'seed')"
+    },
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/automind_analysis_spikes_summary.py": {
+      "sha256": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7",
+      "reused_for": "semantica verificata: burst_numsubpeaks_mean = media di (len(subpeaks)-1); burst_mean_fr_mean = media di (rate medio del kernel / altezza del picco) -> rapporto adimensionale in (0,1]"
+    },
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/automind_inference_inferer.py": {
+      "sha256": "61262e03073c39d1628e9b5bc867e6e6ceb5a48067c575a27c829b7654d97ba5",
+      "reused_for": "API sbi reale dell'installazione AutoMIND: from sbi.inference import SNPE, SNLE, SNRE, MCMCPosterior; SNPE().build_posterior(neural_net, prior)"
+    },
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/feature_contract.txt": {
+      "sha256": "04d220d03eb72d166354cb44e1bfcbbbf9ad4ed221dd17f41847e78499479b6f",
+      "reused_for": "x_bounds_and_transforms trasmesso dal run HPC riuscito: le 4 feature temporali sono log10 con limite inferiore 0.01 (interval) / 1e-4 (cv, width, offset), limite superiore None"
+    },
+    "outputs/analisi_benchmark_demo2_20260920/report_hpc/provenance/params_loaded.txt": {
+      "sha256": "non registrato",
+      "reused_for": "conferma dello schema params_settings: chiavi batch_seed e random_seed (verificata anche dal test test_ppc_guards.test_seed_key_is_random_seed_not_seed)"
+    }
+  },
+  "upstream_automind": {
+    "repository": "https://github.com/mackelab/automind",
+    "datasets_readme": "https://raw.githubusercontent.com/mackelab/automind/main/datasets/README.md",
+    "confirmed_by": "agente root, lettura read-only (questo worker non ha rete)",
+    "confirmed_content": [
+      "training.zip: 1M configurazioni + summary statistiche",
+      "heldout.zip: sottoinsieme sintetico di addestramento DGM non usato",
+      "raw simulation data: 'Coming soon'",
+      "il README principale presenta l'addestramento di nuovi DGM su statistiche diverse come capacita, non come garanzia o raccomandazione esplicita per la morfologia"
+    ],
+    "network_access_in_worker": {
+      "https_raw_githubusercontent_com": "bloccato dalla sandbox (socket non consentito)",
+      "consequence": "il contenuto upstream non e stato ri-scaricato in questo worker: la dichiarazione precedente viene mantenuta come provenienza fornita dal root, non come verifica indipendente qui"
+    },
+    "not_claimed": "Questa fonte non prova che il training.zip contenga un condizionamento completo sulla forma d'onda, ne che l'uso delle statistiche morfologiche sia raccomandato dagli autori."
+  }
+}

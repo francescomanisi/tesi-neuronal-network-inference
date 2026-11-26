@@ -1,0 +1,30 @@
+{
+  "detector_v2.py": {
+    "source": "project/ampiezza_feature_v1/detector_v2.py",
+    "sha256": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c"
+  },
+  "detector_v4.py": {
+    "source": "project/ampiezza_feature_v1/detector_v4.py",
+    "sha256": "119d928f0aaf9b67e4d7f8286368690fa9286ec0bbf06aca99254c06b486f5c9"
+  },
+  "detector_v41.py": {
+    "source": "project/ampiezza_feature_v1/detector_v41.py",
+    "sha256": "48b5c79be4929e843d978d2efaf4fe70415a1aeafbe630aace0a51dea60c2820"
+  },
+  "detector_v42.py": {
+    "source": "project/ampiezza_feature_v1/detector_v42.py",
+    "sha256": "4d9445eaa78f00e4d35285f8a5f0cbdba73c710f2dadf36e10ed186949c83468"
+  },
+  "procedura.py": {
+    "source": "project/ampiezza_feature_v1/procedura.py",
+    "sha256": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00"
+  },
+  "features.py": {
+    "source": "project/ampiezza_feature_v1/features.py",
+    "sha256": "fa37047e413c092be9530c82de825a769e0235785fb7b02f5d70c09c6e504137"
+  },
+  "run.py": {
+    "source": "project/ampiezza_feature_v1/run.py",
+    "sha256": "57a2c6bc16c1b0afe3b4714bfe8de111a3b1ca70f7172df835da60f42de7331c"
+  }
+}

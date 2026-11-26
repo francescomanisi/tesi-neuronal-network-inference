@@ -1,0 +1,48 @@
+{
+  "fonte": "verifica_spettro_v1 (102.526 righe del training dopo il QC stretto)",
+  "nota": "solo q05/q50/q95: posizione descrittiva, non un test di supporto congiunto",
+  "features": {
+    "burst_interval_mean": {
+      "q05": 6.221016885080645,
+      "q50": 43.006,
+      "q95": 88.74425,
+      "n": 102526,
+      "demo2_reference": 25.416833333333333
+    },
+    "burst_interval_cv": {
+      "q05": 0.00183816789913995,
+      "q50": 0.0160969687681788,
+      "q95": 0.5428549073558135,
+      "n": 102526,
+      "demo2_reference": 0.19726839250277634
+    },
+    "burst_width_mean": {
+      "q05": 0.0590275377012414,
+      "q50": 1.5799624521597067,
+      "q95": 6.736040725422071,
+      "n": 102526,
+      "demo2_reference": 1.5523796100273373
+    },
+    "burst_offset_time_mean": {
+      "q05": 0.03040934182535875,
+      "q50": 0.8181964678447355,
+      "q95": 3.6580579741744277,
+      "n": 102526,
+      "demo2_reference": 1.456856892607035
+    },
+    "burst_mean_fr_mean": {
+      "q05": 0.502181268396618,
+      "q50": 0.9759539674189683,
+      "q95": 0.9935487719377672,
+      "n": 102526,
+      "demo2_reference": 0.4814525153552158
+    },
+    "burst_numsubpeaks_mean": {
+      "q05": 0.0,
+      "q50": 0.0,
+      "q95": 0.0,
+      "n": 102526,
+      "demo2_reference": 1.8571428571428572
+    }
+  }
+}

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and the associated thesis."
+title: Inference of Neuronal Network Mechanisms from Multisite Electrophysiological Recordings
+type: software
+authors:
+  - family-names: Manisi
+    given-names: Francesco

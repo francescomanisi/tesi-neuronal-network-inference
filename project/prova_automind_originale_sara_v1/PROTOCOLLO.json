@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "base": "/scratch1/fmanisi/automind_sara_test",
+  "name": "prova_automind_originale_sara_v1",
+  "target": {
+    "label": "UTSA06",
+    "condition_provisional": "CGP",
+    "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat",
+    "start_s": 800.4,
+    "duration_s": 200.1
+  },
+  "inputs": {
+    "posterior": {
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_posterior.pickle",
+      "sha256": "021f355a23ffec7631f782ba30f4642d273dd66c6af0f19749526e696902277d"
+    },
+    "prior": {
+      "bytes": 37422,
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_prior.pickle",
+      "sha256": "a5a35e7eb1209a3bc22f0c08ea76c54759cf12a99422f5be3d0d4f858f4f0279",
+      "state": "hashed"
+    },
+    "mk1_options": {
+      "bytes": 3775,
+      "path": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_MK1_params_dict_analysis_updated.pickle",
+      "sha256": "fed9705649ad395e495491f534a94977368fdbc7759495f318f13bc83420f38f",
+      "state": "hashed"
+    }
+  },
+  "raw_input_files": {
+    "utsa/UTSA06/SPK/spk_1.txt": {
+      "bytes": 9574,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_1.txt",
+      "sha256": "2f60ee97a59525e95fec4accda12e9d8ef4ee3f005a4d583889e8a6c91894d64",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_10.txt": {
+      "bytes": 26793,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_10.txt",
+      "sha256": "93177805ec97c32fed81e107b761eab26c3e6327682146a948745fb10b6f06c3",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_11.txt": {
+      "bytes": 21341,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_11.txt",
+      "sha256": "bec68c4f03f4cfa2f5ec84ff8ac1a57df765bce95642171d65e3dae36a4236b2",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_12.txt": {
+      "bytes": 15599,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_12.txt",
+      "sha256": "62fde8169e8fa5beb4bab9160ac5b55e520ad8dfaae24ced3de70564f9b5dfda",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_13.txt": {
+      "bytes": 9266,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_13.txt",
+      "sha256": "197671b5fab24c32605ef95ff37b0048da79864efe9e120303f7e536ffb9f6b4",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_14.txt": {
+      "bytes": 28845,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_14.txt",
+      "sha256": "371e87f6c84211c388e30dc49a262cf64816e796591da9cb3b009e4ebb9cfd85",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_15.txt": {
+      "bytes": 238,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_15.txt",
+      "sha256": "22bcf1d62183386ebdc9fcd59d0cd792545182ffa07beeeaa4156a8d0109f96b",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_16.txt": {
+      "bytes": 5967,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_16.txt",
+      "sha256": "1052459323643064c6b49243604d5df0e7a85d51ee5d891a7180dc5de475da30",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_17.txt": {
+      "bytes": 2389,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_17.txt",
+      "sha256": "4007d0e9e590788e70282e040c885bc7c8a37204421b9a4efcdb89956438347e",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_18.txt": {
+      "bytes": 9816,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_18.txt",
+      "sha256": "745c57b6ee94b053d82df84a583f284d9282350cec0ed6b8277f40be754d39d1",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_19.txt": {
+      "bytes": 7122,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_19.txt",
+      "sha256": "5764df56dd863d38f869e6f090d02a049f34e87916bdfee25399510995d26db1",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_2.txt": {
+      "bytes": 10285,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_2.txt",
+      "sha256": "c0a382c3c0d39c9a47f05014917006b391290c556fd4fcdc996da429d1b2de89",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_20.txt": {
+      "bytes": 40408,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_20.txt",
+      "sha256": "69282bf733415d25a8ab4183930079551d484eb6726532eddef62713fc43e488",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_21.txt": {
+      "bytes": 278,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_21.txt",
+      "sha256": "a03024eee037c2af0aa16697bf4ec4dcd707472d6cef5d8168e35f9aaf41a0d9",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_22.txt": {
+      "bytes": 1913,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_22.txt",
+      "sha256": "84ccb4db569a32e391714df9b1526e61a04ba480822f650cf0380b1bbf4e9b1d",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_23.txt": {
+      "bytes": 24430,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_23.txt",
+      "sha256": "579742f6c50b8188c9319ceee1aed31043fd04422555c1e7689955c30b328b72",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_24.txt": {
+      "bytes": 435,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_24.txt",
+      "sha256": "313590f1cc73096eb111cd719d7ba1ba00ab805fa759a7acb9353a73be0d4cc6",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_25.txt": {
+      "bytes": 41708,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_25.txt",
+      "sha256": "44039c393f40c55cda260e12163e68fd8a56629fe1215895449df0c7587324d8",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_26.txt": {
+      "bytes": 433,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_26.txt",
+      "sha256": "5c4eee8e8dc24c1f698cced26ec57d7da73814a867f6e329f8cbf49e40c47e80",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_27.txt": {
+      "bytes": 26878,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_27.txt",
+      "sha256": "c39836608a7e556d4a0a93a3e22fdde3d8324b0c31cfc9f7e3b82a5482679191",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_28.txt": {
+      "bytes": 9299,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_28.txt",
+      "sha256": "cb127361fe09d5f5f1bd98749c1fefa6f984c6c25f62919b2e85a93fc20019fa",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_29.txt": {
+      "bytes": 966,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_29.txt",
+      "sha256": "98455714050a5a63dd31e067c3b26cc328004c1d0c82957faad35e25c9f3774e",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_3.txt": {
+      "bytes": 17295,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_3.txt",
+      "sha256": "ccb0acc53a537ebb3ebf2e84079d064775e202aa5c4194d061b8f09893ab5488",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_30.txt": {
+      "bytes": 1618,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_30.txt",
+      "sha256": "d83cf9a3d50fdac237ffaf440d8263b148446d6d6f77c563cf4f86073009ad93",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_31.txt": {
+      "bytes": 8838,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_31.txt",
+      "sha256": "f1e145ac663cd24b6982ff26731587606adc5316a23c583afb47c6cd6e0d8f21",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_32.txt": {
+      "bytes": 29027,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_32.txt",
+      "sha256": "525f3a471fcf15f8525df04203e2cda1f5ce57e892c3e1a69d26509a54b449da",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_33.txt": {
+      "bytes": 142805,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_33.txt",
+      "sha256": "5f88245306b4e825b4a9f9fa48ad54c6dd571520d2dd6ed4da0ef5a42b9b65ef",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_34.txt": {
+      "bytes": 27076,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_34.txt",
+      "sha256": "4d705d2e1f23f235dea279e4d62fc915e5c20a153dc4d1cf2cfc3526e6c868fe",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_35.txt": {
+      "bytes": 16980,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_35.txt",
+      "sha256": "27c7511f8023a64d80d65153d518e4705c084e5a7f2463d2e61b476525a6b2e4",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_36.txt": {
+      "bytes": 35527,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_36.txt",
+      "sha256": "d420ce283562b6e51853cbf5bf2838fe5d34f75805c819028c0de0a15eba9b7b",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_37.txt": {
+      "bytes": 58186,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_37.txt",
+      "sha256": "fff8594066d9d951bfe45299c1394fc009dd56753462a0dd489c0f15f55d9ce9",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_38.txt": {
+      "bytes": 93039,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_38.txt",
+      "sha256": "cfbcee8481f8f9acf3ed8c8482c0c2ba79b1f8d91dad2964327dad73f4b83251",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_39.txt": {
+      "bytes": 49143,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_39.txt",
+      "sha256": "b9bc053076770289cc8686512487e5d3728f8c933f5bae28b7d1d140448959df",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_4.txt": {
+      "bytes": 25372,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_4.txt",
+      "sha256": "ee998cce10f3db94264d873fce2504b75b658ce357537df87690c00a8aa5c8f3",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_40.txt": {
+      "bytes": 107203,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_40.txt",
+      "sha256": "74936c24067de8e073a39b17d19cde0dbc96b89c337523a7a4a6c918783738cf",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_41.txt": {
+      "bytes": 141926,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_41.txt",
+      "sha256": "f03e4f8716656c2aeb44a9e2d2f52fd1391637a237bb738cd1859891e412f251",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_42.txt": {
+      "bytes": 221382,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_42.txt",
+      "sha256": "7d59990c5202be817fbf1ca991b7c6759179d73746a0f2ca5e786e1b452ebf7b",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_43.txt": {
+      "bytes": 154476,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_43.txt",
+      "sha256": "1ab0978c9dfcdfa9f87b722bb45bce7cf29bb7fda45921258db27aa125fad273",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_44.txt": {
+      "bytes": 114118,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_44.txt",
+      "sha256": "a5a7ead2e000973be6c09b6b3384c6c43238ec4975008f72d72263f4249adc62",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_45.txt": {
+      "bytes": 152105,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_45.txt",
+      "sha256": "70599dd2374678db2525571e24d8bfb362dd7bf690291ca3072771e95a76d159",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_46.txt": {
+      "bytes": 22804,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_46.txt",
+      "sha256": "8323355f2973ef630361089fa3ae968eca3452fbde1aff26d50ad05594f5c0ba",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_47.txt": {
+      "bytes": 113264,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_47.txt",
+      "sha256": "cabda8ea7168f3b5b79a5c516b8329833908cbc214e0054137ca171e08392080",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_48.txt": {
+      "bytes": 23478,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_48.txt",
+      "sha256": "8ff863734d5a6b04328eaf186c3555ab6cd007ce0e577bf4290ad2031ee32fbf",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_49.txt": {
+      "bytes": 61114,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_49.txt",
+      "sha256": "e39cc754cfebcf2c7d367cf368bdfee366700cf70286cec67d2fbd2d4b950f02",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_5.txt": {
+      "bytes": 14502,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_5.txt",
+      "sha256": "0c2c49020c19c52fc693a01777b8a7861b623fcf8a44a1e7261bb3abaed3b94f",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_50.txt": {
+      "bytes": 74389,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_50.txt",
+      "sha256": "d3db93da43363f347eb7dc182448e1c86c2bc0b56cbaa88d583e4aea0bea321a",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_51.txt": {
+      "bytes": 149169,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_51.txt",
+      "sha256": "efb8e19ee548ddf2dc638d9f555b96dbc7052e581ac686e134c4ea8a9aaa9d1f",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_52.txt": {
+      "bytes": 13604,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_52.txt",
+      "sha256": "eb7ec1194f8c27c47260c0a7324cc42bb3495b58c2f3b1e70858f31c78fc36d7",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_53.txt": {
+      "bytes": 35046,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_53.txt",
+      "sha256": "49a61faa91bacc701943d4d481e3025a233a256f9962415b0176f8804451856e",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_54.txt": {
+      "bytes": 67358,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_54.txt",
+      "sha256": "955f1acd085f4365f34297cae92bc6d7304066d74fb1db9d7dc523e2516a22e4",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_55.txt": {
+      "bytes": 10249,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_55.txt",
+      "sha256": "32379dd673d21c6565a40c55e2d974a0c9bfa985a4aa0da3af30647dc3bd1d2b",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_56.txt": {
+      "bytes": 38229,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_56.txt",
+      "sha256": "0093d60843b11fa575603eee5ae6f16f561215981efbd66fbcf52ff333711f5f",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_57.txt": {
+      "bytes": 1934,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_57.txt",
+      "sha256": "b0d44829544295549713a7d30671080969d1970c68c96391ca7f93511b74614b",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_58.txt": {
+      "bytes": 7685,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_58.txt",
+      "sha256": "e270d8d7972b4d397926ea3f70606a004d6cf09af5b6571636b422025a879cef",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_59.txt": {
+      "bytes": 6752,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_59.txt",
+      "sha256": "44036a7cd58e12213087f369d4a953f8573f5824973f1e45666811312672a31f",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_6.txt": {
+      "bytes": 3693,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_6.txt",
+      "sha256": "60b8170d3c8cb5208ddcdfe376229fdac7ba3f1a2cfaad596db2f799558e2265",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_60.txt": {
+      "bytes": 46113,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_60.txt",
+      "sha256": "4b4ee0076b3192eafd6129ff7f7cc526bb17d38e14880b3b0d514ac0aa704985",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_7.txt": {
+      "bytes": 105041,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_7.txt",
+      "sha256": "e027e2b211988c4edfc6861546562fcc38423bda5d39d708df000a8b97983013",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_8.txt": {
+      "bytes": 3855,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_8.txt",
+      "sha256": "b98e1112a7ad01cc0b26f809ab8d1d45897c0a27c8274328efb2955c50e4bb60",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/SPK/spk_9.txt": {
+      "bytes": 11408,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/SPK/spk_9.txt",
+      "sha256": "ad8b9751df1eada6026acdfa5933fda8f134ef866948978b19ad581239f3a5f4",
+      "state": "hashed"
+    },
+    "utsa/UTSA06/meta.toml": {
+      "bytes": 2161,
+      "path": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat/meta.toml",
+      "sha256": "03f1e11717cddadf5d2a81c0eade9661564cff5d7c0dc9531e4b08128897d5bc",
+      "state": "hashed"
+    }
+  },
+  "feature_order": [
+    "burst_interval_mean",
+    "burst_interval_cv",
+    "burst_width_mean",
+    "burst_offset_time_mean"
+  ],
+  "author_module_sha256": {
+    "automind.utils.data_utils": "be986daf24459be9cd9f99bf4626b9aa0d7bfa77e6647ee57b7d3e4e08a5f075",
+    "automind.utils.analysis_utils": "0eeecba296b13bb90a6d3f7b042bd61734d757f81023201a03624b8548f9880e",
+    "automind.utils.dist_utils": "e7711d7de4b97fa6e248235be527c0850610d633e7ba2db1e56b030c5ad0f56c",
+    "automind.inference.inferer": "61262e03073c39d1628e9b5bc867e6e6ceb5a48067c575a27c829b7654d97ba5",
+    "automind.sim.runners": "857f5c0ad80e285ef4428cc9bb4d3853e07b7cbd66b2b6db6436b5ce9c0e7c6e",
+    "automind.sim.b2_interface": "3a952fcfb01350d60293d83047a772ac2fb785d1ec513090fcd4727149e72b60",
+    "automind.sim.b2_models": "89f603d8cdf880d191556668eedd5b86efb63f137e2abd39d5d26fcbc2b5b849",
+    "automind.analysis.spikes_summary": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7"
+  },
+  "frozen_copied_sha256": {
+    "analysis_contract.py": "5b9ffc76852640ea09d6feacd084571c30972f87df8edd725eab462cf09b5684",
+    "classic_inference.py": "98834e60e109c17d36f8daf5499eefd2b456973602be1853a1fad17baeef6cd8",
+    "cohort_task.py": "557e4fefe5a83995c63442fd7ad4a57de08ad4a337c9d4a812933b702295cb81",
+    "feature_contract.py": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+    "json_safe.py": "1842eee8c6e4f17830e2b726699141cb6fb4bc4ed0e1b510fc69192c8a6ee715",
+    "observation.py": "59c0d8c528c5c938be0a57e0ad28289293643fd0fe4bdf7765ef1ca9d18e3fa7",
+    "official_control.py": "4afe3fdb1871fbf9a9cf289fa62d9edad8576d98358fc1cd3851d7a26dc74ae8",
+    "prior_guard.py": "b9a8c5c98e49764489b3a3ce6a564605abba9b7c67348fdb1af9fc760fd260f3",
+    "procedura.py": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00",
+    "simulator_contract.py": "99af2d46cc9e29ccb24b1a3b52fc1702b4b30a029a3b94662597029a13ae5e00",
+    "spiq_io.py": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644",
+    "task_pool.py": "3acb0f63ab078e9e9d691447d7ff54125c910eabf4709d30e11d32ad6807189e",
+    "run_lock.py": "6ce82a519e0b08c0cb59f582ac2b3d7c09e019bc8c2c011ca1086f55e90fe400"
+  },
+  "sampling": {
+    "seed": 202610174,
+    "num_samples": 20,
+    "cfg_algorithm": {
+      "name": "demo_NPE",
+      "oversample_factor": 200,
+      "do_sample_map": false,
+      "do_sample_pmean": false
+    },
+    "simulated_rows": 4,
+    "ordering": "prime quattro righe fra i20campioni ad alta densita selezionati dal helper ufficiale Demo2; nessuna selezione in base agli esiti simulati"
+  },
+  "simulation_seed_pairs": [
+    [
+      202610175,
+      202610275
+    ],
+    [
+      202610176,
+      202610276
+    ]
+  ],
+  "n_simulations": 8,
+  "workers": 3,
+  "per_task_timeout_s": 3600,
+  "sampling_timeout_s": 1800,
+  "soft_walltime_s": 12600,
+  "report_reserve_s": 300,
+  "exploratory_measurement_shift": false,
+  "retraining": false,
+  "checkpoint_substitution": false,
+  "training_data_modification": false,
+  "native_author_analysis": true,
+  "v42_proxy_diagnostics_secondary": false,
+  "raw_stats_tolerance": {
+    "rtol": 1e-08,
+    "atol": 1e-10
+  },
+  "run_parent": "prova_automind_originale_sara",
+  "job_name": "orig_sara",
+  "archive_name": "report_automind_originale_sara.tar.gz",
+  "target_measurement": "original_authors_Demo2",
+  "reference_v42": {
+    "summary.json": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/summary.json",
+      "sha256": "dec3499dc9c4c7f04b60ebcf19f911d1d8b8a7fd7cfbe0ce18e60fb45b666963"
+    },
+    "plan.json": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/plan.json",
+      "sha256": "97774f6c819efa165042b9ad219fc7ddede12a4637bbbfd77cd5f5e865171bf9"
+    },
+    "sampling/sampling_report.json": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/sampling/sampling_report.json",
+      "sha256": "682eb3e207798a07c77c53a71a5b110b096c945b74803286c8b66c17d49b6326"
+    },
+    "code/PROTOCOLLO.json": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/code/PROTOCOLLO.json",
+      "sha256": "45e5c22dee95bd6f5c3253ffe038d7a4bedb6f746f207a2302ddb4712fe1ad98"
+    },
+    "target/rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/target/rate_trace.npz",
+      "sha256": "d9b8fea14e6de078ef559c371269b8b238b6fc53ce8c4aed26e9d830568e3bc8"
+    },
+    "target/spikes_window.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/target/spikes_window.npz",
+      "sha256": "d9c4a422625035bf6d72ff161d39633bb3a96df2923155d8ecc210ca302b5f33"
+    },
+    "tasks/circuito01_seme1/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito01_seme1/native_rate_trace.npz",
+      "sha256": "41e162b1da62b764e3f85b3b8dc570c1cb04027256095aec5bf78a49e64f0860"
+    },
+    "tasks/circuito01_seme2/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito01_seme2/native_rate_trace.npz",
+      "sha256": "abd11ec663a5dbf8e99a96379ef922b8bc3897a13c9e211d1d69dd4b3545771b"
+    },
+    "tasks/circuito02_seme1/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito02_seme1/native_rate_trace.npz",
+      "sha256": "93133ef9349f8fee1ed119fd820935545d0ab69715566c6c7f7f8ed36f5fd007"
+    },
+    "tasks/circuito02_seme2/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito02_seme2/native_rate_trace.npz",
+      "sha256": "64c1a5b5e1a8d01a221de9cbc10c0033b306ae44f403942c4b49294eb6709759"
+    },
+    "tasks/circuito03_seme1/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito03_seme1/native_rate_trace.npz",
+      "sha256": "824ced41a26faf16eb1bae70ae085ad89499ff9627d42813bb1bed398142b763"
+    },
+    "tasks/circuito03_seme2/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito03_seme2/native_rate_trace.npz",
+      "sha256": "9212d2c42b0996a3641bd6f035e4617d6b750a2bd3b1282faaee8c48859f3333"
+    },
+    "tasks/circuito04_seme1/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito04_seme1/native_rate_trace.npz",
+      "sha256": "c628a9e226710fb92adde774da9ccf9471d7538051e7a6dd5bd12463f31526a2"
+    },
+    "tasks/circuito04_seme2/native_rate_trace.npz": {
+      "path": "/scratch1/fmanisi/automind_sara_test/prova_posterior_ufficiale_v42/20261017T155814Z_mfn_h849/tasks/circuito04_seme2/native_rate_trace.npz",
+      "sha256": "55ccbcf7322728d3809382b0d0a03126f5e7482ae276cd66f0fecb23f32a06df"
+    }
+  }
+}

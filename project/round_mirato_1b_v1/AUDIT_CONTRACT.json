@@ -1,0 +1,166 @@
+{
+  "audit": "round_mirato_1b",
+  "objective": "audit delle tracce salvate dal Job 1: riproduzione delle 6 feature, background fuori-burst, stabilita' per evento e compromessi forma/tempi; nessun training e nessuna simulazione",
+  "new_training": false,
+  "new_simulations": false,
+  "inputs": {
+    "round_run": "/scratch1/fmanisi/automind_sara_test/round_mirato/20261002T154651Z_round_mirato1",
+    "reference_run": "/scratch1/fmanisi/automind_sara_test/nsf_ricostruzione/nsf_20260930T140310Z_bgtR6o",
+    "output_root": "/scratch1/fmanisi/automind_sara_test/round_mirato_1b",
+    "note": "i percorsi sono i default HPC; il run mirato e il riferimento sono di sola lettura"
+  },
+  "reproduction": {
+    "features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean",
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "temporal_features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "original_source": "plan.json -> tasks[].features_csv (staging usato in Job 1)",
+    "observed_source": "features/<task>.json -> official (risimulazione del Job 1); il blocco `reproduction` gia' registrato e' un controllo, non la fonte dei numeri",
+    "exact_relative_tolerance": 1e-06,
+    "within_relative_tolerance": 0.05,
+    "relative_denominator": "|valore originale| (esplicito in ogni riga); null se 0",
+    "absolute_error": "osservato - originale (con segno) e suo valore assoluto",
+    "contract_scale": "scostamento diviso per la scala di screening CONGELATA del contratto (`feature_contract.FEATURE_SCALE`): rapporto logaritmico per 4 feature temporali, larghezza assoluta per burst_mean_fr_mean (0.1) e burst_numsubpeaks_mean (1.0)",
+    "near_zero_rule": {
+      "burst_interval_mean": 1.0,
+      "burst_interval_cv": 0.01,
+      "burst_width_mean": 0.01,
+      "burst_offset_time_mean": 0.01,
+      "burst_mean_fr_mean": 0.0001,
+      "burst_numsubpeaks_mean": 0.5
+    },
+    "near_zero_meaning": "originale vicino a zero: |originale| <= soglia dichiarata prima dei dati (100x il limite di dominio del contratto per le feature a rapporto; 0.5 sottopicchi per il conteggio). Un rapporto esploso su un originale vicino a zero NON e' una prova di scostamento grande: si leggono anche assoluto e scala del contratto.",
+    "top_examples": 15,
+    "seed_check": "confronto dei semi del piano (random_seed/batch_seed) con task.json e analysis.json e dell'ordine/nomi di theta quando disponibili; nessun unpickle e nessuna dipendenza da Brian2",
+    "official_recompute": "le feature ufficiali NON si possono ricalcolare dalla sola traccia di rate: questo audit non inventa un surrogato e lo dichiara nel rapporto"
+  },
+  "background": {
+    "window_s": [
+      5.1,
+      200.0
+    ],
+    "floor_quantile": 0.1,
+    "peak_quantile": 0.99,
+    "excursion": "q99 - q10 (deve essere finito e > 0, altrimenti null + motivo)",
+    "duty_ratio": 0.2,
+    "duty_threshold": "pavimento + 0.2 * escursione",
+    "duty_definition": "frazione dei campioni nella finestra 5.1-200.0 s sopra la soglia di servizio (rapporto, non probabilita')",
+    "burst_mask": "unione delle finestre [-1, +3] s dei picchi rilevati che cadono INTERAMENTE dentro l'intervallo di analisi; l'analisi usa l'intervallo dei campioni validi della traccia",
+    "burst_mask_window_s": [
+      -1.0,
+      3.0
+    ],
+    "min_gap_s": 5.0,
+    "gap_ratio_low": 0.1,
+    "gap_threshold": "pavimento + 0.1 * escursione",
+    "gap_metrics": [
+      "durata mascherata (s)",
+      "durata di gap (s)",
+      "copertura di gap (durata gap / durata finestra)",
+      "mediana e q90 del gap divisi per il picco globale",
+      "mediana e q90 del gap divisi per l'escursione (opzionale)",
+      "frazione del gap sotto pavimento + 0.1 * escursione"
+    ],
+    "invalid": "gap < 5 s od escursione non valida: le metriche di gap sono null con motivo esplicito, MAI zero inventato",
+    "caveat": "la maschera fuori-burst dipende dal rilevatore di picchi del Job 1 e i rapporti NON calibrano le ampiezze native MEA/modello: sono metriche complementari descrittive, senza soglia biologica post-hoc"
+  },
+  "event_stability": {
+    "pipeline": "quality_core.analyze NON modificato (stessa funzione del Job 1)",
+    "min_accepted_epochs": 3,
+    "aggregate_state": "qc_comparable se >= 3 epoche accettate, altrimenti qc_insufficient_epochs con n esplicito (nessun aggregato inventato)",
+    "per_event": "rilevatore di riverberazione CONGELATO del Job 1 applicato a OGNI epoca accettata e al profilo mediano",
+    "reverb": {
+      "profile_grid_s": [
+        -1.0,
+        3.0
+      ],
+      "window_s": [
+        0.6,
+        2.5
+      ],
+      "min_height": 0.3,
+      "min_prominence": 0.1,
+      "min_separation_s": 0.25,
+      "definition": "massimi locali del profilo mediano normalizzato ((rate-baseline)/ampiezza) nella finestra, con altezza > 0.3, prominenza >= 0.1 e separazione minima 0.25 s fra picchi accettati",
+      "prominence": "prominenza topografica calcolata sul profilo completo; nessun aggiustamento dopo aver visto i dati",
+      "fallback": "NESSUN ripiego: se il profilo mediano QC non esiste (nessuna epoca accettata) il conteggio e' null con motivo. Usare una singola epoca cambierebbe la metrica definita.",
+      "profile_pipeline": "il profilo e' ricalcolato dalla traccia con quality_core, con la stessa pipeline per riferimento e simulazioni; un profilo salvato in precedenza e' solo un controllo di coerenza e la differenza resta registrata (mai usato come valore)",
+      "status": "esplorativo"
+    },
+    "counts": "distribuzione dei conteggi e frazione con 0/1/2/3+ picchi",
+    "timing": "mediana e IQR di posizioni e spaziature dei picchi accettati, con il numero di supporto n (mai zero per un dato mancante)",
+    "event_rmse": "RMSE di ogni epoca accettata (profilo normalizzato ricalcolato) contro la mediana normalizzata del riferimento",
+    "variability": "late_area_fraction e decay_90_10_s per epoca accettata: mediana e IQR con n",
+    "profiles": "i profili sono ricalcolati con `quality_core` e i valori positivi/negativi sono CONSERVATI: nessun clipping degli artefatti negativi",
+    "stored_vs_computed": "un profilo salvato in precedenza e' solo un controllo di coerenza; per le figure si usano i profili ricalcolati (corregge il disallineamento vecchio salvato/calcolato)"
+  },
+  "joint": {
+    "shape_distance": "distanza di forma del Job 1 mantenuta ESATTA (shape_ranking.csv quando presente, altrimenti ricalcolo con le scale congelate di round_protocol.DISTANCE)",
+    "temporal_max": "massimo dei 4 errori di screening temporali del Job 1 (round_protocol/fc.FEATURES_4), non ricalcolato con altre scale",
+    "flags": {
+      "temporal_threshold": 1.0,
+      "shape_distance_threshold": 1.0,
+      "rule": "un task e' 'temporalmente compatibile' se TUTTI e 4 gli errori di screening temporali (scale congelate del contratto) sono < 1.0; e' 'vicino sulla forma' se la distanza a pesi uguali < 1.0; e' 'compatibile congiunto' se valgono entrambe",
+      "note": "flag descrittivo dichiarato PRIMA del run: NON e' un criterio di successo, non prova il supporto congiunto e non autorizza a dichiarare un miglioramento morfologico generale. I task con feature mancanti restano nel denominatore delle esclusioni."
+    },
+    "pareto": "fronte di Pareto sui valori FINITI di (distanza di forma, errore temporale massimo): un task e' dominato se un altro ha entrambi i valori <= e almeno uno strettamente <; i pari merito restano sul fronte (nessun pareggio scartato in silenzio)",
+    "denominators": "ogni conteggio riporta il denominatore (totale, valutabili, esclusi con motivo)",
+    "representatives": {
+      "old_top": 5,
+      "best_perturbation": 1,
+      "temporally_compatible": 3,
+      "pareto": 10,
+      "cap": 25,
+      "dedupe": "per task, nell'ordine dichiarato"
+    },
+    "background_axis": "la discrepanza di background rispetto al riferimento e' un asse/colore SEPARATO nella figura dei compromessi, non una nuova soglia di successo",
+    "caveat": "il primo in classifica NON e' il miglior circuito biologico: le scale sono descrittive e la classifica di forma e' quella del Job 1"
+  },
+  "resources": {
+    "partition": "ulow",
+    "cpus": 2,
+    "memory": "16G",
+    "hours": 2,
+    "soft_deadline_minutes": 90,
+    "threads": "BLAS/OpenMP a 1 thread: l'audit e' single-streaming per task, la concessione di 2 h NON e' una promessa di durata",
+    "estimate": "lettura streaming di <= 2000 tracce (~0.5-2 MB ciascuna) piu' hash SHA256 del manifest: minuti, non ore; la deadline morbida di 90 min lascia il tempo per riassunto, figure e archivio",
+    "no_work_on_login": "sul nodo di login solo controlli in lettura, integrita' del pacchetto (SHA256/LF), esistenza dei file e import di tutti i moduli; nessun carico NumPy sui dati"
+  },
+  "guards": {
+    "input_read_only": "il run del Job 1 e il run di riferimento sono di sola lettura: nessuna scrittura, nessuna glob ricorsiva di output dentro gli input",
+    "output_disjoint": "la cartella di output non puo' coincidere con input o riferimento ne' esserne antenata o discendente: il controllo precede ogni scrittura",
+    "trace_hashes": "le tracce elencate in manifest_paths.json vengono verificate (sha256, byte); file mancanti/corrotti/cambiati sono registrati esplicitamente e il run NON si dichiara pulito se manca qualcosa",
+    "per_task": "un fallimento per task non ferma gli altri: ogni task porta stato e motivo, e il run resta parziale con motivo",
+    "json_null": "JSON con allow_nan=False e registro `non_finite_fields`: un valore non finito diventa null, mai zero",
+    "durability": "lo stato finale (audit_status.json + job_exit.json) viene scritto PRIMA dell'archivio condiviso, che quindi contiene l'esito reale",
+    "diagnostic": "un guasto in preflight/analisi/rapporto produce `round_mirato_1b_diagnostica.tar.gz` con traceback e output parziali, se Python e' disponibile",
+    "language": "il rapporto dichiara se gli input analizzati sono il run HPC reale o una fixture sintetica; le prove sintetiche NON sono presentate come misure reali",
+    "no_orchestration": "nessun sub-agente, nessuna skill di orchestrazione, nessun SSH"
+  },
+  "export": {
+    "order": "prima lo stato finale (audit_status.json + job_exit.json), poi l'archivio: l'archivio contiene l'esito reale, non quello iniziale",
+    "name": "report_1b_da_condividere.tar.gz",
+    "path": "l'archivio sta nella cartella del run e il launcher ne stampa il percorso",
+    "launch_command": "una sola riga bash -c: estrazione con mktemp + `python -m zipfile`, poi `bash avvia_audit_1b.sh`",
+    "immutable_code": "il pacchetto viene copiato nel run e verificato (SHA256SUMS); le tracce originali non vengono toccate",
+    "final_zip": "LF + SHA256SUMS verificati anche dentro lo ZIP di consegna"
+  },
+  "thresholds": {
+    "declared_before_run": true,
+    "note": "NESSUNA soglia di successo: la riproduzione usa le tolleranze gia' congelate del Job 1, il background e' descrittivo senza soglia biologica, il fronte di Pareto non introduce un nuovo criterio di compatibilita'. I risultati negativi del Job 1 restano tali."
+  },
+  "prior_results": {
+    "policy": "i conteggi del Job 1 (1747 analyzed, 98 insufficient_bursts, 135 early_stopped, 20 features_out_of_domain; 1467 feature complete; 1445 valutabili congiunti; 3 temporali, 0 congiunti) si DERIVANO dall'archivio, non dalla memoria, e non vengono sovrascritti ne' ritoccati per far dichiarare successo",
+    "archived_verified": "outputs/round_mirato_review_20261003/ e COMMENTO_VERIFICATO.md restano il riferimento verificato del Job 1"
+  }
+}

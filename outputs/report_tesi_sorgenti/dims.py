@@ -1,0 +1,1 @@
+﻿import json; p=json.load(open(r"C:\Users\franc\AppData\Local\Temp\claude\loc0018_out\20261004T180436Z_locale0018\oat_plan.json",encoding="utf-8")); m={v["dimension_index"]:v["dimension_name"] for v in p["variants"]+p["shortfalls"]}; print(sorted(m.items()))

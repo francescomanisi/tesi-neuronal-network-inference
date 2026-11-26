@@ -1,0 +1,26 @@
+{
+  "nome": "ampiezza_feature_v1",
+  "data": "2026-10-18",
+  "scopo": "Verificare, prima di aggiungerle al posterior, se misure di ampiezza adimensionali dei dati UTSA cadono dentro la distribuzione prodotta dal simulatore sul training.",
+  "ingressi": "simulation_raw.pickle gia salvati (sola lettura): gruppo training = righe accettate risimulate dal job 145246; gruppo altre = PPC/vicini di altri job, solo descrittivo. Valori reali: reali_utsa.json, calcolati in locale con lo stesso features.py dai conteggi a 100 ms delle 8 registrazioni (30 min).",
+  "osservazione": "vista MEA a 60 canali di procedura.mea_view (stessa funzione dei job precedenti), conteggi a 100 ms, eventi v4.2 congelati (detector_v42.CONFIG).",
+  "misure": {
+    "reclutamento": "canali con >=1 spike nel bin del picco / canali attivi",
+    "contrasto": "log10((spike totali nel bin del picco + 1) / (media degli spike totali per bin in [picco-5 s, picco-1 s] + 1))",
+    "frazione_in_burst": "spike dentro [inizio, fine] degli eventi / spike totali",
+    "occupazione_fondo": "mediana, sui bin fuori dagli eventi, dei canali con >=1 spike / canali attivi"
+  },
+  "riassunto": "mediana sugli eventi per registrazione o simulazione",
+  "regola": {
+    "min_eventi_simulazione": 3,
+    "min_eventi_registrazione": 10,
+    "percentile_basso": 1,
+    "percentile_alto": 99,
+    "frazione_minima": 0.7,
+    "compatibile": "valore reale dentro P1-P99 delle simulazioni del training per almeno il 70% delle registrazioni",
+    "fuori_supporto": "valore reale fuori da [min, max] delle simulazioni del training per almeno il 70% delle registrazioni",
+    "parziale": "tutti gli altri casi"
+  },
+  "uso_dell_esito": "compatibile: candidata per il riaddestramento; fuori_supporto: il simulatore non produce quei valori, non va aggiunta e si riporta come limite del modello; parziale: da discutere, nessuna aggiunta automatica.",
+  "limiti": "simulazioni da 200 s contro registrazioni da 30 min (variabilita fra blocchi da 200 s riportata in reali_utsa.json); il training e' gia ristretto dalle interruzioni anticipate e dal QC degli autori; nessuna soglia viene modificata dopo i risultati."
+}

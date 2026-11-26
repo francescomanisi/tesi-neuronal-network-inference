@@ -1,0 +1,7 @@
+{
+  "detector_v4.py": {"source": "outputs/review_rilevatore_rete_utsa_v4/code/detector_v4.py (job 144936)", "sha256": "119d928f0aaf9b67e4d7f8286368690fa9286ec0bbf06aca99254c06b486f5c9"},
+  "detector_v2.py": {"source": "job 144936 code", "sha256": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c"},
+  "spiq_io.py": {"source": "project/validazione_burst_utsa_v1/spiq_io.py", "sha256": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644"},
+  "verifica_pacchetto.py": {"source": "project/validazione_burst_utsa_v1/verifica_pacchetto.py", "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5"},
+  "test_detector_v4.py": {"source": "job 144936 code", "role": "unchanged tests of frozen v4"}
+}

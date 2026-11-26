@@ -1,0 +1,98 @@
+[
+  {
+    "window_id": "W01",
+    "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W02",
+    "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W03",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W04",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W05",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W06",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W07",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W08",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+    "start_s": 100.0,
+    "end_s": 120.0
+  },
+  {
+    "window_id": "W09",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W10",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+    "start_s": 100.0,
+    "end_s": 120.0
+  },
+  {
+    "window_id": "W11",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W12",
+    "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W13",
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W14",
+    "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  },
+  {
+    "window_id": "W15",
+    "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+    "start_s": 300.0,
+    "end_s": 320.0
+  },
+  {
+    "window_id": "W16",
+    "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+    "start_s": 1200.0,
+    "end_s": 1220.0
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "protocol": "nsf_ricostruzione_1",
+  "label": "Confronto armonizzato fra il posterior ufficiale 5065886 e un posterior NSF6 addestrato da zero",
+  "question": "Un posterior NSF a sei ingressi (le quattro temporali piu rapporto medio/picco e conteggio sottopicchi) riproduce meglio il riferimento Demo 2 rispetto al posterior ufficiale?",
+  "not_claimed": [
+    "Non e la riproduzione bit-per-bit della ricetta di addestramento degli autori: quella ricetta non e disponibile.",
+    "Non e la riproduzione bit-per-bit del target a 250 s del notebook: il confronto e armonizzato a 200.1 s.",
+    "Non isola da solo l'effetto causale delle due feature aggiunte: servirebbe un NSF4 riaddestrato con la stessa ricetta (ablazione secondaria futura).",
+    "Non stima l'ampiezza assoluta: nessuna calibrazione fra rate del riferimento e rate simulato."
+  ],
+  "arms": {
+    "controllo_ufficiale": {
+      "source": "/scratch1/fmanisi/automind_sara_test/demo2_data/5065886_posterior.pickle",
+      "sha256": "021f355a23ffec7631f782ba30f4642d273dd66c6af0f19749526e696902277d",
+      "trained_here": false,
+      "preprocessing": "PROPRI x_bounds_and_transforms + PROPRI x_standardizing_func salvati nel pickle",
+      "theta_mapping": "limiti del prior ORIGINALE salvato nel pickle (prior_original)",
+      "oversample_factor": 1
+    },
+    "nsf6_ricostruito": {
+      "trained_here": true,
+      "fresh_training": true,
+      "fine_tuning_of_official_weights": false,
+      "features": [
+        "burst_interval_mean",
+        "burst_interval_cv",
+        "burst_width_mean",
+        "burst_offset_time_mean",
+        "burst_mean_fr_mean",
+        "burst_numsubpeaks_mean"
+      ],
+      "prior_for_training": "BoxUniform unitario su [0,1]^28; il theta fisico e mappato a mano con i limiti del prior originale",
+      "external_standardization": "media e deviazione standard calcolate SOLO sul train",
+      "z_score_theta": "none",
+      "z_score_x": "none"
+    }
+  },
+  "architecture": {
+    "observed_from_checkpoint": {
+      "flow_transforms": 10,
+      "coupling_transforms": 5,
+      "luor_permutations": 5,
+      "coupling_type": "PiecewiseRationalQuadraticCouplingTransform",
+      "residual_blocks_per_coupling": 2,
+      "hidden_features": 50,
+      "context_layer_in_features": 25,
+      "coupling_final_layer_out_features": 406,
+      "embedding": "FCEmbedding Linear(4,100) ReLU Linear(100,25) ReLU",
+      "source": "outputs/allineamento_v2_review/audit.json"
+    },
+    "inferred_from_checkpoint": {
+      "num_bins": {
+        "value": 10,
+        "derivation": "406 = (28/2) * (3*num_bins - 1)"
+      },
+      "tail_bound": {
+        "value": 3.0,
+        "status": "non osservabile dalla repr: resta il default di libreria, dichiarato come ipotesi"
+      }
+    },
+    "chosen_for_this_experiment": {
+      "n_features": 6,
+      "embedding_output_dim": 25,
+      "embedding_num_layers": 2,
+      "embedding_num_hiddens": 100,
+      "sigmoid_theta": "non passato: non osservabile dal checkpoint e non si inventa un valore"
+    },
+    "architecture_check_required_at_runtime": {
+      "status": "NON eseguito in preparazione locale: sbi/torch non sono installati qui",
+      "where": "primo stadio del job (selftest_nsf.py), prima dello staging e del training lungo",
+      "what": "nsf_builder.assert_flow_contract sull'ALBERO DEI MODULI della rete costruita: 5 coupling, 5 LULinear, 10 ResidualBlock reali, uscita del coupling 406, embedding 6 -> 100 -> 25, primo layer del coupling a 39 = 14 + 25",
+      "why": "un ordine di argomenti invertito nella costruzione (theta/feature) produce dimensioni diverse e viene intercettato li"
+    }
+  },
+  "features": {
+    "temporal": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ],
+    "morphological": [
+      "burst_mean_fr_mean",
+      "burst_numsubpeaks_mean"
+    ],
+    "semantics_verified_from_source": {
+      "burst_mean_fr_mean": "media sui burst di (rate medio del kernel / altezza del picco): rapporto adimensionale in (0,1]",
+      "burst_numsubpeaks_mean": "media di (numero di sottopicchi meno il picco principale), >= 0"
+    },
+    "transforms": {
+      "burst_interval_mean": {"kind": "log10", "lower": 0.01, "upper": null, "origin": "ufficiale"},
+      "burst_interval_cv": {"kind": "log10", "lower": 0.0001, "upper": null, "origin": "ufficiale"},
+      "burst_width_mean": {"kind": "log10", "lower": 0.0001, "upper": null, "origin": "ufficiale"},
+      "burst_offset_time_mean": {"kind": "log10", "lower": 0.0001, "upper": null, "origin": "ufficiale"},
+      "burst_mean_fr_mean": {"kind": "log10", "lower": 1e-06, "upper": 1.000001, "origin": "scelta dichiarata, coerente con il dominio (0,1]"},
+      "burst_numsubpeaks_mean": {"kind": "identity", "lower": 0.0, "upper": null, "origin": "scelta dichiarata: lo zero e legittimo"}
+    }
+  },
+  "quality_control": {
+    "early_stopped": "esplicitamente falso",
+    "duration_s": 200.1,
+    "duration_atol": 1e-06,
+    "min_bursts": 3,
+    "parameters": "28 valori finiti",
+    "features": "finite e dentro il dominio del contratto",
+    "reuse": "stessa logica di joint_screen/check_original, senza indebolimenti",
+    "reporting": "ogni riga esclusa e contata per motivo"
+  },
+  "splits": {
+    "rule": "SHA256 dei byte float64 di theta, primi 8 byte come uniforme",
+    "thresholds": [0.7, 0.85],
+    "groups": "train/validation/test; lo stesso circuito fisico non compare in due split"
+  },
+  "training": {
+    "algorithm": "SNPE a singolo round, density estimator NSF, sbi 0.22.0, CPU",
+    "max_epochs": 200,
+    "patience_epochs": 30,
+    "batch_size": 256,
+    "learning_rate": 0.0005,
+    "threads": 8,
+    "seed": 2026093001,
+    "single_train_call": "UNA sola chiamata reale a sbi.train(): `max_num_epochs` e un tetto assoluto confrontato con `self.epoch` cumulativo sull'oggetto inference, quindi spezzare il training in chiamate ripetute con `max_num_epochs=chunk` non lo allunga (la seconda si ferma subito) e un conteggio di epoche incrementato a mano sarebbe inventato",
+    "snapshot_policy": "snapshot dei SOLI pesi, e solo se la firma installata di train() dichiara un parametro `callback`; ogni file dichiara `resumable_full_training: false` e il report riporta quante epoche ha riferito sbi (`inference.epoch`) e quanti punti ha la curva di validazione",
+    "external_split_via_get_dataloaders": true,
+    "internal_random_split": false,
+    "model_saved_before_diagnostics_or_sampling": true,
+    "rejection_sampling_during_training": false
+  },
+  "target": {
+    "recording": "Demo 2, 64 serie, fs 12500 Hz",
+    "source": "benchmark_riferimento/demo2_20260918T152400Z_n6wWa2/target/spikes_seconds.pickle",
+    "fallback_source": "input_corrente_automind.npz convertito con convert_spike_array_to_dict",
+    "duration_s": 200.1,
+    "analysis_dictionary": "demo2_data/5065886_MK1_params_dict_analysis_updated.pickle",
+    "analysis_dictionary_sha256": "fed9705649ad395e495491f534a94977368fdbc7759495f318f13bc83420f38f",
+    "analysis_modifications": ["analysis_window resa esplicita [5.1, 200.1] (originale [5.1, null])", "do_pca=False: PCA accessoria originale n_pcs=100 impossibile su riferimento a 64 serie; le sei feature sono calcolate prima della PCA"],
+    "analysis_seed": 2026093003,
+    "feature_functions": "ufficiali (compute_summary_features) sulle prime 200.1 s"
+  },
+  "sampling": {
+    "draw_seed": 2026093002,
+    "n_circuits": 20,
+    "rule": "primi 20 campioni nell'ordine di estrazione, nessun ranking di densita, nessuna selezione dei migliori",
+    "departure_from_notebook": "il notebook usa oversample_factor 200 con selezione per densita; qui il fattore e 1"
+  },
+  "ppc": {
+    "design": "20 circuiti x 3 semi x 2 rami = 120 simulazioni",
+    "simulation_seeds": [2026093011, 2026093012, 2026093013],
+    "pairing": "gli stessi tre semi per gli stessi indici (circuito, replica) nei due rami",
+    "duration_s": 200.1,
+    "analysis": "stesso analysis_options.pickle del riferimento, stesso seed, t_end esplicito",
+    "hard_deadlines": "limite per simulazione e limite globale con margine di finalizzazione",
+    "exact_first_simulations": "le prime 20 per ordine di estrazione; l'ordine dei task e il piano, non una selezione",
+    "failures": "ogni fallimento e contato e mostrato, mai scambiato per silenzio biologico"
+  },
+  "figures": {
+    "per_candidate": "traccia completa del riferimento e della simulazione su pannelli separati con scale native dichiarate; zoom di burst; profilo normalizzato allineato al picco",
+    "groups": "galleria completa per ramo, confronto di gruppo, le 6 feature, le metriche di forma, gli stati",
+    "selection": "nessuna figura del migliore: ogni circuito e ogni seme con dati ha la sua figura",
+    "burst_choice": "picchi scelti per rango (altezza mediana), mai per somiglianza col riferimento"
+  },
+  "resources": {
+    "phase_1": {"partition": "ulow", "cpus": 8, "memory": "40G", "time": "12:00:00", "advance_signal": "B:USR1@900"},
+    "phase_2": {"partition": "ulow", "cpus": 8, "memory": "40G", "time": "12:00:00", "advance_signal": "B:USR1@900", "dependency": "afterok sulla fase 1"}
+  },
+  "seeds": {
+    "training": 2026093001,
+    "posterior_draw": 2026093002,
+    "analysis": 2026093003,
+    "simulation": [2026093011, 2026093012, 2026093013],
+    "separate_sampling_and_simulation_seeds": true
+  },
+  "acceptance": {
+    "local": [
+      "controllo ufficiale immutabile e con il proprio preprocessing",
+      "roundtrip unit-cube dei 28 parametri",
+      "normalizzazione e split solo dal train",
+      "piano 20x3 con semi accoppiati",
+      "fallimenti parziali e limiti di tempo con report",
+      "fixture di figura con tracce complete e zoom, ispezionata a vista"
+    ],
+    "hpc": [
+      "selftest reale con architettura verificata e chiamata singola a sbi.train()",
+      "staging, target, training e campionamento completati",
+      "120 simulazioni avviate con esiti dichiarati",
+      "report e figure prodotti anche in caso di troncamento"
+    ]
+  },
+  "limits": [
+    "Un solo riferimento reale: nessuna generalizzazione ad altri organoidi.",
+    "Le tolleranze morfologiche esplorative non sono intervalli biologici validati.",
+    "La provenienza di tutti i batch del training originale non e certificata.",
+    "Le feature morfologiche sono due descrittori aggregati, non la forma d'onda completa.",
+    "Il confronto e statistico: i burst spontanei non devono coincidere nel tempo con il riferimento."
+  ]
+}

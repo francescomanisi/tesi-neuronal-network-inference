@@ -1,0 +1,141 @@
+{
+  "note": "Moduli scientifici riusati BYTE-PER-BYTE dai pacchetti round_mirato_v1 (Job 1) e round_mirato_1b_v2 (Job 1B), gli stessi del pacchetto verificato verifica_multiseed_v1. Le definizioni di background/evento vengono dal contratto Job 1B e il rilevatore di riverberazione e la distanza di forma dal contratto Job 1; ogni digest e' verificato nel test del pacchetto.",
+  "source_package": "project/round_mirato_v1 + project/round_mirato_1b_v2",
+  "sources": [
+    {
+      "file": "analysis_contract.py",
+      "source": "project/round_mirato_v1/analysis_contract.py",
+      "sha256": "5b9ffc76852640ea09d6feacd084571c30972f87df8edd725eab462cf09b5684"
+    },
+    {
+      "file": "fc_names.py",
+      "source": "project/round_mirato_v1/fc_names.py",
+      "sha256": "fd7d85bf30cf9e0e85d58e9aa44d6203cd0b48c30e006cce8d291b5c7e498ea3"
+    },
+    {
+      "file": "feature_contract.py",
+      "source": "project/round_mirato_v1/feature_contract.py",
+      "sha256": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715"
+    },
+    {
+      "file": "figure_spec.py",
+      "source": "project/round_mirato_v1/figure_spec.py",
+      "sha256": "362a0daa308f06379ffe5c295b97276fb86e64db2e5a14baed3a4854adc23d6d"
+    },
+    {
+      "file": "json_safe.py",
+      "source": "project/round_mirato_v1/json_safe.py",
+      "sha256": "5f2121f8245a5e3d6ec010e3fbe16535993a99fe272fc868e0180fe75398097a"
+    },
+    {
+      "file": "legacy_core.py",
+      "source": "project/round_mirato_v1/legacy_core.py",
+      "sha256": "24cb08e082beeb2d01e0df93a48aaeddef688cab508d0274d07604b78a44782b"
+    },
+    {
+      "file": "misura_mea.py",
+      "source": "project/round_mirato_v1/misura_mea.py",
+      "sha256": "63a804368ba437b818670a2f72bf415b8244e54d2597d54da76e58c9dba67e43"
+    },
+    {
+      "file": "plot_figures.py",
+      "source": "project/round_mirato_v1/plot_figures.py",
+      "sha256": "5d6e5aa7ddd1c8f000734b9b783b6325d92f3766ea330a4a027b23c8e5bf1fd2"
+    },
+    {
+      "file": "pool_runner.py",
+      "source": "project/round_mirato_v1/pool_runner.py",
+      "sha256": "70dbe07aafb9e551d6ce730ed97e125612784be53c3898345fa755b0f17ef793"
+    },
+    {
+      "file": "ppc_worker.py",
+      "source": "project/round_mirato_v1/ppc_worker.py",
+      "sha256": "ff4ba54fa97c3316a546884087a3a0fdf42567b037494a7472af1b19d8fbb0a3"
+    },
+    {
+      "file": "PRIOR_CONTRACT.json",
+      "source": "project/round_mirato_v1/PRIOR_CONTRACT.json",
+      "sha256": "62a367e3e3144493b0ea7478e5cfd15c87a8f2e91bce5c827f141f4d437186d6"
+    },
+    {
+      "file": "prior_guard.py",
+      "source": "project/round_mirato_v1/prior_guard.py",
+      "sha256": "b9a8c5c98e49764489b3a3ce6a564605abba9b7c67348fdb1af9fc760fd260f3"
+    },
+    {
+      "file": "quality_core.py",
+      "source": "project/round_mirato_v1/quality_core.py",
+      "sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084"
+    },
+    {
+      "file": "run_state.py",
+      "source": "project/round_mirato_v1/run_state.py",
+      "sha256": "81f4c1d0c0c10a37ce48737273d80ce795e4bfff4b57298684aa75e9ed3682b9"
+    },
+    {
+      "file": "spectral_check.py",
+      "source": "project/round_mirato_v1/spectral_check.py",
+      "sha256": "ffa7c75a12af7e9083505023c885fdbd7091c6ea07f3b96c85211a6d6eb08f50"
+    },
+    {
+      "file": "timeout_guard.py",
+      "source": "project/round_mirato_v1/timeout_guard.py",
+      "sha256": "f0c05aa35b2e284c474598b67115cfe6d8a4a9c1c2143b6591776e462a1e0eb5"
+    },
+    {
+      "file": "trace_utils.py",
+      "source": "project/round_mirato_v1/trace_utils.py",
+      "sha256": "58037ae0ff6a0c07e92776e0d94b51110d17145cf86c2e71b27cf6d71de0fab9"
+    },
+    {
+      "file": "vicini_training.py",
+      "source": "project/round_mirato_v1/vicini_training.py",
+      "sha256": "4197cf12cb4eccaa1219c12b708d8d0ef4156c94b9796df3ebfc05f27d49b9f3"
+    },
+    {
+      "file": "verifica_pacchetto.py",
+      "source": "project/round_mirato_v1/verifica_pacchetto.py",
+      "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5"
+    },
+    {
+      "file": "shape_features.py",
+      "source": "project/round_mirato_v1/shape_features.py",
+      "sha256": "3764466f172ef82f042283c1e52ce4cc52772cc36a02501b264ac27a0afba66b"
+    },
+    {
+      "file": "round_protocol.py",
+      "source": "project/round_mirato_v1/round_protocol.py",
+      "sha256": "ce8dd4dc499df5f24c9b29eebe4af14720731c440e94b8f72a5d0c20fb510a04"
+    },
+    {
+      "file": "PROTOCOL_ROUND.json",
+      "source": "project/round_mirato_v1/PROTOCOL_ROUND.json",
+      "sha256": "abdce18b83809b99e5b6381de4d2f1b67f29794566e5561867a6000ca5a5f22c"
+    },
+    {
+      "file": "audit_contract.py",
+      "source": "project/round_mirato_1b_v2/audit_contract.py",
+      "sha256": "7a1b1b2a67aea7be638e0ef6fa8c3e5b1b7d9b4689aa64f6f0c5f3d7218d8d8b"
+    },
+    {
+      "file": "AUDIT_CONTRACT.json",
+      "source": "project/round_mirato_1b_v2/AUDIT_CONTRACT.json",
+      "sha256": "324cce8e91d828d7adfe283d758e9f5c1ef1c84a9b2baaf28205d84c108ae7c1"
+    },
+    {
+      "file": "trace_audit.py",
+      "source": "project/round_mirato_1b_v2/trace_audit.py",
+      "sha256": "231899395d06eda63c1ed3d98650d4a6d982657c2be9c0b1d858b4de3d923c69"
+    },
+    {
+      "file": "event_stability.py",
+      "source": "project/round_mirato_1b_v2/event_stability.py",
+      "sha256": "12c5f396eddf4d0de81415705906a6d463a3e16e5f520dfb6607292ddc857c36"
+    },
+    {
+      "file": "joint_tradeoff.py",
+      "source": "project/round_mirato_1b_v2/joint_tradeoff.py",
+      "sha256": "ee734e2c5b93029167b13db11aa13598063b390d9ce8c912f3419fb88e31d7aa"
+    }
+  ]
+}

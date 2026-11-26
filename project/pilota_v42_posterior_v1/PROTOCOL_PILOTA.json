@@ -1,0 +1,122 @@
+{
+  "protocol": "pilota_v42_posterior_1",
+  "label": "Pilota esplorativo: v4.2 congelato, posterior NSF4 su coorte simulata, PPC sui reali UTSA",
+  "question": "Un posterior NSF4 condizionato alle quattro feature temporali, misurate con un unico backend MK1, da quali condizioni UTSA riceve supporto nella coorte simulata QC?",
+  "not_claimed": [
+    "Non certifica il rilevatore: l'audit cieco e pendente e resta cieco.",
+    "La calibrazione e su blocchi indipendenti di 200.1 s: coerente con durata di training e bersaglio, diversa dalla calibrazione sull'intera registrazione (~1800 s) delle finestre U riviste, il cui accordo misurato non si trasferisce automaticamente.",
+    "Nessuna interpretazione causale dei farmaci: le etichette vengono dai nomi dei file e sono provvisorie.",
+    "Nessuna rivendicazione su organismi indipendenti: una registrazione per condizione.",
+    "28 dimensioni con poche centinaia di righe: nessuna identificazione biologica affidabile.",
+    "Feature corrispondenti non significano biologia o morfologia recuperate."
+  ],
+  "cohort": {
+    "pool": "staging QC del run NSF esistente (102.526 righe accettate)",
+    "rows": 1024,
+    "reuse_rows": 320,
+    "selection_seed": 20261015,
+    "prefix_rule": "posizioni 0..319 della permutazione con seme fisso (prima dell'ordinamento per row_id), non i 320 row_id piu piccoli dei 1024",
+    "reuse_rule": "solo le prime 320 righe riusano il raw originale, dopo il controllo di identita su theta, params_input, semi e parametri restituiti dal simulatore",
+    "duration_s": 200.1,
+    "census": "esiti definitivi e guasti tecnici contati separatamente; nessuna cancellazione delle righe fallite"
+  },
+  "observations": {
+    "backend": "unico backend MK1: arrotondamento a griglia di campionamento, rate ufficiale a segno (mai tagliato), eventi v4.2 congelati, ancoraggio v2, formule dell'autore",
+    "simulations": "60 canali multiunita deterministici (procedura.mea_view), griglia di arrotondamento MEA dichiarata 25000 Hz",
+    "real": "60 elettrodi letti dai file SpiQ; griglia di arrotondamento = frequenza della registrazione",
+    "features": [
+      "burst_interval_mean",
+      "burst_interval_cv",
+      "burst_width_mean",
+      "burst_offset_time_mean"
+    ]
+  },
+  "real_inputs": {
+    "source": "UTSA_INPUTS.json (otto registrazioni fisse, ordine congelato)",
+    "blocks": "blocchi non sovrapposti di 200.1 s, ciascuno analizzato indipendentemente",
+    "primary_block_index": 4,
+    "primary_window_s": [
+      800.4,
+      1000.5
+    ],
+    "priority_order": [
+      "UTSA05 (baseline)",
+      "UTSA06 (CGP)",
+      "UTSA00 (Bic)"
+    ],
+    "no_substitution": "nessuna sostituzione con la registrazione piu favorevole",
+    "support_gate": "distanza euclidea dal train piu vicino confrontata con il 99esimo percentile delle distanze leave-one-out del train, righe identiche accorpate; gate degenere = inferenza ferma",
+    "calibration_caveat": "blocco contro intera registrazione: differenze registrate per ogni registrazione e ogni feature"
+  },
+  "training": {
+    "algorithm": "Maximum conditional likelihood NSF4 on uniform QC cohort, explicit Adam loop; sbi0.22 builder only",
+    "seeds": [
+      202610171,
+      202610172
+    ],
+    "max_epochs": 300,
+    "patience_epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "epoch_chunk": 20,
+    "checkpoint": "per epoca: pesi, ottimizzatore, epoca, migliori pesi di validazione, stato dei generatori torch e numpy",
+    "resume": "Atomic epoch commits with optimizer/current+best state/RNG; incomplete epoch rolled back; exact identity required",
+    "minimum_rows": {
+      "train": 300,
+      "validation": 50,
+      "test": 50
+    },
+    "test": "diagnostico, non usato per scegliere il modello",
+    "theta_space": "BoxUniform unitario; il theta fisico e mappato con i limiti del prior originale, standardizzazione delle feature solo sul train"
+  },
+  "sampling": {
+    "n_samples": 1000,
+    "max_proposals": 1000000,
+    "method": "reiezione esplicita nella scatola [0,1]^28 (prior di addestramento)",
+    "clipping": false,
+    "ordering": "ordine di estrazione, nessuna graduatoria dei campioni"
+  },
+  "ppc": {
+    "design": "2 fit x fino a 3 condizioni eleggibili x 4 circuiti x 2 semi = massimo 48 simulazioni nuove da 200.1 s",
+    "draws_per_condition": 4,
+    "pairing": "gli stessi semi per indice di replica nei due fit (non necessariamente lo stesso circuito)",
+    "observation": "stesso raggruppamento in 60 canali e stesso backend MK1 del training",
+    "no_official_detector_refilter": true,
+    "denominator": "tutti i task pianificati, fallimenti compresi"
+  },
+  "resources": {
+    "job": "un solo sbatch",
+    "partition": "ulow",
+    "cpus": 8,
+    "memory": "48G",
+    "time": "12:00:00",
+    "advance_signal": "B:USR1@1800",
+    "software_deadline_h": 11.5,
+    "estimates": {
+      "simulation_seconds_p50": 338,
+      "simulation_seconds_p90": 495,
+      "cohort_prep_hours": 9.3,
+      "note": "704 simulazioni nuove a circa 380 s l'una su 8 processi piu rianalisi, training e PPC: 10-12 h possibili, con ripresa deterministica. Nessuna promessa di completamento notturno."
+    },
+    "resume": "fasi con checkpoint; nessuna nuova fase con tempo residuo sotto il minimo; lock non distruttivo"
+  },
+  "acceptance": {
+    "local": [
+      "identita del prefisso annidato di 320 righe e rifiuto delle piscine selezionate per morfologia o posterior",
+      "finestra del bersaglio e semantica dei blocchi",
+      "standardizzatore e soglia di supporto solo dal train (nessuna perdita di informazione)",
+      "guardia sullo split per gruppo",
+      "censimento di fallimenti e limiti di tempo",
+      "identita della ripresa e lock",
+      "l'archivio esclude raw e pesi",
+      "contratti di reiezione e di dominio delle feature dove l'ambiente locale lo permette",
+      "hash byte per byte degli helper congelati, LF e ZIP verificati"
+    ],
+    "hpc": [
+      "selftest scientifico: rete NSF4, log_prob, campionamento con reiezione, un passo dell'ottimizzatore, ripartenza a blocchi",
+      "pipeline v4.2/MK1 su canali sincronizzati e tonici artificiali",
+      "completamento della coorte prima del fitting",
+      "due addestramenti, campionamento, gate di supporto, PPC e report"
+    ]
+  }
+}

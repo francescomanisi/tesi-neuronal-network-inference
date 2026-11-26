@@ -1,0 +1,19 @@
+{
+  "purpose": "Numerical internal control and diagnostic plots; no simulation or training",
+  "original_job": 145463,
+  "original_run": "/scratch1/fmanisi/automind_sara_test/verifica_v42/20261015T133454Z_2Rde55",
+  "raw_tasks_expected_from_current_selection": 559,
+  "views_per_task": ["native", "mea60"],
+  "internal_absolute_tolerance": 1e-9,
+  "cached_output_absolute_tolerance": 1e-8,
+  "observation_seed": "20261015 + numeric index of S/B task, matching original worker",
+  "example_strata": {"recovered": 10, "long_added_already_measured": 4, "anchor_rejections": 4, "still_unmeasurable": 4, "unchanged_control": 2},
+  "example_order": "sha256(stratum + '/' + task + '/' + view); alternate native and mea60",
+  "example_limit": 24,
+  "worker_timeout_seconds": 1200,
+  "soft_deadline_minutes": 330,
+  "slurm_walltime": "06:00:00",
+  "biological_ground_truth": "Not established; known development data and post-hoc strata",
+  "detector_changes": false,
+  "negative_rate_clipping": false
+}

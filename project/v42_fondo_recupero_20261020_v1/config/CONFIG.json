@@ -1,0 +1,103 @@
+{
+  "version": "v42_fondo_recupero_20261020_v1",
+  "dt_s": 0.1,
+  "duration_s": 120.0,
+  "n_channels": 60,
+  "robust_score": {
+    "widths_s": [0.2, 0.3, 0.5, 0.8, 1.2, 2.0, 3.0, 5.0],
+    "flank_s": 5.0,
+    "guard_s": 0.2,
+    "winsor_quantiles": [0.1, 0.9],
+    "hac_lags": 5,
+    "bartlett_denominator": 6.0,
+    "variance_floor": 0.25,
+    "alpha": 0.95,
+    "calibration_replicates": 128,
+    "quantile_rule": "q_j = sorted(max_R_j)[ceil((128+1)*0.95)-1], zero-based; strict R > q",
+    "statistic": "R_j = max(0, min(R_L,R_R)); R_j=(central_mean-b_j)/sqrt(v_j*(1/n_W+1/n_flank))",
+    "flank_policy": "full 5 s flanks with 0.2 s guards; no truncated or padded statistical flanks",
+    "variance_rule": "v_j=max(b_j,gamma0,gamma0+2*sum_{h=1..5}(1-h/6)*gamma_h,0.25)",
+    "note": "exploratory studentized contrast, not a Poisson p-value and not a universal 5% test"
+  },
+  "poisson_reference": {
+    "cutoff": 16.74731110491667,
+    "broad": 329.91999472013845,
+    "variance_hac": 9.938270125468742,
+    "same_window_requirement": "recovery requires R>q and frozen Poisson deviance>cutoff on the same window"
+  },
+  "recovery": {
+    "max_width_s": 1.2,
+    "smooth_sigma_s": 0.1,
+    "peak_tolerance_s": 0.2,
+    "baseline_fraction": 0.2,
+    "reset_fraction": 0.2,
+    "reset_duration_s": 0.2,
+    "tie_break": "highest R, then shorter width, then earlier center, then earlier start",
+    "reset_rule": "raw counts below b+0.2*smaller_peak_excess for >=0.2 s"
+  },
+  "common_range_s": [8.0, 112.0],
+  "match_tolerance_s": 0.2,
+  "bootstrap_seed": 2026122200,
+  "bootstrap_replicates": 2000,
+  "calibration": {
+    "seed_root": 2026122000,
+    "family_ids": [1, 2, 3, 4, 5],
+    "replicates_per_family": 128
+  },
+  "evaluation": {
+    "seed_root": 2026122100,
+    "families": 12,
+    "replicates_per_family": 16,
+    "local_v42_replicates": [0, 1]
+  },
+  "legacy": {
+    "NULL_tonic": {"seed": 20261015, "single_channel": false},
+    "NULL_single_channel": {"seed": 20261016, "single_channel": true},
+    "A13": {"seed": 20261031, "single_channel": true}
+  },
+  "real_inputs": {
+    "sara_glut": {
+      "fixture": "data/fixtures/sara_glut_spikes_window.npz",
+      "native_channels": 60,
+      "window_s": [0.0, 120.0],
+      "source_duration_s": 200.1
+    },
+    "ipsc_div20": {
+      "fixture": "data/fixtures/ipsc_div20_spikes_window.npz",
+      "native_channels": 120,
+      "window_s": [0.0, 120.0],
+      "source_duration_s": 200.1
+    },
+    "a11": {
+      "raw_path": "/scratch1/fmanisi/automind_sara_test/fattibilita_riaddestramento/20261014T143132Z_mQROmL/B_simulazioni/riga_0900705/simulation_raw.pickle",
+      "expected_sha256": "1a5e08de3aa66ee39cef813878060d02453915122bc4cae62aaed5dddc8ac80f",
+      "population": "exc_spikes",
+      "native_units": 200,
+      "source_duration_s": 200.1,
+      "crop_s": [80.0, 200.0],
+      "detail_s": [160.0, 180.0]
+    },
+    "utsa_a02": {
+      "source": "/scratch1/fmanisi/automind_sara_test/dati_.dat_nuovi/Organoid1/3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820.dat",
+      "frozen_annotation_window_s": [1100.0, 1120.0],
+      "analysis_window_s": [1050.0, 1170.0]
+    },
+    "demo2": {
+      "source": "/scratch1/fmanisi/automind_sara_test/v4_riferimento_demo2/20261013T151745Z_iRM2mw/provenance.json",
+      "spikes_path": "/scratch1/fmanisi/automind_sara_test/benchmark_riferimento/demo2_20260918T152400Z_n6wWa2/target/spikes_seconds.pickle",
+      "spikes_sha256": "0bf57c20c0d539bb52c7f1b6c40e70d1f3079ee08db0cf3d335b88d68d8fea5e",
+      "analysis_window_s": [0.0, 120.0],
+      "status": "pending_if_raw_unavailable"
+    },
+    "a13": {
+      "seed": 20261031,
+      "single_channel": true,
+      "source": "synthetic legacy generator; no raw file"
+    }
+  },
+  "prior_dependency": {
+    "bundle": "outputs/benchmark_rilevatori_20261020_v1.zip",
+    "sha256": "5008e70d0703354b8aa1ed571ea61aaba7dbe4f353b40bcf11e54c002d021b31",
+    "read_only": true
+  }
+}

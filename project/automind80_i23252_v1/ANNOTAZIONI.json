@@ -1,0 +1,115 @@
+{
+  "annotator": "Francesco",
+  "phase": "counts recorded before opening sealed detector results",
+  "count_only": true,
+  "windows": [
+    {
+      "window_id": "N01",
+      "count": 5,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N02",
+      "count": 4,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N03",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N04",
+      "count": 4,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N05",
+      "count": 2,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N06",
+      "count": 5,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N07",
+      "count": 4,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N08",
+      "count": 1,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N09",
+      "count": 2,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N10",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N11",
+      "count": 1,
+      "uncertain_additional": 3,
+      "note": "indeciso direi 1 con altri 3 incerti"
+    },
+    {
+      "window_id": "N12",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N13",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N14",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N15",
+      "count": 3,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N16",
+      "count": 6,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N17",
+      "count": 6,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    },
+    {
+      "window_id": "N18",
+      "count": 2,
+      "uncertain_additional": 0,
+      "note": "conteggio dichiarato; tempi non forniti"
+    }
+  ]
+}

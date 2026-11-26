@@ -1,0 +1,104 @@
+{
+  "utc": "2026-09-21T14:40:21.099614+00:00",
+  "python": "3.11.14 (main, Dec 19 2025, 10:43:07) [GCC 13.4.0]",
+  "executable": "/scratch1/fmanisi/tesi_automind/env_automind/bin/python",
+  "platform": "Linux-4.18.0-425.19.2.el8_7.x86_64-x86_64-with-glibc2.28",
+  "hostname": "cnode01.hpc.unimo.lan",
+  "source_notebook": "https://github.com/mackelab/automind/blob/43dceb5c4ca8cdada7a6d9014ebdf7697a599c53/notebooks/demo-2_automind_inference_from_spikes.ipynb",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.1",
+    "torch": "2.10.0",
+    "sbi": "0.22.0",
+    "brian2": "2.9.0",
+    "automind": "0.0.0",
+    "matplotlib": "3.10.8"
+  },
+  "modules": {
+    "automind": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "automind.inference.inferer": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/inference/inferer.py",
+      "sha256": "61262e03073c39d1628e9b5bc867e6e6ceb5a48067c575a27c829b7654d97ba5"
+    },
+    "automind.utils.data_utils": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/utils/data_utils.py",
+      "sha256": "be986daf24459be9cd9f99bf4626b9aa0d7bfa77e6647ee57b7d3e4e08a5f075"
+    },
+    "automind.utils.dist_utils": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/utils/dist_utils.py",
+      "sha256": "e7711d7de4b97fa6e248235be527c0850610d633e7ba2db1e56b030c5ad0f56c"
+    },
+    "automind.analysis.spikes_summary": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/analysis/spikes_summary.py",
+      "sha256": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7"
+    },
+    "automind.sim.runners": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/sim/runners.py",
+      "sha256": "857f5c0ad80e285ef4428cc9bb4d3853e07b7cbd66b2b6db6436b5ce9c0e7c6e"
+    },
+    "automind.sim.b2_models": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/sim/b2_models.py",
+      "sha256": "89f603d8cdf880d191556668eedd5b86efb63f137e2abd39d5d26fcbc2b5b849"
+    },
+    "automind.sim.b2_interface": {
+      "path": "/scratch1/fmanisi/tesi_automind/automind/automind/sim/b2_interface.py",
+      "sha256": "3a952fcfb01350d60293d83047a772ac2fb785d1ec513090fcd4727149e72b60"
+    }
+  },
+  "slurm": {
+    "SLURM_NODEID": "0",
+    "SLURM_TASK_PID": "3236011",
+    "SLURM_PRIO_PROCESS": "0",
+    "SLURM_SUBMIT_DIR": "/scratch1/fmanisi/automind_sara_test",
+    "SLURM_CPUS_PER_TASK": "20",
+    "SLURM_PROCID": "0",
+    "SLURM_JOB_GID": "60376",
+    "SLURM_JOB_END_TIME": "1790008802",
+    "SLURM_TASKS_PER_NODE": "1",
+    "SLURM_NNODES": "1",
+    "SLURM_JOB_START_TIME": "1790001602",
+    "SLURM_JOB_NODELIST": "cnode01",
+    "SLURM_CLUSTER_NAME": "medooza_aries",
+    "SLURM_NODELIST": "cnode01",
+    "SLURM_NTASKS": "1",
+    "SLURM_JOB_CPUS_PER_NODE": "20",
+    "SLURM_TOPOLOGY_ADDR": "cnode01",
+    "SLURM_WORKING_CLUSTER": "medooza_aries:mgmt.hpc.unimo.lan:6817:9984:109",
+    "SLURM_JOB_NAME": "AutoMIND_Mirata200",
+    "SLURM_JOBID": "142742",
+    "SLURM_CONF": "/etc/slurm/slurm.conf",
+    "SLURM_NODE_ALIASES": "(null)",
+    "SLURM_JOB_QOS": "normal",
+    "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+    "SLURM_CPUS_ON_NODE": "20",
+    "SLURM_JOB_NUM_NODES": "1",
+    "SLURM_MEM_PER_NODE": "40960",
+    "SLURM_JOB_UID": "60376",
+    "SLURM_JOB_PARTITION": "ulow",
+    "SLURM_JOB_USER": "fmanisi",
+    "SLURM_NPROCS": "1",
+    "SLURM_SUBMIT_HOST": "fe01.hpc.unimo.lan",
+    "SLURM_JOB_ACCOUNT": "ndl",
+    "SLURM_GTIDS": "0",
+    "SLURM_JOB_ID": "142742",
+    "SLURM_LOCALID": "0"
+  },
+  "git": {
+    "root_candidate": "/scratch1/fmanisi/tesi_automind/automind",
+    "commit": {
+      "returncode": 0,
+      "stdout": "36624ef9ea07652a21a8631d9c38c79462b810c4\n",
+      "stderr": ""
+    },
+    "status": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "installed_notebook_sha256": "89ed1d3be5b021da5134540ebaa13ccf59581dbd34270ee98560b231b6002509"
+}

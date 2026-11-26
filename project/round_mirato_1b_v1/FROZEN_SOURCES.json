@@ -1,0 +1,75 @@
+{
+  "note": "Moduli riusati BYTE-PER-BYTE dai pacchetti del Job 1 / esplorazione; ogni digest e' verificato qui e in test_pacchetto_1b.py. `origin` indica la copia piu' antica verificata.",
+  "sources": [
+    {
+      "file": "legacy_core.py",
+      "source": "project\\round_mirato_v1\\legacy_core.py",
+      "sha256": "24cb08e082beeb2d01e0df93a48aaeddef688cab508d0274d07604b78a44782b",
+      "origin": "project/esplorazione_morfologia_v1/legacy_core.py"
+    },
+    {
+      "file": "quality_core.py",
+      "source": "project\\round_mirato_v1\\quality_core.py",
+      "sha256": "ff2f3a2b67f9710cc9813b1e2894098c9a5e993f3d68aa0d340a62aa4045a084",
+      "origin": "project/esplorazione_morfologia_v1/quality_core.py"
+    },
+    {
+      "file": "json_safe.py",
+      "source": "project\\round_mirato_v1\\json_safe.py",
+      "sha256": "5f2121f8245a5e3d6ec010e3fbe16535993a99fe272fc868e0180fe75398097a",
+      "origin": "project/esplorazione_morfologia_v1/json_safe.py"
+    },
+    {
+      "file": "feature_contract.py",
+      "source": "project\\round_mirato_v1\\feature_contract.py",
+      "sha256": "572ab7852388938c4af0dd8c6f2569a33b7c993b4c916e8a44c8bc3aa28fa715",
+      "origin": "project/esplorazione_morfologia_v1/feature_contract.py"
+    },
+    {
+      "file": "trace_utils.py",
+      "source": "project\\round_mirato_v1\\trace_utils.py",
+      "sha256": "58037ae0ff6a0c07e92776e0d94b51110d17145cf86c2e71b27cf6d71de0fab9",
+      "origin": "project/esplorazione_morfologia_v1/trace_utils.py"
+    },
+    {
+      "file": "fc_names.py",
+      "source": "project\\round_mirato_v1\\fc_names.py",
+      "sha256": "fd7d85bf30cf9e0e85d58e9aa44d6203cd0b48c30e006cce8d291b5c7e498ea3",
+      "origin": "project/esplorazione_morfologia_v1/fc_names.py"
+    },
+    {
+      "file": "run_state.py",
+      "source": "project\\round_mirato_v1\\run_state.py",
+      "sha256": "81f4c1d0c0c10a37ce48737273d80ce795e4bfff4b57298684aa75e9ed3682b9",
+      "origin": "project/esplorazione_morfologia_v1/run_state.py"
+    },
+    {
+      "file": "verifica_pacchetto.py",
+      "source": "project\\round_mirato_v1\\verifica_pacchetto.py",
+      "sha256": "1f1ea6eb46d434741b0b7117911129bba0cba6677b8f42979568c30988e1fdb5",
+      "origin": "project/esplorazione_morfologia_v1/verifica_pacchetto.py"
+    },
+    {
+      "file": "plot_figures.py",
+      "source": "project\\round_mirato_v1\\plot_figures.py",
+      "sha256": "5d6e5aa7ddd1c8f000734b9b783b6325d92f3766ea330a4a027b23c8e5bf1fd2",
+      "origin": "project/esplorazione_morfologia_v1/plot_figures.py"
+    },
+    {
+      "file": "figure_spec.py",
+      "source": "project\\round_mirato_v1\\figure_spec.py",
+      "sha256": "362a0daa308f06379ffe5c295b97276fb86e64db2e5a14baed3a4854adc23d6d",
+      "origin": "project/esplorazione_morfologia_v1/figure_spec.py"
+    },
+    {
+      "file": "shape_features.py",
+      "source": "project\\round_mirato_v1\\shape_features.py",
+      "sha256": "3764466f172ef82f042283c1e52ce4cc52772cc36a02501b264ac27a0afba66b"
+    },
+    {
+      "file": "round_protocol.py",
+      "source": "project\\round_mirato_v1\\round_protocol.py",
+      "sha256": "ce8dd4dc499df5f24c9b29eebe4af14720731c440e94b8f72a5d0c20fb510a04"
+    }
+  ]
+}

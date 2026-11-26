@@ -1,0 +1,74 @@
+{
+  "detector_v2.py": {
+    "source": "project\\controllo_v42_raw_v1\\detector_v2.py",
+    "sha256": "8dbee4af5be64f8bb5043e0a66221ec24009f5981e69f2b25742ee0b8b192d0c"
+  },
+  "detector_v4.py": {
+    "source": "project\\controllo_v42_raw_v1\\detector_v4.py",
+    "sha256": "119d928f0aaf9b67e4d7f8286368690fa9286ec0bbf06aca99254c06b486f5c9"
+  },
+  "detector_v41.py": {
+    "source": "project\\controllo_v42_raw_v1\\detector_v41.py",
+    "sha256": "48b5c79be4929e843d978d2efaf4fe70415a1aeafbe630aace0a51dea60c2820"
+  },
+  "detector_v42.py": {
+    "source": "project\\controllo_v42_raw_v1\\detector_v42.py",
+    "sha256": "4d9445eaa78f00e4d35285f8a5f0cbdba73c710f2dadf36e10ed186949c83468"
+  },
+  "spikes_summary_official.py": {
+    "source": "project\\controllo_v42_raw_v1\\spikes_summary_official.py",
+    "sha256": "a7894d336a5090fe0929b8f5f9003b4f6fed9c3896c22f2c351c8e0e06ce3ee7"
+  },
+  "analysis_utils_official.py": {
+    "source": "project\\controllo_v42_raw_v1\\analysis_utils_official.py",
+    "sha256": "0eeecba296b13bb90a6d3f7b042bd61734d757f81023201a03624b8548f9880e"
+  },
+  "LICENSE_AUTOMIND.txt": {
+    "source": "project\\controllo_v42_raw_v1\\LICENSE_AUTOMIND.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "core.py": {
+    "source": "project\\controllo_v42_raw_v1\\core.py",
+    "sha256": "03eab646ba32baae803b12efb6e0d2e848c820c66972eea7628eaaac40f2765b"
+  },
+  "coherence.py": {
+    "source": "project\\controllo_v42_raw_v1\\coherence.py",
+    "sha256": "04e3d73ddab34fde7e2ebd293b3b1c5dd598476b0fd951e6a4ed7aee811307ef"
+  },
+  "procedura.py": {
+    "source": "project\\controllo_v42_raw_v1\\procedura.py",
+    "sha256": "e5f6b8cbfc3370baced08af22ca9edfa13e540a2282db481f481c4a6e5d1ba00"
+  },
+  "fatt_run.py": {
+    "source": "project\\controllo_v42_raw_v1\\fatt_run.py",
+    "sha256": "a8cb12a9ba53196b9b69b2d9fe9c56baeb1a40d160f9c3311f0862fdfeac7ad5"
+  },
+  "audit.py": {
+    "source": "project\\controllo_v42_raw_v1\\audit.py",
+    "sha256": "586d2986f81d4dfdd0455cc45126c5d47a7fcddbdf8aaa7740db4cd07110ab00"
+  },
+  "verifica.py": {
+    "source": "project\\controllo_v42_raw_v1\\verifica.py",
+    "sha256": "b6fabe205d603dfee79edc097f359e80120489879d8a4c042d5d35157c8cdc89"
+  },
+  "backend.py": {
+    "source": "project\\automind80_i23252_v1\\backend.py",
+    "sha256": "3f9ce569eaae82ecdafe02f780e921492a3de60e094d7ea6047510d70c796c49"
+  },
+  "spiq_io.py": {
+    "source": "project\\rilevatore_v42_verifica_fix_v1\\spiq_io.py",
+    "sha256": "98a828494daef3a4bb8ba1e933a4dc7c8bf33f340f0312ae59814d69358f9644"
+  },
+  "experiment.py": {
+    "source": "project/ibrido_v42_automind_fix_v1/experiment.py",
+    "sha256": "b8f7e4a9ce5621463ef105f6cf54ab5b5e162f64d08dee5f3d04d43cfb80b5d3"
+  },
+  "hybrid.py": {
+    "source": "project/ibrido_v42_automind_fix_v1/hybrid.py",
+    "sha256": "3cd793195f211c4a54c804ce887eb144dd5d23fb7d49cfd526e58b171825129e"
+  },
+  "demo_prepare.py": {
+    "source": "project/ibrido_v42_automind_fix_v1/demo_prepare.py",
+    "sha256": "ee7ad98c975689ca81fb9c7d71e2de3b85f3237ff61a03cdc7eb52630839c9a1"
+  }
+}

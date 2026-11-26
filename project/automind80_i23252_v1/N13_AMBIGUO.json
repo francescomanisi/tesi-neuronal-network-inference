@@ -1,0 +1,11 @@
+{
+  "window_id": "N13",
+  "original_manual_count": 3,
+  "v4_count": 6,
+  "v41_count": 6,
+  "user_comment": "alla fine ci sta che abbiano dato 6 nell n13 io ho pensato potesse essere un unico grande burst ma è una cosa soggettiva",
+  "timing_of_revision": "after disclosure of both detector counts",
+  "classification": "ambiguous_episode_segmentation",
+  "interpretation": "Manual grouping of large episodes and detector grouping of shorter events can differ. No independent revised ground-truth count is established.",
+  "evaluation_policy": "Preserve original annotation. Do not classify three extras as established false positives; do not count all six as newly confirmed true positives. Report this ambiguous window separately."
+}

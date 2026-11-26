@@ -1,0 +1,34 @@
+{
+  "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b": {
+    "v4_traces.npz": "ebdbed4ca05faf173b6b5802d488b4a594bfa78a22fe3b25c30989655e9d26d8",
+    "v4_events.json": "f94050a9a2fab517e12185bbd4e43fcc6addb00b37076676b15af039ba9fb8fa"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456": {
+    "v4_traces.npz": "3c444126cc34f29eb471b4bfd14cfd7c6f3cfc50070e361e43c3bb87456891fa",
+    "v4_events.json": "afafc89e524f7598d5dc9e16e0e87987a69a1e2efef457e52563c7d40f0643e9"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763": {
+    "v4_traces.npz": "77cdb84d889c773533e52d0c6039de0843065f15086dd73734e95826e2a8bec7",
+    "v4_events.json": "c7b302f6411b9238b10bfb714be9d109823377a30cc7120c05e487b2b394fba5"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce": {
+    "v4_traces.npz": "f51ed8c2a26410be0659b6a159203b0d5495f7d7d6bab463d9134960f38f2961",
+    "v4_events.json": "19b0ea3d71d1ab7e76f975147da1aa91a94718be08e21d7127434a6e27dbe20f"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995": {
+    "v4_traces.npz": "e6d6044bf4b742758b2b0ba94db3411e5710601ce8cdd681f1fbd11238183278",
+    "v4_events.json": "5cc53afa70356ffd668e253cf101cff66d19be77ab478033b2c41d99936e74a2"
+  },
+  "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275": {
+    "v4_traces.npz": "893bd49e107f00f7e202f58d52a55a15b50d71dff52b5f8688ad99ee6112c6e8",
+    "v4_events.json": "b4bf98cea3e0eccdfd88ab4a9474e1ffb7df1147fc2c634e6256f64a1f8bfd4e"
+  },
+  "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e": {
+    "v4_traces.npz": "e20ba54ea184b2ec9f8e59c1b9acbfde22f8067c85d28a87b1bb84749c9f4442",
+    "v4_events.json": "e5ef6604c7ca32f4e4276e4df94be1b5b7ab50750d515099534bf4d406b61735"
+  },
+  "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655": {
+    "v4_traces.npz": "b111c47e650bc240d4e3b855d549a9010a35f62edd9af4b62566d5b0ffdc0a61",
+    "v4_events.json": "ee39c4ea24dcb0e0e778049498f00f588f5520f6849c208dc59f1620b4486e7e"
+  }
+}

@@ -1,0 +1,4 @@
+* text=auto
+project/** -text
+outputs/** -text
+docs/agent-work/** -text

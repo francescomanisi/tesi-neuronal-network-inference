@@ -1,0 +1,43 @@
+{
+  "protocol": "inventario_utsa_1",
+  "objective": "inventario e qualita' delle registrazioni UTSA gia' passate in SpiQ: durata dai metadati, controllo degli spike, NPZ corretti, feature ufficiali sull'intera registrazione e su segmenti da 200,1 s, posizione nel training, forma del burst e distanza di forma dal repertorio di simulazioni gia' eseguite",
+  "new_simulations": false,
+  "new_posterior_samples": false,
+  "new_training": false,
+  "segment_s": 200.1,
+  "segment_rule": "segmenti consecutivi da 200,1 s dall'inizio della registrazione; il resto finale piu' corto di 200,1 s non viene analizzato (la pipeline di forma richiede la finestra 5,1-200 s, come per le simulazioni)",
+  "features_4": [
+    "burst_interval_mean",
+    "burst_interval_cv",
+    "burst_width_mean",
+    "burst_offset_time_mean"
+  ],
+  "official_extra": [
+    "burst_mean_fr_mean",
+    "burst_numsubpeaks_mean"
+  ],
+  "analysis_settings": "params_analysis del posterior ufficiale 5065886 caricati senza modifiche (come nella Demo 2)",
+  "analysis_seed": 20241121,
+  "ratio_sensitivity": [
+    0.5,
+    0.2
+  ],
+  "ratio_note": "le soglie 0,5 e 0,2 del rilevatore sono solo una prova di sensibilita' sull'intera registrazione; tutte le feature riportate usano la soglia ufficiale",
+  "shape_pipeline": "shape_features.compute_new_features (stessa funzione usata per la Demo 2 e per le simulazioni), formula di distanza congelata del Job 1 (round_protocol.DISTANCE)",
+  "simulation_table": "simulazioni_forma.csv: 1810 simulazioni con tutte le 13 feature di forma (round mirato, multi-seme, round locale, verifica dell'adattamento); verificata riproducendo esattamente le distanze del round mirato",
+  "demo2_S_min_vs_sim": 1.298,
+  "descriptive_flags": {
+    "min_fraction_segments_with_3_bursts": 0.75,
+    "max_ibi_cv_across_segments": 0.3,
+    "max_abs_z": 3.0,
+    "note": "etichette descrittive dichiarate prima del run per ordinare le registrazioni; non sono criteri biologici e non escludono nulla dalle tabelle"
+  },
+  "outputs": {
+    "registrazioni.csv": "una riga per registrazione",
+    "segmenti.csv": "una riga per segmento",
+    "profili_normalizzati.npz": "profilo normalizzato mediano per segmento",
+    "REPORT_UTSA.md": "rapporto",
+    "figure/": "una figura per registrazione e un riepilogo per condizione",
+    "npz/": "NPZ per registrazione, restano sull'HPC (non nell'archivio)"
+  }
+}

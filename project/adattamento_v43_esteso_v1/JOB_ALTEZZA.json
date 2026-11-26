@@ -1,0 +1,94 @@
+{
+  "name": "adattamento_v43_esteso_v1",
+  "base": "/scratch1/fmanisi/automind_sara_test",
+  "run_parent": "adattamento_v43_esteso",
+  "job_name": "ft43_esteso",
+  "archive_name": "report_adattamento_v43_esteso.tar.gz",
+  "question": "How do v42/v43 and adaptation affect Top10 reconstructions and post-transient IBI/CV?",
+  "procedure": "Full training CSV indexed; all verified matching saved raw plus at most8192 stratified missing simulations. Only original and full v43 extraction; official fixed vs adapted v43, four inputs.",
+  "arms": [
+    "official_v43",
+    "finetuned_v43"
+  ],
+  "training": {
+    "max_epochs": 200,
+    "threads_per_arm": 8,
+    "deadline_fraction_of_walltime": 0.45,
+    "learning_rate": 0.0001,
+    "batch_size": 128,
+    "patience": 30,
+    "max_seconds": 14400
+  },
+  "sampling": {
+    "keep": 20,
+    "oversample": 200,
+    "seed_base": 2026102211,
+    "out_of_support_rule": "si campiona e si simula comunque; l'esito e' etichettato FUORI SUPPORTO e non e' un'inferenza valida"
+  },
+  "simulation": {
+    "primary_seed_index": 3,
+    "seed_rule": "New frozen pair per target, paired by candidate index across four arms; circuit parameters can differ",
+    "analysis": "Original and full v43 on identical native exc spike trains; no separate v42 detector execution"
+  },
+  "ranking": "D4 primario sulle quattro statistiche; D5 e altezza solo diagnostiche. CSV dopo20s predichiarato, mai selezione dei candidati.",
+  "workers": 16,
+  "soft_walltime_s": 255600,
+  "report_reserve_s": 3600,
+  "per_task_timeout_s": 3600,
+  "raster_max_rows": 200,
+  "source_run": "/scratch1/fmanisi/automind_sara_test/confronti_semplici/20261018T154810Z_bucg9gtt",
+  "source_job": 146611,
+  "source_pins": {
+    "targets/sara_glut/real/occupancy.npz": "019174f84affaab0bf01b9f1d8d83f155dd1affdbb3af5451a7cf9bdea2b9bfe",
+    "targets/sara_glut/real/source.json": "9ef7369877becc14776530d9ecc1f45d4450fd7df111c2df5327f1f8fc8aa7fa",
+    "targets/sara_glut/real/spikes_window.npz": "33706f81703c614fad817e24b4c74a76608f8de7bdedb0e7ff8de265392f491b",
+    "targets/sara_glut/arms/originale/target/analysis.json": "1950109c5dbef3358b04c790fd32e40b302d49df1716560f253da69d5f100fe3",
+    "targets/sara_glut/arms/originale/target/author_all_features.csv": "5aea8b83f40e4290917b6fcdc563a79391c60faac44e2fdc444b81fb52c4a876",
+    "targets/sara_glut/arms/originale/target/rate_trace.npz": "be60b41606be59f68672faeb33970427d1daeddf8dcb29b651e52731cf9e1e13",
+    "targets/sara_glut/arms/originale/target/target.json": "1950109c5dbef3358b04c790fd32e40b302d49df1716560f253da69d5f100fe3",
+    "targets/ipsc_div20/real/occupancy.npz": "e1ef4acb25a318778152ad367635a36a1db2ce6637808071e5b6c5c1ac28618f",
+    "targets/ipsc_div20/real/source.json": "547ad1329266d8ec4eb2f94dafb3397c52b503872672cd978d64a0d2293efa35",
+    "targets/ipsc_div20/real/spikes_window.npz": "a80dc13bfd18433a8766dddb95087612076c942c7f29113fbecacb41f97413f4",
+    "targets/ipsc_div20/arms/originale/target/analysis.json": "7ebf7c18c0a16ab41fbc0a5b55adf32c7308a2c8e838d0ab21904c190f6f30ec",
+    "targets/ipsc_div20/arms/originale/target/author_all_features.csv": "45daf8efee97242b57c19d056807e3c33c246078f1a67085814f36f51bf5f58c",
+    "targets/ipsc_div20/arms/originale/target/rate_trace.npz": "422f4dda8dc1c3e6a5af502296e464b8b44667fc0ce06c25026051136f06e791",
+    "targets/ipsc_div20/arms/originale/target/target.json": "7ebf7c18c0a16ab41fbc0a5b55adf32c7308a2c8e838d0ab21904c190f6f30ec"
+  },
+  "measure_workers": 16,
+  "raw_cohort": {
+    "minimum_splits": {
+      "train": 300,
+      "validation": 50,
+      "test": 50
+    },
+    "staged": "/scratch1/fmanisi/automind_sara_test/nsf_ricostruzione/nsf_20260930T140310Z_bgtR6o/staged",
+    "staged_pins": {
+      "train.npz": "b176346ac69aaabd64f41b468e83428e0c29143c7b3791f96c40078f098c752e",
+      "validation.npz": "85394b81db36ca26958dfc605218ebe300ef64834c847ad35a3bf90fb059ae4d",
+      "test.npz": "5c97488482a0ae27627ad4c8b84c7040397e196330e098ef95a0f68d8d5bdc55"
+    },
+    "staged_role": "only eight-row technical clone/gradient probe, never the adaptation dataset"
+  },
+  "post_transient_diagnostic": {
+    "exclude_first_s": 20.0,
+    "used_for_training_or_ranking": false,
+    "recompute_for_real_and_sim_and_both_extractors": true,
+    "measurement_methods": [
+      "originale",
+      "v43"
+    ]
+  },
+  "raw_search_roots": [
+    "/scratch1/fmanisi/automind_sara_test"
+  ],
+  "max_new_simulations": 8192,
+  "selection_seed": 2026102201,
+  "raw_disk_floor_gib": 10,
+  "audit_trace_count": 24,
+  "training_table": {
+    "zip": "/scratch1/fmanisi/automind_sara_test/training.zip",
+    "sha256": "e67c9b6bc1b7a4c550abde515f0f48459687379ce3a2e364b4e768d30fad18d1",
+    "member": "training/MK1_summary_training_all.csv",
+    "csv_bytes": 7814423537
+  }
+}

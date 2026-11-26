@@ -1,0 +1,11 @@
+{
+  "package": "diagnosi_inh_spikes_v43_v1",
+  "files": {
+    "diagnostic.py": "2a42a71b331728a1f2af8851a94c2992c989a03092516d66d7c3b9338f7161e9",
+    "test_diagnostic.py": "001f284b5cf15d0173c91c95659dd2ec0037728dab075ace45218b2e4e5eabb8",
+    "SPEC.json": "744c67b05818201fc54282518093cb020484c0bdbf1b83f3b66c7a038dcaf45a",
+    "README.md": "54609d61a021fb15f694185f4861da97c948976ad898ef028f342ba142839cd8",
+    "avvia_diagnosi.sh": "3ad26c4e9c44f7fafdff5e56e4aaace00525f64f805c1b99fa8cca8b9cfec6f9",
+    "hook/sitecustomize.py": "2be0d02235f05cf9541a9a2f8996fc3ce248730fe888769ab37582c53d4165f8"
+  }
+}

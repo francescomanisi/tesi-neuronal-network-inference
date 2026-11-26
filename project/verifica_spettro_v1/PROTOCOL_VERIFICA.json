@@ -1,0 +1,34 @@
+{
+  "protocol": "verifica_spettro_1",
+  "question": "Lo spettro di potenza del training AutoMIND (colonne psd_*) e confrontabile con quello del riferimento Demo 2 e porta informazione sulla forma del burst oltre le 4 feature temporali?",
+  "new_training": false,
+  "new_simulations": 0,
+  "inputs_read_only": {
+    "training": "/scratch1/fmanisi/automind_sara_test/training.zip :: training/MK1_summary_training_all.csv (7814423537 byte)",
+    "accepted_rows": "<run>/staged/{train,validation,test}.npz (row_id + 6 feature; 102526 righe accettate dal QC)",
+    "reference": "<run>/target/spikes_seconds_200p1.pickle + analysis_options.pickle",
+    "ppc": "<run>/ppc/candidates/*/simulation_raw.pickle + analysis.json (+ recupero_v1)"
+  },
+  "spectrum": {
+    "training_columns": "psd_0.0 ... psd_500.0 (1001), riga exc_rate di summary_psd (automind/analysis/analysis_runners.py)",
+    "reference_and_ppc": "compute_summary_features ufficiale con le opzioni salvate del riferimento e do_psd=True (unica modifica)",
+    "normalization": "log10 + banda + media della riga sottratta (dist_utils.logPSD_scaler); filtro manual_filter_logPSD con i default degli autori",
+    "row_alignment_check": "le 6 feature lette dal CSV per ogni row_id devono coincidere con lo staging, altrimenti il job si ferma"
+  },
+  "checks": {
+    "support": "PCA a 10 componenti stimata sul solo train; percentile del riferimento per distanza di Mahalanobis, kNN medio (k=10) e residuo fuori PC, per le bande 0.5-10, 0.5-20, 0.5-50, 1-100, 1-490 Hz",
+    "noise_floor": "max log10 PSD 0.5-10 Hz meno mediana 200-490 Hz, riferimento contro training",
+    "redundancy": "R2 (regressione quadratica, stima su meta, test su meta) delle potenze relative di banda e delle feature di burst dalle 4 temporali log10",
+    "shape": "Spearman fra potenze di banda (ottave 0.5-32 Hz, relative a 0.5-100 Hz) e metriche di forma del profilo (quality_core) sulle simulazioni del PPC",
+    "burst_features": "posizione del riferimento nel training per le 6 feature usate e 9 candidate, con la quota di zeri"
+  },
+  "criteria": {
+    "support_percentile_ok": 95.0,
+    "support_percentile_borderline": 99.0,
+    "shape_abs_spearman_informative": 0.5,
+    "shape_min_n": 20,
+    "redundancy_r2_high": 0.8
+  },
+  "criteria_status": "esplorativi, fissati prima di vedere i dati; servono solo a decidere se addestrare NSF4 + spettro",
+  "known_departure": "Gli autori disattivano do_psd e do_pca in organoid_utils.run_organoid_analysis senza motivazione scritta: questa verifica misura la confrontabilita dello spettro sul riferimento organoide, non presume che sia lecito"
+}

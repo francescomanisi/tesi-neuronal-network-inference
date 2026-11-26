@@ -1,0 +1,94 @@
+{
+  "version": "final_joint_audit_1",
+  "new_simulations": 0,
+  "new_training": false,
+  "design": "Valutazione retrospettiva definita DOPO aver visto i risultati precedenti: non preregistrazione, non validazione indipendente, non test statistico.",
+  "target": "Riferimento ufficiale reale Demo 2; stessi 7 burst nella finestra 5.1-200 s. Mai UTSA.",
+  "reuse": "Detector, rate 1 ms/smoothing 5 ms e QC quality_pilot_1 invariati. Epoche -1..3 s. Nessun riallineamento elastico, riscalamento del tempo o ritocco del denominatore.",
+  "features": {
+    "bands_s": [
+      [
+        -0.1,
+        0
+      ],
+      [
+        0,
+        0.1
+      ],
+      [
+        0.1,
+        0.25
+      ],
+      [
+        0.25,
+        0.5
+      ],
+      [
+        0.5,
+        1
+      ],
+      [
+        1,
+        1.5
+      ],
+      [
+        1.5,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "band_definition": "Media del rate normalizzato sulla banda; valori negativi conservati.",
+    "mass": "Distribuzione cumulativa dell'area POSITIVA normalizzata dopo il picco, 0..3 s. t50 e t90 sono tempi per accumulare il 50/90% dell'area, non attraversamenti della soglia del rate.",
+    "rebound": "Somma degli incrementi positivi tra medie in bin di 20 ms da 0.1 a 3 s. Misura recuperi/risalite; non identifica numero o natura biologica dei sottopicchi. 10 e 50 ms riportati come sensibilita descrittiva, senza riselezione.",
+    "rise": "Tempo 10-90% prima del picco, crossing originale.",
+    "diagnostics_only": "Errore punto per punto, altezza assoluta, ampiezza sopra baseline, rebound a 10/50 ms. Altezza per elettrodo e per neurone non equivalente."
+  },
+  "calibration": {
+    "source": "SOLO epoche del riferimento; nessuna simulazione determina le tolleranze.",
+    "center": "Mediana per caratteristica tra i burst QC del riferimento.",
+    "radius": "max(max deviazione assoluta dei burst del riferimento dalla loro mediana, margine minimo prefissato). Intervallo simmetrico: centro +/- raggio.",
+    "floors": {
+      "level_0": 0.05,
+      "level_1": 0.05,
+      "level_2": 0.05,
+      "level_3": 0.05,
+      "level_4": 0.05,
+      "level_5": 0.05,
+      "level_6": 0.05,
+      "level_7": 0.05,
+      "rise_10_90_s": 0.02,
+      "occupancy80_first_second": 0.05,
+      "mass_before_0p5": 0.05,
+      "mass_before_1": 0.05,
+      "mass_before_2": 0.05,
+      "mass_t50_s": 0.05,
+      "mass_t90_s": 0.05,
+      "rebound_20ms": 0.1
+    },
+    "meaning": "Inviluppo empirico conservativo con margini operativi. Non CI, non intervallo predittivo calibrato, non soglia di equivalenza biologica. Sette eventi non definiscono la variabilita di altri organoidi.",
+    "leave_one_out": "Verificare senza modificare soglie quanti singoli burst del riferimento rientrano nell'inviluppo costruito sugli altri sei. Test di sensibilita interna, non prova indipendente. Se meno della meta rientra in tutti i limiti, segnalare inviluppo instabile: la decisione finale e inconclusiva per insufficienza del riferimento, non una bocciatura scientifica del modello."
+  },
+  "timing": {
+    "mean_interval_width_offset": "Rapporto simulazione/riferimento entro [1/1.25,1.25].",
+    "cv": "Differenza assoluta <=0.10; CV=0 ammesso ma deve rispettare il criterio.",
+    "origin": "Si trasformano in limiti operativi le scale dichiarate prima della ricerca mirata. Non sono nuove soglie apprese dai candidati."
+  },
+  "eligibility": {
+    "min_qc_events": 5,
+    "min_qc_fraction": 0.5,
+    "finite_fraction_per_feature": 0.8,
+    "meaning": "Con meno eventi o copertura insufficiente: inconclusivo, non assenza biologica di burst. Frazioni QC calcolate su tutti i picchi nella finestra, incluse epoche incomplete."
+  },
+  "joint_rule": "Tempi tutti entro i limiti; mediana di OGNI caratteristica morfologica entro il suo inviluppo; almeno meta delle epoche QC soddisfa SIMULTANEAMENTE tutti i limiti morfologici. Nessuna media di score compensa una violazione.",
+  "sensitivity": {
+    "strict": 0.75,
+    "primary": 1.0,
+    "lenient": 1.5,
+    "meaning": "Moltiplicatore dei raggi morfologici, tolleranza CV e ln(1.25) per i rapporti. Versioni tutte fissate prima della rianalisi; decide primary, le altre mostrano dipendenza dalle scelte."
+  },
+  "replicates": "Tenere ogni seme separato. Per gruppi con >=3 repliche gia archiviate, richiedere tutti i tentativi primary compatibili. NON chiamare questi semi nuovi/indipendenti: erano gia stati osservati prima del criterio attuale. Successo solo discovery = preliminare non confermato.",
+  "stop": "Una sola applicazione a tutti i run specificati, nessuna nuova ricerca o modifica automatica dei criteri. Se non emerge compatibilita congiunta convincente nelle repliche, oppure il quadro e inconclusivo, chiudere questa fase e passare all'inventario del dataset di training. Un eventuale candidato compatibile richiede revisione delle figure, non e automaticamente un modello valido."
+}

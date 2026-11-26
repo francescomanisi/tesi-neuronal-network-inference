@@ -1,0 +1,18 @@
+{
+  "fonte": "round_locale_0018 reference_bundle.json (flat)",
+  "features": {
+    "rise_10_90_s": 0.053548658482305916,
+    "decay_90_10_s": 0.7762952053853612,
+    "width_50_s": 0.506427558823251,
+    "late_area_fraction": 0.43860031810052796,
+    "occupancy80_first_second": 0.114,
+    "time_above50_postpeak_s": 0.9410000000000001,
+    "tail_level_2p5_3": 0.07114005085174252,
+    "reverb_count": 3,
+    "reverb_max_height": 0.5275799943234228,
+    "relpow_0.5_1Hz": 0.28089305762910977,
+    "relpow_1_2Hz": 0.3272801240196575,
+    "relpow_2_4Hz": 0.3386829917554813,
+    "relpow_4_8Hz": 0.05314382659575126
+  }
+}

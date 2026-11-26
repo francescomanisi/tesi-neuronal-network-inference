@@ -1,0 +1,662 @@
+{
+ "status": "development_only",
+ "provenance": "W01-W16 and D01-D05 as in v2 annotations_dev.json (non-blinded). V01-V16: blinded user annotations of job 144879 verification windows; they were blind for v2, but their v2 results were seen while designing v3, so for v3 they are DEVELOPMENT, not verification.",
+ "windows": [
+  {
+   "window_id": "W01",
+   "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 9,
+   "events": [
+    {
+     "peak_s": 300.0,
+     "censored": true
+    },
+    {
+     "peak_s": 302.4
+    },
+    {
+     "peak_s": 304.7
+    },
+    {
+     "peak_s": 307.1
+    },
+    {
+     "peak_s": 309.7
+    },
+    {
+     "peak_s": 312.0
+    },
+    {
+     "peak_s": 314.4
+    },
+    {
+     "peak_s": 316.7
+    },
+    {
+     "peak_s": 319.4
+    }
+   ],
+   "notes": "Weak regular events in channel subsets; first crosses left border."
+  },
+  {
+   "window_id": "W02",
+   "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 9,
+   "events": [
+    {
+     "peak_s": 1200.2,
+     "censored": true
+    },
+    {
+     "peak_s": 1203.0
+    },
+    {
+     "peak_s": 1205.3
+    },
+    {
+     "peak_s": 1207.7
+    },
+    {
+     "peak_s": 1210.0
+    },
+    {
+     "peak_s": 1212.6
+    },
+    {
+     "peak_s": 1215.1
+    },
+    {
+     "peak_s": 1217.6
+    },
+    {
+     "peak_s": 1219.9,
+     "censored": true
+    }
+   ],
+   "notes": "Times read from rate peaks of a low-resolution image; participation peaks may differ."
+  },
+  {
+   "window_id": "W03",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W04",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W05",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 0,
+   "events": [],
+   "notes": "v1 detected one single-bin event at 304.05 s not confirmed by the user."
+  },
+  {
+   "window_id": "W06",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 13,
+   "events": [
+    {
+     "peak_s": 1200.8
+    },
+    {
+     "peak_s": 1202.5
+    },
+    {
+     "peak_s": 1204.2
+    },
+    {
+     "peak_s": 1205.9
+    },
+    {
+     "peak_s": 1207.4
+    },
+    {
+     "peak_s": 1209.05
+    },
+    {
+     "peak_s": 1210.6
+    },
+    {
+     "peak_s": 1212.15
+    },
+    {
+     "peak_s": 1213.6
+    },
+    {
+     "peak_s": 1215.15
+    },
+    {
+     "peak_s": 1216.6
+    },
+    {
+     "peak_s": 1218.05
+    },
+    {
+     "peak_s": 1219.4
+    }
+   ],
+   "notes": "Bursting over high tonic background."
+  },
+  {
+   "window_id": "W07",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W08",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+   "start_s": 100.0,
+   "end_s": 120.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W09",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 2,
+   "events": [
+    {
+     "peak_s": 1200.2,
+     "censored": true
+    },
+    {
+     "peak_s": 1215.6
+    }
+   ]
+  },
+  {
+   "window_id": "W10",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+   "start_s": 100.0,
+   "end_s": 120.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W11",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 2,
+   "events": [
+    {
+     "peak_s": 300.1,
+     "censored": true
+    },
+    {
+     "peak_s": 302.0
+    }
+   ]
+  },
+  {
+   "window_id": "W12",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W13",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": null,
+     "censored": true,
+     "uncertain": true,
+     "visible_interval_s": [
+      300.0,
+      301.6
+     ]
+    },
+    {
+     "peak_s": 305.2
+    },
+    {
+     "peak_s": 310.85
+    },
+    {
+     "peak_s": 315.8
+    }
+   ],
+   "uncertain_regions": [
+    [
+     300.0,
+     301.6
+    ]
+   ],
+   "notes": "First event weak, likely tail of a burst begun before 300 s."
+  },
+  {
+   "window_id": "W14",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": 1202.0,
+     "group": "W14_pair"
+    },
+    {
+     "peak_s": 1202.7,
+     "group": "W14_pair"
+    },
+    {
+     "peak_s": 1207.7
+    },
+    {
+     "peak_s": 1217.3
+    }
+   ],
+   "uncertain_regions": [
+    [
+     1212.5,
+     1213.5
+    ]
+   ],
+   "alternative_count_if_pair_merged": 3,
+   "notes": "Pair 1202.0/1202.7 possibly one double burst; diffuse increase 1212.5-1213.5 left uncertain and not counted."
+  },
+  {
+   "window_id": "W15",
+   "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+   "start_s": 300.0,
+   "end_s": 320.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "W16",
+   "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+   "start_s": 1200.0,
+   "end_s": 1220.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "D01",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+   "start_s": 81.0,
+   "end_s": 84.0,
+   "count": 3,
+   "count_only": true,
+   "notes": "Three separate events; times not annotated; markers visible."
+  },
+  {
+   "window_id": "D02",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 25.245,
+   "end_s": 45.245,
+   "count": 3,
+   "events": [
+    {
+     "peak_s": 33.5
+    },
+    {
+     "peak_s": 35.15
+    },
+    {
+     "peak_s": 44.7,
+     "censored": true
+    }
+   ],
+   "notes": "Window enriched for detector disagreement; last event right-censored."
+  },
+  {
+   "window_id": "D03",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 0.0,
+   "end_s": 20.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": 1.1
+    },
+    {
+     "peak_s": 4.6
+    },
+    {
+     "peak_s": 16.6
+    },
+    {
+     "peak_s": 18.1
+    }
+   ]
+  },
+  {
+   "window_id": "D04",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 1780.0,
+   "end_s": 1800.0,
+   "count": 0,
+   "events": [],
+   "notes": "Tonic asynchronous activity; a possible local event near 1797 s was discussed but not counted."
+  },
+  {
+   "window_id": "D05",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 890.0,
+   "end_s": 910.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": 891.0
+    },
+    {
+     "peak_s": 896.0
+    },
+    {
+     "peak_s": 901.0
+    },
+    {
+     "peak_s": 906.0
+    }
+   ],
+   "notes": "User agreed with previously suggested groups; onset/offset not annotated."
+  },
+  {
+   "window_id": "V01",
+   "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V02",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V03",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 2,
+   "events": [
+    {
+     "peak_s": 610.8
+    },
+    {
+     "peak_s": 619.8,
+     "censored": true
+    }
+   ],
+   "notes": "Last slightly cut at border, defined peak."
+  },
+  {
+   "window_id": "V04",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-Base-04182025-1125_141fb275",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V05",
+   "recording": "3DMEA-Cr1395-CrtCrt-60uMBaclofen-04182025-1905_18452655",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V06",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V07",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": 603.5
+    },
+    {
+     "peak_s": 608.5
+    },
+    {
+     "peak_s": 613.3
+    },
+    {
+     "peak_s": 618.1
+    }
+   ]
+  },
+  {
+   "window_id": "V08",
+   "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 9,
+   "count_alternative": 8,
+   "events": [
+    {
+     "peak_s": 601.0
+    },
+    {
+     "peak_s": 603.7
+    },
+    {
+     "peak_s": 606.0
+    },
+    {
+     "peak_s": 609.0
+    },
+    {
+     "peak_s": 611.0
+    },
+    {
+     "peak_s": 613.7
+    },
+    {
+     "peak_s": 616.3
+    },
+    {
+     "peak_s": 618.9
+    },
+    {
+     "peak_s": null,
+     "censored": true,
+     "uncertain": true
+    }
+   ],
+   "notes": "Bursts less evident than elsewhere; last one cut at border, not visible."
+  },
+  {
+   "window_id": "V09",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V10",
+   "recording": "3DMEA-Cr1395-CrtCrt-50uMCGP36216-04182025-1820_0af7ca6e",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 4,
+   "events": [
+    {
+     "peak_s": 1501.0,
+     "group": "V10_wide"
+    },
+    {
+     "peak_s": 1503.0,
+     "group": "V10_wide"
+    },
+    {
+     "peak_s": 1508.0
+    },
+    {
+     "peak_s": 1513.0
+    },
+    {
+     "peak_s": 1518.5
+    }
+   ],
+   "notes": "Many fluctuations; first event wide, looks like two peaks 1501/1503 but counted as one burst. User sure of 4."
+  },
+  {
+   "window_id": "V11",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 13,
+   "events": [
+    {
+     "peak_s": 1501.0
+    },
+    {
+     "peak_s": 1502.0
+    },
+    {
+     "peak_s": 1503.5
+    },
+    {
+     "peak_s": 1505.2
+    },
+    {
+     "peak_s": 1507.0
+    },
+    {
+     "peak_s": 1508.2
+    },
+    {
+     "peak_s": 1509.8
+    },
+    {
+     "peak_s": 1511.5
+    },
+    {
+     "peak_s": 1513.0
+    },
+    {
+     "peak_s": 1514.5
+    },
+    {
+     "peak_s": 1516.2
+    },
+    {
+     "peak_s": 1517.2
+    },
+    {
+     "peak_s": 1519.0
+    }
+   ],
+   "notes": "Well visible, nearly equidistant."
+  },
+  {
+   "window_id": "V12",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-60uMGABA-04182025-1345_7bcf79ce",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V13",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-10uMAMPA+100uMAPV-04182025-1500_742e4456",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V14",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-30uMNMDA+15uMCNQX+10uMGlycine-04182025-1610_2_eb32f763",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 0,
+   "events": []
+  },
+  {
+   "window_id": "V15",
+   "recording": "3DMEA-Cr1395-CrtCrt-120DIV-75uMGlutamate-04182025-1235_caa1f995",
+   "start_s": 600.0,
+   "end_s": 620.0,
+   "count": 3,
+   "events": [
+    {
+     "peak_s": 600.7,
+     "censored": true
+    },
+    {
+     "peak_s": 611.7
+    },
+    {
+     "peak_s": 612.5
+    }
+   ],
+   "notes": "First cut at border with visible peak."
+  },
+  {
+   "window_id": "V16",
+   "recording": "3DMEA-Cr1395-CrtCrt-10uMBic-04182025-1715_a5035a9b",
+   "start_s": 1500.0,
+   "end_s": 1520.0,
+   "count": 8,
+   "events": [
+    {
+     "peak_s": 1501.2
+    },
+    {
+     "peak_s": 1503.5
+    },
+    {
+     "peak_s": 1507.3
+    },
+    {
+     "peak_s": 1508.7
+    },
+    {
+     "peak_s": 1511.2
+    },
+    {
+     "peak_s": 1513.7
+    },
+    {
+     "peak_s": 1516.2
+    },
+    {
+     "peak_s": 1518.7
+    }
+   ]
+  }
+ ]
+}

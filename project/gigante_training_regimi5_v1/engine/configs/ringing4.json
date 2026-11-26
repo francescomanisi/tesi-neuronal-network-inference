@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "name": "ringing4",
+  "base": "ringing_rare",
+  "free": {
+    "w_exc": [
+      3.5128206704440883,
+      3.7301085469664033,
+      "linear"
+    ],
+    "w_inh": [
+      3.263667528891702,
+      3.4655438708850035,
+      "linear"
+    ],
+    "tau_STD": [
+      450.06584581365496,
+      675.0987687204824,
+      "log"
+    ],
+    "g_SFA": [
+      23.59288104898184,
+      35.389321573472756,
+      "linear"
+    ]
+  },
+  "fixed": {},
+  "dend": [
+    2.711904689117186,
+    0.968959054805179
+  ],
+  "kappa": 1.0,
+  "n_e": 16000,
+  "n_i": 4000,
+  "k_e": 40,
+  "k_i": 10,
+  "dt_ms": 0.05,
+  "bin_ms": 2.0,
+  "burn_s": 20.0,
+  "duration_s": 200.0,
+  "fast": true,
+  "e_fraction": 0.8,
+  "timeout_s": 180,
+  "dataset_seed": 220026,
+  "detector": {
+    "smooth_ms": 10.0,
+    "k_noise": 8.0,
+    "min_peak_hz": 100.0,
+    "end_fraction": 0.1,
+    "merge_ms": 300.0,
+    "min_duration_ms": 100.0
+  },
+  "training": {
+    "seed": 194,
+    "epochs": 300,
+    "patience": 30,
+    "batch": 64,
+    "lr": 0.001,
+    "hidden": 64,
+    "transforms": 3,
+    "bins": 8
+  }
+}
